@@ -1,0 +1,9 @@
+# ArcGIS Pro Metadata Toolkit
+
+Extend ArcGIS Pro with ArcGIS Pro Metadata Toolkit. ArcGIS Pro Metadata Toolkit is based on the add-in and configurations extensibility pattern. Customize the pages that appear in the ArcGIS Pro metadata editor to suit your organizational, community, or regional requirements. Your modifications can be distributed as an add-in.
+
+***
+
+The ArcGIS Pro Metadata Toolkit has the same requirements as the ArcGIS Pro SDK for .NET.
+* [Requirements](https://github.com/Esri/arcgis-pro-sdk/wiki#requirements)
+* [Installing ArcGIS Pro SDK for .NET](https://github.com/Esri/arcgis-pro-sdk/wiki#installing-arcgis-pro-sdk-for-net)
