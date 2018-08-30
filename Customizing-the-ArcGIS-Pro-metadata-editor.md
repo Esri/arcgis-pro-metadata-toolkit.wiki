@@ -105,9 +105,9 @@ _IMAGE_
 </UserControl.Resources>
 ```
 
-    All drop-down lists in the ArcGIS metadata editor reference XML data resources that are compiled into ESRI.ArcGIS.MetadataEditor.dll. The custom e:Codelists resource on this XAML page associates a Key with the internal XML data and makes that information available to the controls on this page. When this internal resource is used, the text that appears in the drop-down list will change depending on the language of ArcGIS. 
+All drop-down lists in the ArcGIS metadata editor reference XML data resources that are compiled into ESRI.ArcGIS.MetadataEditor.dll. The custom e:Codelists resource on this XAML page associates a Key with the internal XML data and makes that information available to the controls on this page. When this internal resource is used, the text that appears in the drop-down list will change depending on the language of ArcGIS. 
 
-    It is not possible to alter the internal XML data resources. You must comment out the internal resource and add a new resource that defines the values that will populate the custom drop-down list.
+It is not possible to alter the internal XML data resources. You must comment out the internal resource and add a new resource that defines the values that will populate the custom drop-down list.
 
 6. Create a new XmlDataProvider as a resource on the page. An XmlDataProvider must have a unique Key that identifies the resource. You may wish to copy the Key used by the commented-out e:Codelists resource to the new XmlDataProvider resource (highlighted in yellow below).
 
@@ -126,7 +126,7 @@ _IMAGE_
 </UserControl.Resources>
 ```
 
-    The ComboBox control has an ItemsSource property that binds the control to a resource using its Key (also highlighted in yellow below). If you use a custom Key for your XmlDataProvider, change the properties of the ComboBox control so it will locate and use the correct resource to populate the drop-down list’s values. The key you would change to match your XmlDataProvider’s Key is highlighted yellow in the code below. This example assumes you will use the same key as the original resource.
+The ComboBox control has an ItemsSource property that binds the control to a resource using its Key (also highlighted in yellow below). If you use a custom Key for your XmlDataProvider, change the properties of the ComboBox control so it will locate and use the correct resource to populate the drop-down list’s values. The key you would change to match your XmlDataProvider’s Key is highlighted yellow in the code below. This example assumes you will use the same key as the original resource.
 
 ```xml
 <Grid Style="{DynamicResource EditorFrontPageStyle}">
@@ -181,7 +181,7 @@ _IMAGE_
 </XmlDataProvider>
 ```
 
-    This general XML data structure is used for all drop-down lists in the ArcGIS metadata editor. The text you see in the drop-down list when using the editor is the content stored within the copied XML code elements, for example, Empty or Physical Measurement. These are the values identified by the XmlDataProvider’s XPath property.
+This general XML data structure is used for all drop-down lists in the ArcGIS metadata editor. The text you see in the drop-down list when using the editor is the content stored within the copied XML code elements, for example, Empty or Physical Measurement. These are the values identified by the XmlDataProvider’s XPath property.
 
 12. Configure the ComboBox control to use the new XmlDataProvider resource by adjusting its ItemsSource property. Remove the text “, Path=List” that follows the Source declaration (change is highlighted in yellow below) in the Binding.
 
@@ -207,11 +207,11 @@ _IMAGE_
 </Grid>
 ```
 
-    The ComboBox control has a SelectedValuePath attribute; it selects the value attribute from the current context in the XML data. The XmlDataProvider’s XPath attribute sets the current context to the code element. With the SelectedValuePath property set to @value, when an option is chosen in a drop-down list, the value that is actually selected is the value in the codelist/code/@value attribute. Therefore, if you select Physical Measurement in the drop-down list, the content 002 is stored in the metadata. 
+The ComboBox control has a SelectedValuePath attribute; it selects the value attribute from the current context in the XML data. The XmlDataProvider’s XPath attribute sets the current context to the code element. With the SelectedValuePath property set to @value, when an option is chosen in a drop-down list, the value that is actually selected is the value in the codelist/code/@value attribute. Therefore, if you select Physical Measurement in the drop-down list, the content 002 is stored in the metadata. 
 
 13. Modify the XmlDataProvider’s codelist data to include your custom values. Be careful not to use any codes that are already being used by the ArcGIS metadata editor, even if they are not included in your base metadata style. Pick a unique set of code numbers that others are unlikely to use. The Empty option is an important characteristic of the drop-down lists used by the ArcGIS metadata editor; do not remove it from the list.
 
-    In this example, a new value “101” with the text Predicted Surface is added to the drop-down list. This code could be used to describe raster datasets generated by Geostatistical Analyst tools, for example.
+In this example, a new value “101” with the text Predicted Surface is added to the drop-down list. This code could be used to describe raster datasets generated by Geostatistical Analyst tools, for example.
 
 ```xml
 <XmlDataProvider x:Key="MD_CoverageContentTypeCode" 
@@ -230,7 +230,7 @@ _IMAGE_
 </XmlDataProvider>
 ```
 
-    The Empty option clearly indicates that a value has not been selected in the list when you are looking at a page in the metadata editor. However, it also provides flexibility when editing metadata. The content stored in the metadata is the text in the value attribute; the Empty option has no text string to store in the item’s metadata. When the ArcGIS metadata editor saves changes to an item’s metadata, if there is no value to store, that element or attribute won’t be included in the item’s metadata. When the Empty option is selected in a drop-down list, the element associated with the ComboBox control will not be included in the item’s metadata. If the metadata previously included a value from this list, you can remove it later by selecting the Empty option and saving that change.
+The Empty option clearly indicates that a value has not been selected in the list when you are looking at a page in the metadata editor. However, it also provides flexibility when editing metadata. The content stored in the metadata is the text in the value attribute; the Empty option has no text string to store in the item’s metadata. When the ArcGIS metadata editor saves changes to an item’s metadata, if there is no value to store, that element or attribute won’t be included in the item’s metadata. When the Empty option is selected in a drop-down list, the element associated with the ComboBox control will not be included in the item’s metadata. If the metadata previously included a value from this list, you can remove it later by selecting the Empty option and saving that change.
 
 14. Save the changes that have been made to the MD_CoverageDescriptionBase.xaml page.
 15. Build the CustomMetadataEditor project. This creates a bin folder containing the new CustomMetadataEditor.dll. Make sure there are no errors that prevent the project from building successfully. 
@@ -242,13 +242,13 @@ _IMAGE_
 <page class="ESRI.ArcGIS.Metadata.Editor.Pages.ContentInformation">
 ```
 
-    Change the class attribute’s text from ESRI.ArcGIS.Metadata.Editor to CustomMetadataEditor. You do not need to provide the assembly name that provides this custom page at the end of the class name.
+Change the class attribute’s text from ESRI.ArcGIS.Metadata.Editor to CustomMetadataEditor. You do not need to provide the assembly name that provides this custom page at the end of the class name.
 
 ```xml
 <page class="CustomMetadataEditor.Pages.ContentInformation,CustomMetadataEditor">
 ```
 
-    With this change, all pages in the metadata editor are derived from the ESRI.ArcGIS.MetadataEditor.dll that is provided with ArcGIS for Desktop, except the custom Content page. 
+With this change, all pages in the metadata editor are derived from the ESRI.ArcGIS.MetadataEditor.dll that is provided with ArcGIS for Desktop, except the custom Content page. 
 
 19. Save the changes that have been made to the ISO 19139 Metadata Implementation Specification Custom Codelist.cfg file and close the file. 
 20. Start an ArcGIS for Desktop application such as ArcCatalog.
@@ -292,7 +292,7 @@ _IMAGE_
 </xsl:template>
 ```
 
-    The code stored in the metadata is passed to the template using the code parameter. The xsl:choose statement determines which phrase will be displayed for each code that it knows about. If another code is stored in the metadata, the code itself is displayed. Another option must be added to display an appropriate phrase when the custom code occurs in the metadata. 
+The code stored in the metadata is passed to the template using the code parameter. The xsl:choose statement determines which phrase will be displayed for each code that it knows about. If another code is stored in the metadata, the code itself is displayed. Another option must be added to display an appropriate phrase when the custom code occurs in the metadata. 
 
 35. Add another xsl:when statement to the template that associates the custom code with the phrase that appears in the metadata editor’s drop-down list.
 
