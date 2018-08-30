@@ -274,7 +274,7 @@ _IMAGE_
 
 _IMAGE_
 
-    The metadata display shows the actual code stored in the metadata because the display hasn’t been updated to display an appropriate phrase when the new code occurs in the metadata. You can customize the metadata display to show the same phrase for the custom code that you see in the metadata editor’s drop-down list. 
+The metadata display shows the actual code stored in the metadata because the display hasn’t been updated to display an appropriate phrase when the new code occurs in the metadata. You can customize the metadata display to show the same phrase for the custom code that you see in the metadata editor’s drop-down list. 
 
 32. Customize the appropriate metadata display stylesheet to recognize the custom code. In the <ArcGIS Installation Location>\Metadata\Stylesheets\ArcGIS_Imports folder, make a copy of the codelists.xslt file. Rename the copied file codelists_installed.xslt, for example; this preserves the original file installed by ArcGIS for Desktop in case it is needed at a later time. 
 33. Open the codelist.xslt file in Visual Studio. 
