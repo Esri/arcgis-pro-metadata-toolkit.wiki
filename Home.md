@@ -10,3 +10,18 @@ The ArcGIS Pro Metadata Toolkit has the same requirements as the ArcGIS Pro SDK 
 After the ArcGIS Pro SDE for .NET has been downloaded and installed, the ArcGIS Pro Metadata Toolkit can also be downloaded and installed from within Visual Studio.
 * [Installing ArcGIS Pro SDK for .NET](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Installation-and-Upgrade)
 * Installing ArcGIS Pro Metadata Toolkit
+
+ArcGIS Pro Metadata Toolkit components
+The following table summarizes the functionality of each .vsix file included in the SDK download:
+
+Name	File	Functionality
+ArcGIS Pro Metadata Toolkit	proapp-sdk-metadata-templates.vsix	A collection of project templates to customize existing pages in the ArcGIS Pro metadata editor, or add a new custom page to the editor
+
+ArcGIS Pro Metadata Toolkit templates
+Package: proapp-sdk-metadata-templates.vsix
+
+ArcGIS Pro Metadata Toolkit provides the following project templates:
+
+C#	VB	Name
+		ArcGIS Pro Custom Metadata Editor Source Project template
+		ArcGIS Pro New Metadata Editor Page Project template
