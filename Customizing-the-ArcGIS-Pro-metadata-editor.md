@@ -12,6 +12,7 @@ The CustomMetadataEditor project uses the following set of folders:
 * Properties—The string resources and code lists used in the editor
 * Themes—The location of generic.xaml containing all the visual styles used in the project
 
+## Compile and test the custom metadata editor without changes
 The following steps are required to build and test the toolkit’s custom metadata pages.
 
 1. Copy the contents CustomMetadataEditor Source folder for the appropriate version of Visual Studio to a suitable location.
@@ -37,6 +38,14 @@ The following steps are required to build and test the toolkit’s custom metada
 13. If the Description tab is active, click another tab and click the Description tab again to reload the ArcGIS metadata editor based on the new configuration.
 14. View an item’s metadata in the Description Tab.
 15. Click Edit. All pages provided with ArcGIS are present in the editor; the pages provided with ArcGIS for Desktop are replaced by the equivalent pages derived from the CustomMetadataEditor.dll.
+16. _NEED TO ADD STEPS TO COVER CREATING THE CUSTOM METADATA EDITOR CONFIGURATION REPLACING THE FOLLOWING STEPS FROM BEFORE_ Provide a new name for the custom editor that will appear in the ArcGIS Pro Options dialog box
+17. Reference sample files provided with the toolkit in the configuration (add these into the project as resources?)
+* <ArcGIS Installation Location>\Metadata\Stylesheets—custom metadata XSLT stylesheet for display
+* <ArcGIS Installation Location>\Metadata\Translator—custom translator configuration file for exporting metadata
+* <ArcGIS Installation Location>\Metadata\Translator\Transforms—custom XSLT transformations for importing or exporting metadata
+
+**NOTE:** When an update is provided for ArcGIS Pro, the add-in that provides the custom metadata editor must be recompiled against the new version of the _ESRI.ArcGIS.MetadataEditor.dll_. 
+
 
 This document does not intend to provide a complete tutorial for modifying the pages in the ArcGIS metadata editor or detailed XAML programming instructions. 
 
@@ -45,6 +54,9 @@ Customizations should be made to the provided XAML pages and string resources as
 It is not recommended to remove XAML pages from the Visual Studio project that will not be customized. There are many dependencies between different pages, subpages, and resources. If a page is removed but later you want to add the page back to the project, it may be difficult to reestablish the dependencies properly.  
 
 Custom metadata editor pages should be accompanied by a custom metadata style configuration file that deploys those pages. When creating this custom metadata style, any pages included in the custom style that were not customized should be derived from the ArcGIS metadata editor assembly provided with ArcGIS for Desktop rather than the custom metadata editor assembly. This way, anyone using the custom style will be able to take advantage of fixes or enhancements to those pages that may be provided with ArcGIS for Desktop Service Packs.
+
+Customizations should be provided by installing the add-in that was compiled. This adds the custom metadata editor as an option to ArcGIS Pro.
+
 
 # Customizing the contents of a drop-down list
 
