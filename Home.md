@@ -4,6 +4,9 @@ Extend ArcGIS Pro with ArcGIS Pro Metadata Toolkit. ArcGIS Pro Metadata Toolkit 
 
 ***
 
-The ArcGIS Pro Metadata Toolkit has the same requirements as the ArcGIS Pro SDK for .NET.
+The ArcGIS Pro Metadata Toolkit has the same requirements as the ArcGIS Pro SDK for .NET. The machine on which you develop a custom version of the ArcGIS Pro metadata editor must satisfy the requirements.
 * [Requirements](https://github.com/Esri/arcgis-pro-sdk/wiki#requirements)
+
+After the ArcGIS Pro SDE for .NET has been downloaded and installed, the ArcGIS Pro Metadata Toolkit can also be downloaded and installed from within Visual Studio.
 * [Installing ArcGIS Pro SDK for .NET](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Installation-and-Upgrade)
+* Installing ArcGIS Pro Metadata Toolkit
