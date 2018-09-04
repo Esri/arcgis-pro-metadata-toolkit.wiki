@@ -128,7 +128,9 @@ Many validation rules can be associated with the same condition by providing man
 ```
 
 The condition specified by the for element ensures the validation rules will only be evaluated if the vertical extent element has a child element; that is, if either a maximum or minimum value has already been provided. If the condition has been satisfied, the validation rules are evaluated. The first rule checks if a minimum value has been provided, and the second rule checks if a maximum value has been provided. If one of these values is missing, the appropriate error message will appear indicating that the missing value must be provided, and the appropriate control will turn red.
-Adjusting the XPath to which a validation rule applies
+
+
+## Adjusting the XPath to which a validation rule applies
 
 In some cases, a value in one element is only required depending on the existence of or the content in another element. The validation rule below is defined for the Resource > Details page. In this example, if the scale of an item is described by providing a distance, then a unit of measurement is required.
 
@@ -192,7 +194,7 @@ The units of measure drop-down list is defined on the UCUM_Length.xaml page, a p
 
 When a unit of measure is missing, the error message “value units is required” appears at the top of the Resource > Details page. The unit of measure drop-down list has a red background because a value hasn’t been selected. If you click the error message, the page scrolls down until the units of measure drop-down list is visible at the bottom of the page. The page has a red X on its icon in the table of contents. Because the validation components are coordinated with the input control, when a value is selected from the drop-down list, the validation rule passes, the error message disappears, and the control’s display style returns to normal. 
 
-Rules that depend on other elements, and showing messages without turning a control red
+## Rules that depend on other elements, and showing messages without turning a control red
 
 Metadata standards include rules where there is a set of metadata elements and a value must be provided in one of them. One example from the ISO 19115 metadata standard concerns the geographic location of a dataset. If a metadata document’s hierarchy level indicates the metadata describes a dataset, content must be provided describing the dataset’s extent, either as a bounding box or as a well-known place identifier. In the ArcGIS metadata editor, this rule is defined for the Resource > Extents page in the ISO 19139 metadata style, and is illustrated below. 
 
