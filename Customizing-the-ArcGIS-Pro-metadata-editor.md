@@ -149,3 +149,48 @@ XPath: /metadataConfig/editor/forms/section/page/validation/* |
 | ----	| ----	| ----	| ----	|
 
 You can learn more about how to configure a metadata style by looking at the examples provided below.
+
+## The Item Description metadata style
+
+The Item Description.cfg file has the following format:
+
+```xml
+<metadataConfig ArcGISProfile="ItemDescription" ValidatePages="True">
+  <translator></translator>
+  <validationNamespaceURI></validationNamespaceURI>
+  <validationSchemaURL></validationSchemaURL>
+  <viewerXslt>Metadata\Stylesheets\ArcGIS_ItemDescription.xsl</viewerXslt>
+  <editor hideSidebar="True">
+    <forms>
+      <section class="ESRI.ArcGIS.Metadata.Editor.Sections.Overview">		
+        <page class="ESRI.ArcGIS.Metadata.Editor.Pages.ItemInfo">
+          <validation>
+
+            <!-- title is required -->
+            <exists xpath="/metadata/dataIdInfo/idCitation/resTitle[. != '']" ref="resTitle"/>
+            
+            <!-- summary (purpose) is required -->
+            <for xpath="/metadata[not(tool)]">
+              <exists xpath="dataIdInfo/idPurp[. != '']" ref="idPurp"/>  
+            </for>
+            
+            <!-- at least one tag is required -->
+            <for xpath="/metadata/dataIdInfo/searchKeys">
+              <exists xpath="bag[. != '']" ref="searchKeys"/>   
+            </for> 
+
+          </validation>
+        </page>
+      </section>
+    </forms>
+  </editor>
+</metadataConfig>
+```
+
+This configuration defines a metadata style intended to describe items that will be shared using ArcGIS Online or Portal for ArcGIS, by organizations with no obligation or desire to create standard-compliant metadata. The Profile Name property has the value “ItemDescription”. 
+
+Descriptions authored with this metadata style are not intended to conform to a metadata standard. Therefore, there is no reason to export the information to a standard-compliant XML format; the exported documents wouldn’t be valid according to any standard XML schema because they would be missing required information. Default values are not provided for the Translator, Validation Schema, and Validation Namespace properties; as a result, the Export and Validate buttons do not appear in the Description tab.
+
+Because only one page is included in the editor, its table of contents is hidden. One section is present, which contains the Item Description page. Only the content that can be edited on the Item Description page is displayed using the brief metadata stylesheet, ArcGIS_ItemDescription.xsl.
+
+When items are published to ArcGIS Online, they must have a title, a brief summary, and at least one tag. Therefore, the Validate Pages property has the value “True”, and validation rules requiring this information have been provided for the ItemInfo page. If any of the required metadata elements are missing from the item’s metadata or if they are present but have no content, error messages will appear at the top of the page indicating that the information is required, and the controls used to provide that information will have a red background. 
