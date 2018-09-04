@@ -5,10 +5,33 @@ Extend ArcGIS Pro with ArcGIS Pro Metadata Toolkit. The ArcGIS Pro Metadata Tool
 ***
 
 **In this topic**
+* [Introduction](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki#intro)
 * [Requirements](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki#requirements)
 * [Installing ArcGIS Pro Metadata Toolkit](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki#installing-arcgis-pro-metadata-toolkit)
 * [ArcGIS Pro Metadata Toolkit components](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki#arcgis-pro-metadata-toolkit-components)
 * [ArcGIS Pro Metadata Toolkit templates](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki#arcgis-pro-metadata-toolkit-templates)
+
+## Introduction[](#intro)
+
+The ArcGIS Metadata Toolkit provides information and supports the following activities relating to the creation and management of metadata in the ArcMap, ArcCatalog, and ArcGlobe ArcGIS for Desktop applications. Customization of the metadata experience in ArcGIS Pro is not supported by this toolkit.
+
+- Document the XML format in which an item’s metadata is made available to the metadata editor.
+- Change the manner in which metadata is displayed.
+- Change the settings used to populate the metadata geoprocessing tools when buttons are clicked in the Description tab.
+    - Specify the Translator used to export metadata to a standard XML format.
+    - Specify if and how the metadata may be validated using an XML Schema or XML DTD.
+- Change the pages included in the metadata editor, except for the Item Description page, which must be included.
+- Change the values provided in drop-down lists in the metadata editor.
+- Change the validation rules associated with the content that can be provided in the metadata editor.
+- Change the elements included in an existing metadata page, except for metadata elements that are required by ArcGIS software.
+- Add a custom metadata element to a page and to the ArcGIS metadata format.
+- Add a custom page to the metadata editor.
+
+The ArcGIS Metadata Toolkit is not intended to be used for the following purposes.
+
+- Change the manner in which ArcGIS software communicates with the metadata editor or an item’s metadata.
+- Change the buttons that appear in the Description tab.
+- Change the entire metadata editor to store content in a different XML format instead of storing content in the ArcGIS metadata format.
 
 ## Requirements[](#requirements)
 The ArcGIS Pro Metadata Toolkit has the same requirements as the ArcGIS Pro SDK for .NET. The machine on which you develop a custom version of the ArcGIS Pro metadata editor must satisfy the requirements.
