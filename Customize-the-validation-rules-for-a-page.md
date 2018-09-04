@@ -221,6 +221,7 @@ However, an anchor matching the rule’s XPath has not been provided anywhere on
 When you click either the Add Bounding Box or the Add Geographic Description buttons, the XML fragments associated with those controls are added to the XML document, and the validation rules are evaluated again. The XPaths provided for the individual validation rules are constructed carefully to ensure that clicking Add Bounding Box or Add Geographic Description alone will cause the validation rule to pass. At that point, other conditions will succeed and cause their validation rules to fail; those messages will take over and ensure the content required for either a bounding box or a geographic description will be provided. If all bounding box or geographic description content is later deleted, the overall validation rule illustrated above will appear again.
 
 The other aspect of this example is what happens if the value in the metadata hierarchy level element changes. The metadata hierarchy level’s content is managed by the Metadata > Details page.  If you choose a different value in the metadata hierarchy level drop-down list, the metadata style’s validation rules are reevaluated when the drop-down list loses focus. If the Resource > Extents page has a red X on its icon because neither a bounding box nor a geographic description has been provided, and you change the metadata hierarchy level element’s value on the Metadata > Details page to any value other than dataset, the Resource > Extents page icon will change to a green check mark. If the metadata hierarchy level element’s value is not “005”, the condition fails, and the overall validation rule is not evaluated.
+
 Sometimes, a validation rule is dependent upon another metadata element’s value, and when you change the related element’s value, the metadata editor does not automatically evaluate the metadata style’s validation rules. If this occurs, you can force the editor to reevaluate the validation rules when its content changes by providing the v.Nav.Check attribute, which is highlighted in yellow in the example below. 
 
 ```xml
@@ -248,10 +249,10 @@ This condition selects the /metadata/mdContact element; it will only exist in an
 
 The desired effect is for one error message to display at the top of the page indicating that one of the three pieces of information must be provided. However, all three controls that allow you to enter an individual, organization or position name should turn red. This is accomplished by providing additional information in the validation rule’s ref attribute. The ref attribute’s value has four parts.
 
-•	Because of the manner in which the validation rule’s xpath is written, the XML context of the validation rule remains at /metadata/mdContact when the validation rule fails. The label “party” is associated with this XPath and sent to the XAML page as a <label,XPath> pair. 
-•	“IndName,rpIndName” is sent to the XAML page as a <label,XPath> pair; the associated XPath is /metadata/mdContact/rpIndName.
-•	“OrgName,rpOrgName” is sent to the XAML page as a <label,XPath> pair; the associated XPath is /metadata/mdContact/rpOrgName.
-•	“PosName,rpPosName” is sent to the XAML page as a <label,XPath> pair; the associated XPath is /metadata/mdContact/rpPosName.
+- Because of the manner in which the validation rule’s xpath is written, the XML context of the validation rule remains at /metadata/mdContact when the validation rule fails. The label “party” is associated with this XPath and sent to the XAML page as a <label,XPath> pair. 
+- “IndName,rpIndName” is sent to the XAML page as a <label,XPath> pair; the associated XPath is /metadata/mdContact/rpIndName.
+- “OrgName,rpOrgName” is sent to the XAML page as a <label,XPath> pair; the associated XPath is /metadata/mdContact/rpOrgName.
+- “PosName,rpPosName” is sent to the XAML page as a <label,XPath> pair; the associated XPath is /metadata/mdContact/rpPosName.
 
 The MetadataContacts.xaml page defines an error message that is associated with the first <label,XPath> pair. It displays the error message “name, organization, or position is required for the responsible party” on the page.
 
