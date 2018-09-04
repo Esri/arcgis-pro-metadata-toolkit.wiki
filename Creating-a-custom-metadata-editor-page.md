@@ -1,0 +1,362 @@
+The following instructions outline how you would create a custom metadata editor page from scratch.
+1. Start Visual Studio.
+2. Create a new project.
+3. Choose to create a new Visual C# WPF Application project. Set the Target framework to .NET Framework 4.5. At the bottom of the New Project dialog box, provide a name for the project such as CustomPages. 
+
+_IMAGE_
+
+4. Click OK.
+5. Open the project’s Properties and provide appropriate names for your assembly and its default namespace. For example, use the assembly name CustomPages and the namespace CustomPageNS. Set the application’s output type to Class library. The Target Framework should be .NET Framework 4.5.
+
+_IMAGE_
+
+6. Delete the automatically generated XAML pages that are added to the new project, for example, App.xaml and MainWindow.xaml.
+
+_IMAGE_
+
+7. Add a reference to ESRI.ArcGIS.MetadataEditor.dll, which is installed with ArcGIS for Desktop at <ArcGIS Installation Location>\bin, by browsing to that location. 
+
+_IMAGE_
+
+8. Add a new User Control to the project. 
+
+_IMAGE_
+
+9. Provide an appropriate name for this new WPF User Control such as MyPage1.xaml.
+
+_IMAGE_
+
+10. Open the .xaml.cs file containing the C# code associated with the new page.
+
+_IMAGE_
+
+11. To the bottom of the list of declarations, add a line referencing the ESRI.ArcGIS.Metadata.Editor.Pages namespace.
+using ESRI.ArcGIS.Metadata.Editor.Pages;
+12. Indicate that the new page will inherit from the EditorPage class in the ArcGIS MetadataEditor assembly by changing the public partial class declaration from UserControl to EditorPage. 
+
+```
+namespace CustomPageNS
+{
+  /// <summary>
+  /// Interaction logic for MyPage1.xaml
+  /// </summary>
+  public partial class MyPage1 : EditorPage
+  {
+      InitializeComponent();
+  }
+}
+```
+
+13. Open the CustomPages project’s properties and click the Resources tab. 
+    In the toolbar at the top of the Resource Designer, make sure the resource view is set to Strings, which is the default setting. Also, set the Access Modifier for these resources to Public.
+14. Add some string resources to the project. The text that appears in the ArcGIS metadata editor in connection with the custom page will be derived from this string resources table. Strings are needed for the page entry in the editor’s table of contents and for the page title. The table of contents string should be short to help minimize the default width of the table of contents.  The string that appears at the top of the page as its title can be longer and more complete.
+
+    To add a string resource, click the Name column of the row marked with an asterisk (*) and replace the default string, String1, with an appropriate identifier for the string resource. Then, in the Value column, type the phrase that will appear in the metadata editor. For this example, the LABEL_SIDEBAR string will be used for the page’s entry in the table of contents: Tracking Info. The LABLE_TITLE string will be used as the title that appears on the page itself: Internal Tracking Information. 
+
+_IMAGE_
+
+15. In the .xaml.cs file, define the page’s SidebarLabel property; it will return the string for the page’s entry in the editor’s table of contents to the ArcGIS metadata editor application. For example, this property can return the LABEL_SIDEBAR string resource by specifying Properties.Resources.LABEL_SIDEBAR. 
+
+```
+namespace CustomPageNS
+{
+  /// <summary>
+  /// Interaction logic for MyPage1.xaml
+  /// </summary>
+  public partial class MyPage1 : EditorPage
+  {
+    public MyPage1()
+    {
+      InitializeComponent();
+    }
+    public override string SidebarLabel
+    {
+      get
+      {
+        return Properties.Resources.LABEL_SIDEBAR;
+      }
+    }
+  }
+}
+```
+
+16. Save your changes, and close the .xaml.cs file.
+17. Open the .xaml file for the new page. 
+18. Maximize the XAML pane associated with this page.
+19. Delete all the content that was added to this file by default.
+20. Add a root element that declares the control to be an EditorPage, with the appropriate namespaces and event handlers as illustrated below. Any ArcGIS metadata editor namespaces must include its assembly. If a control provided by the WPF Toolkit is used on a page, the appropriate namespace must also be provided. All contents in this file are case-sensitive. When declaring the page’s class and its properties, make sure the namespace matches the assembly namespace and the class name matches the class name as declared in the .xaml.cs file.
+
+```xml
+<pages:EditorPage x:Class="CustomPageNS.MyPage1"
+     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+     xmlns:r="clr-namespace:CustomPageNS.Properties" 
+     xmlns:pages="clr-namespace:ESRI.ArcGIS.Metadata.Editor.Pages;assembly=ESRI.ArcGIS.MetadataEditor" 
+     Loaded="FillXml"> 
+
+</pages:EditorPage>
+```
+
+21. The controls on an XAML page must bind to specific XML elements; those elements must exist in the metadata XML document for the page to work. An ArcGIS metadata editor page must have a resource that provides an XML fragment to which the controls can bind. The XML elements in the fragment will be added to the metadata if they don’t already exist. 
+
+    The way XAML forms typically work, if content isn’t provided when the page is used or if the content provided isn’t saved, the XML elements that were added by the XML fragment will remain saved in the document without any content. This is a problem for metadata documents, which have strict validation rules. The presence of an optional element can trigger validation rules that require additional information. Also, empty elements are considered errors when metadata is validated with an XML schema. A metadata XML document can’t include empty XML elements. Therefore, the ArcGIS metadata editor always ensures that any empty XML elements are removed before the metadata is saved. 
+
+The XmlDataProvider resource below provides the XML fragment with the unique Key XmlRecord. 
+
+```xml
+<pages:EditorPage … >
+  <UserControl.Resources>
+    <XmlDataProvider x:Key="XmlRecord" XPath="/"
+                     IsAsynchronous= "False"
+                     IsInitialLoadEnabled= "True">
+      <x:XData>
+        <ANY xmlns="">
+          <metadata>
+            <myData>
+              <trackingPosition>0000</trackingPosition>
+              <trackingStatus>editing</trackingStatus>
+            </myData>
+          </metadata>
+        </ANY>
+      </x:XData>
+    </XmlDataProvider>
+  </UserControl.Resources>
+</pages:EditorPage>
+```
+
+In this example, the custom metadata elements trackingPosition and trackingStatus are added to a custom myData section in the item’s metadata and the elements include default values. Custom metadata elements are allowed in ArcGIS metadata. They must be added within a separate section of the ArcGIS metadata XML document that is unique for your organization. The XSLT stylesheet used to display metadata must be updated to show any information the custom elements contain.
+
+22. If any additional resources are required, add them to the page. Each resource must have a unique Key. This example provides a set of values for a custom drop-down list as XML data with the Key OrgStatusCodes. 
+
+```xml
+<pages:EditorPage … >
+  <UserControl.Resources>
+    <XmlDataProvider x:Key="XmlRecord" XPath="/"
+                     IsAsynchronous= "False"
+                     IsInitialLoadEnabled= "True">
+      …
+    </XmlDataProvider>
+    <XmlDataProvider x:Key="OrgStatusCodes" XPath="/"
+                     IsAsynchronous= "False"
+                     IsInitialLoadEnabled= "True">
+      <x:XData>
+        <ANY xmlns="">
+          <statuscodes>
+            <status>editing</status>
+            <status>complete</status>
+            <status>reviewed</status>
+            <status>published</status>
+            <status>rejected</status>
+          </statuscodes>
+        </ANY>
+      </x:XData>
+    </XmlDataProvider>
+  </UserControl.Resources>
+</pages:EditorPage>
+```
+
+23. Controls on the page are positioned using a stack panel within a top-level grid. Place these on the page following its resources. A page that has an entry in the table of contents has the EditorFrontPageStyle. 
+
+```xml
+<pages:EditorPage>
+  <UserControl.Resources>
+    …
+  </UserControl.Resources>
+  <Grid Style="{DynamicResource EditorFrontPageStyle}">
+    <StackPanel>
+      …
+    </StackPanel>
+  </Grid>
+</pages:EditorPage>
+```
+
+24. The first control on the page is always the page title, which is the first child of the stack panel. The page title is displayed using a Label control that has the style EditorPageTitle. The Label control’s Content attribute specifies its text; identify the LABEL_TITLE string resource by typing r:Resources.LABEL_TITLE. When the namespaces were defined for this XAML page, xmlns:r was set appropriately to allow you to access the project’s properties.
+
+```xml
+<Grid Style="{DynamicResource EditorFrontPageStyle}">
+  <StackPanel>
+    <!-- page title -->
+    <Label Style="{DynamicResource EditorPageTitle}"
+            Content="{x:Static r:Resources.LABEL_TITLE}"/>
+    …
+  </StackPanel>
+</Grid>
+```
+
+25. Add string resources for the two controls that will be added to the custom page to edit the trackingPosition and trackingStatus metadata elements. On the Resources tab in the project’s properties, provide strings to label these controls with resource identifiers such as LABEL_POSITION and LABEL_STATUS. ToolTip strings are also needed for these controls to describe the content that should be provided in each case. For example, add strings with the resource identifiers, LABEL_POSITION_TIP and LABEL_STATUS_TIP. Sample text for these strings is illustrated below.
+
+_IMAGE_
+
+26. On the XAML page, prepare to add controls that allow you to manipulate the metadata content. These will be added to the stack panel below the Label that provides the page title. 
+
+Because more than one control will be used to edit a set of metadata elements that begin with the same XPath, these controls should be organized and positioned on the page within a list box. The ListBox control identifies the base XPath from which its controls will operate: /metadata/myData. Because there are multiple controls in the group, add a stack panel inside the ListBox as illustrated below. 
+
+```xml
+<StackPanel>
+  <!-- page title -->
+  <Label Style="{DynamicResource EditorPageTitle}"
+         Content="{x:Static r:Resources.LABEL_TITLE}"/>
+
+  <!-- custom metadata elements -->
+  <ListBox Style="{DynamicResource EditorNoScrollListBoxStyle}"
+            ItemsSource="{Binding XPath=/metadata/myData}">
+    <ListBox.ItemTemplate>
+      <DataTemplate>
+        <StackPanel>
+          
+        </StackPanel>
+      </DataTemplate>
+    </ListBox.ItemTemplate >
+  </ListBox>
+</StackPanel>
+```
+
+27. Add a control that edits the trackingPosition element. A Label must be provided to identify the metadata element, along with a TextBox control that allows you to edit its content. These controls are grouped together using a dock panel, which is placed within the list box’s stack panel. 
+
+Set the Label control’s Content attribute to use the LABEL_POSITION string resource. Set the TextBox control’s ToolTip attribute to use the LABEL_POSITION_TIP string resource. When using the ArcGIS metadata editor, if you hover over the text box, its ToolTip string will appear in the Help panel at the bottom of the editor. Set the controls to use the same style as other controls in the editor.
+
+Complete the binding to the metadata XML document by specifying the remainder of the XPath for the metadata element associated with the TextBox control. Set the TextBox control’s XPath to trackingPosition. Any text provided with this control will be stored in the metadata XML document in the following location: /metadata/myData/trackingPosition. 
+
+```xml
+<StackPanel>
+  <!-- page title -->
+  <Label Style="{DynamicResource EditorPageTitle}"
+         Content="{x:Static r:Resources.LABEL_TITLE}"/>
+
+  <!-- custom metadata elements -->
+  <ListBox Style="{DynamicResource EditorNoScrollListBoxStyle}"
+            ItemsSource="{Binding XPath=/metadata/myData}">
+    <ListBox.ItemTemplate>
+      <DataTemplate>
+        <StackPanel>
+          
+          <!-- tracking position -->
+          <DockPanel LastChildFill="True"
+                      HorizontalAlignment="Stretch">
+            <Label DockPanel.Dock="Left"
+                    Style="{DynamicResource EditorHLabelNoIdentStyle}"
+                    Content="{x:Static r:Resources.LABEL_POSITION}"/>
+            <TextBox ToolTip="{x:Static r:Resources.LABEL_POSITION_TIP}"
+                    Style="{DynamicResource EditorTextBoxStyle}"
+                    Text="{Binding XPath=trackingPosition, Mode=TwoWay}"/>
+          </DockPanel>
+
+        </StackPanel>
+      </DataTemplate>
+    </ListBox.ItemTemplate >
+  </ListBox>
+</StackPanel>
+```
+
+28. Add controls to the list box’s stack panel to edit the trackingStatus element. A Label must be provided to identify the metadata element, along with a ComboBox control to edit its content. These controls are grouped together using a second dock panel.
+
+Set the Label control’s Content attribute to use the LABEL_STATUS string resource. Set the ComboBox control’s ToolTip attribute to use the LABEL_STATUS_TIP string resource. Set the controls to use the same style as other controls in the editor.
+
+The values that will appear in the drop-down list were defined as a resource for this page in the XmlDataProvider with the Key OrgStatusCodes. To display these values in the list, set the ComboBox control’s ItemsSource property to use the resource with the OrgStatusCodes Key, and use its XPath property to select data from the status elements in that resource. The values that will appear in the list are the values stored in the status XML elements.
+
+Meanwhile, the ComboBox.SelectedValue binding determines where the selected value will be stored in the item’s metadata. Its XPath property specifies the remainder of the XPath that was started by the ListBox; when set to trackingStatus, the value selected in the ComboBox will be stored in the metadata XML document in the following location: /metadata/myData/trackingStatus. 
+
+```xml
+<ListBox Style="{DynamicResource EditorNoScrollListBoxStyle}"
+          ItemsSource="{Binding XPath=/metadata/myData}">
+  <ListBox.ItemTemplate>
+    <DataTemplate>
+      <StackPanel>
+          
+        <!-- tracking position -->
+        <DockPanel LastChildFill="True"
+                    HorizontalAlignment="Stretch">
+          …
+        </DockPanel>
+
+        <!-- tracking status -->
+        <DockPanel LastChildFill="True"
+                    HorizontalAlignment="Stretch">
+          <Label DockPanel.Dock="Left"
+                  Style="{DynamicResource EditorHLabelNoIdentStyle}"
+                  	 Content="{x:Static r:Resources.LABEL_STATUS}"/>
+
+          <ComboBox ToolTip="{x:Static r:Resources.LABEL_STATUS_TIP}"
+                     Loaded="PostProcessComboBoxValues" 
+                     SelectionChanged="ComboBoxSyncSelectionChanged" 
+                     Style="{DynamicResource EditorHComboBoxStyle}" 
+                     IsEditable="False" 
+                     ItemsSource="{Binding Source={StaticResource 
+                            OrgStatusCodes}, XPath=//status}" 
+                     DisplayMemberPath="." 
+                     SelectedValuePath=".">
+
+            <ComboBox.SelectedValue>
+              <Binding XPath="trackingStatus" Mode="TwoWay"/>
+            </ComboBox.SelectedValue>
+
+          </ComboBox>
+        </DockPanel>
+
+      </StackPanel>
+    </DataTemplate>
+  </ListBox.ItemTemplate >
+</ListBox>
+```
+
+29. Close any XAML pages that are open in Visual Studio.
+30. Build the Visual Studio project to create a Release DLL for Any CPU. This creates a .dll in the project’s bin folder. Make sure there are no errors that prevent the project from building successfully.
+31. Copy the resulting .dll file, such as CustomPages.dll, to the <ArcGIS Installation Location>\bin folder.
+32. Create a custom metadata style that will load the custom page into the ArcGIS metadata editor. In the <ArcGIS Installation Location>\Metadata\Config folder, make a copy of the configuration file for the metadata style you would normally use. For example, if you would normally use the FGDC CSDGM Metadata style, copy the FGDC CSDGM Metadata.cfg file. Give the copied file an appropriate name such as My FGDC CSDGM Metadata; this is how the metadata style will appear in the Metadata Style drop-down list in the Options dialog box. 
+33. Open the new metadata style configuration file in an XML editor such as Visual Studio.
+34. Edit the custom metadata style configuration file to include the custom page in the ArcGIS metadata editor for this metadata style. 
+
+Add a new page element to the configuration file in the appropriate location. For example, if you add it after the closing tag for the ItemInfo page, the custom page will appear in the Overview section after the Item Description page.
+
+Add a class attribute to the page element using the following format: 
+
+```xml
+<page class="[Namespace].[Page class name],[Assembly name]"></page>
+```
+
+For this example, the project’s namespace is CustomPageNS, the page’s class name is MyPage1, and the project’s assembly name is CustomPages. The assembly, namespace, and class names are all case-sensitive. This page’s entry in the metadata style configuration file would look like the example below.
+
+```xml
+<section class="ESRI.ArcGIS.Metadata.Editor.Sections.Overview">
+  <page class="ESRI.ArcGIS.Metadata.Editor.Pages.ItemInfo">
+    <validation>
+      …
+    </validation>
+  </page>
+  <page class="CustomPageNS.MyPage1,CustomPages"/>
+  …
+</section>
+```
+
+When this custom metadata style is used in ArcGIS, all pages in the metadata editor are derived from the ESRI.ArcGIS.MetadataEditor.dll that is provided with ArcGIS for Desktop, except the custom Tracking Info page. The MyPage1 page will be loaded into the ArcGIS metadata editor from the CustomPages.dll.
+
+35. Save the changes that have been made to the My FGDC CSDGM Metadata.cfg file and close the file.
+36. Start an ArcGIS for Desktop application such as ArcCatalog.
+37. Open the application’s Options dialog box, for example, by clicking Customize > ArcCatalog Options.
+38. Click the Metadata tab.
+39. Choose the custom metadata style in the drop-down list, for example, My FGDC CSDGM Metadata.
+
+_IMAGE_
+
+40. Click OK.
+41. View an item’s metadata in the Description Tab. 
+If the ArcGIS for Desktop application was already running and the Description tab was active, click another tab and click the Description tab again to reload the ArcGIS metadata editor based on the new metadata style’s configuration.
+42. Click Edit. 
+43. The custom page appears in the appropriate place in the ArcGIS metadata editor’s table of contents alongside the standard metadata editor pages provided with ArcGIS. Click the Tracking Status drop-down list. Select a value in this list. 
+
+_IMAGE_
+
+44. Click Save. 
+If you examine the XML structure of the item’s metadata, you can see that the following custom content is now included in the document alongside the rest of the ArcGIS metadata content.
+
+```xml
+<metadata>
+  <myData>
+    <trackingPosition>quality assurance</trackingPosition>
+    <trackingStatus>reviewed</trackingStatus>
+  </myData>
+</metadata>
+```
+
+If you were to provide this custom page to someone else, it should be accompanied by a custom metadata stylesheet that is able to display the content that may be provided in the custom metadata elements. The custom metadata style that includes the custom page in the metadata editor must also reference the custom stylesheet that should be used for the metadata display.
+
