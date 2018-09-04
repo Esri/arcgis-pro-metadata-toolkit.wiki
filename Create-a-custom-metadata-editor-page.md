@@ -34,7 +34,7 @@ _IMAGE_
 using ESRI.ArcGIS.Metadata.Editor.Pages;
 12. Indicate that the new page will inherit from the EditorPage class in the ArcGIS MetadataEditor assembly by changing the public partial class declaration from UserControl to EditorPage. 
 
-```
+```csharp
 namespace CustomPageNS
 {
   /// <summary>
@@ -57,7 +57,7 @@ _IMAGE_
 
 15. In the .xaml.cs file, define the page’s SidebarLabel property; it will return the string for the page’s entry in the editor’s table of contents to the ArcGIS metadata editor application. For example, this property can return the LABEL_SIDEBAR string resource by specifying Properties.Resources.LABEL_SIDEBAR. 
 
-```
+```csharp
 namespace CustomPageNS
 {
   /// <summary>
