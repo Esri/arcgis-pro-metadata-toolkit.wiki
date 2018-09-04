@@ -1,4 +1,4 @@
-Customizing a metadata style
+# Customizing a metadata style
 
 There are several reasons to customize one of the metadata styles provided with ArcGIS. For example
 - Use a different schema for validation.
