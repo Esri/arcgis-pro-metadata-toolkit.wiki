@@ -4,14 +4,14 @@ With ArcGIS for Desktop 10.1 and later, validation within the ArcGIS metadata ed
 
 When you start editing an item’s metadata, the validation rules for the pages in the ArcGIS metadata editor are tested. Every metadata style defines its own set of validation rules that are evaluated for each page included in the ArcGIS Metadata Toolkit. Each XAML page must know about any rules associated with the content it manages so the page can react appropriately when problems are found. When the XPath associated with a control on the XAML page matches an XPath calculated from the validation tests in a metadata style, the ArcGIS metadata editor’s framework reacts accordingly. If the validation rule fails, the editor can:
 
-•	Locate the appropriate controls on the page.
-•	Provide an appropriate red background for the controls to indicate a problem. 
-•	Display the correct error message at the top of the page.
-•	Show a red X on the page’s icon in the metadata editor’s table of contents. 
+- Locate the appropriate controls on the page.
+- Provide an appropriate red background for the controls to indicate a problem. 
+- Display the correct error message at the top of the page.
+- Show a red X on the page’s icon in the metadata editor’s table of contents. 
 
 If all of a page’s validation rules pass, the metadata editor will show a green check mark on the page’s icon in the editor’s table of contents.
 
-##Overview of the validation framework
+## Overview of the validation framework
 
 Take a look at any metadata style in an XML editor such as Visual Studio. The validation rules for the Overview > Item Description page always begin as illustrated below. All of the rules for a page are defined in a validation element within the page element.
 
