@@ -63,18 +63,18 @@ The settings defined in the metadata style determine how ArcGIS displays, edits,
 
 A metadata style is an XML configuration file that defines the following properties.
 
-| Property	| Optionality	| Domain	| XPath |
-| ----	| ----	| ----	| ----	|
-| Profile Name	| Required	| ItemDescription, ISO19139, NAP, INSPIRE, or FGDC	| /metadataConfig/@ArcGISProfile |
-| Validate Page Content	| Optional	| True or False	| /metadataConfig/@ValidatePages |
-| Translator	| Optional	| Relative File Path	| /metadataConfig/translator |
-| Validation Schema	| Optional	| Absolute File Path, or URL	| /metadataConfig/validationSchemaURL |
-| Validation Namespace	| Optional	| URI	| /metadataConfig/validationNamespaceURI |
-| Display XSLT	| Required	| /metadataConfig/viewerXslt |
-| Editor table of contents visibility	| Optional	| True or False	| /metadataConfig/editor/@hideSidebar |
-| Editor table of contents sections	| Required	| Assembly-Qualified Name (AQN)	| /metadataConfig/editor/forms/section/@class |
-| Pages included in metadata editor	| Required	| Assembly Qualified Name (AQN)	| /metadataConfig/editor/forms/section/page/@class |
-| Page validation rules evaluated by the metadata editor	| Optional	| /metadataConfig/editor/forms/section/page/validation/* |
+| Property | Optionality | Domain | XPath |
+| ---- | ---- | ---- | ---- |
+| Profile Name | Required | ItemDescription, ISO19139, NAP, INSPIRE, or FGDC | /metadataConfig/@ArcGISProfile |
+| Validate Page Content	| Optional | True or False | /metadataConfig/@ValidatePages |
+| Translator | Optional | Relative File Path | /metadataConfig/translator |
+| Validation Schema | Optional | Absolute File Path, or URL | /metadataConfig/validationSchemaURL |
+| Validation Namespace | Optional | URI | /metadataConfig/validationNamespaceURI |
+| Display XSLT | Required | Relative File Path, Absolute File Path, or URL | /metadataConfig/viewerXslt |
+| Editor table of contents visibility | Optional | True or False | /metadataConfig/editor/@hideSidebar |
+| Editor table of contents sections | Required | Assembly-Qualified Name (AQN) | /metadataConfig/editor/forms/section/@class |
+| Pages included in metadata editor | Required | Assembly Qualified Name (AQN) | /metadataConfig/editor/forms/section/page/@class |
+| Page validation rules evaluated by the metadata editor | Optional | ArcGIS metadata editor validation rules | /metadataConfig/editor/forms/section/page/validation/* |
 
 ### Profile Name
 Uniquely identifies the metadata standard or profile that is being adhered to by the metadata style. 
@@ -115,7 +115,7 @@ If Validation Schema identifies an XML Schema, specify the namespace that will b
 
 ### Display XSLT
 
-Relative File Path, Absolute File Path, or URL	| Determines the XSLT 1.0 stylesheet that will be used to display metadata in the Description tab.
+Determines the XSLT 1.0 stylesheet that will be used to display metadata in the Description tab.
 
 An item’s metadata is made available to the ArcGIS metadata editor as an XML document. To display this information, an XSLT stylesheet generates an HTML page. The XSLT must operate in a manner that is consistent with Microsoft .NET Framework; a stylesheet that works in XML Spy or Firefox may not work in ArcGIS due to .NET Framework requirements, even if it can interpret the ArcGIS metadata format.
 
@@ -149,7 +149,7 @@ If the page identified by the fully qualified name or its assembly can’t be fo
 
 ### Page validation rules evaluated by the metadata editor
 
-ArcGIS metadata editor validation rules	| Determines the rules that will be used to evaluate the content that may be entered on that page.
+Determines the rules that will be used to evaluate the content that may be entered on that page.
 
 If a page has a validation element that contains a set of rules, the ArcGIS metadata editor will use those rules to evaluate the content associated with that page. If all rules pass, the page’s icon in the table of contents will have a green check mark. If any rule fails, the page’s icon will have a red X. The message associated with a failed rule appears at the top of the page.
 
