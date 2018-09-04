@@ -283,6 +283,7 @@ The MetadataContacts.xaml page also references the controls defined in the CI_Re
 ```
 
 The three remaining <label,XPath> pairs are used to associate the validation rule with these three TextBox controls that allow you to provide an individual, organization, or position name for the contact. The validation rule is associated with the anchor on each of the three controls; they display with a red background when the validation rule fails. No error messages are defined on the Metadatacontacts.xaml page in association with the anchors on the individual TextBox controls.
+
 When content is provided in any one of these three controls, the validation rules are evaluated again and this time both the condition and the validation rule will succeed. The error message is removed from the top of the page, and all three controls return to their normal display.
 
 ## Checking the data type of an element’s content
@@ -323,6 +324,7 @@ The TextBox controls defined on the EX_VerticalExtent.xaml page are used to prov
 These controls have a v:MetadataRules.Rules attribute used to associate the control with the data type validation rule resource defined at the top of the XAML page. The validation rule whose Key value matches the value of the MetadataRules.Rules attribute will be used to test the control’s content and display the appropriate message if the content has the wrong data type. The labels associated with the data type validation rules are highlighted in gray in the example above. 
 
 These controls are also associated with existence validation rules that are defined in the metadata style. They have a v:Nav.AnchorName attribute whose <label,XPath> pair associates the control with those rules and their error messages. The XPath of the anchor must match the XPath of the control’s content in the same manner as for other anchors. The labels are highlighted in yellow and the XPaths are highlighted in blue in the example above. Because the data type validation rules and existence validation rules use the same label, both sets of rules will use the same anchor on the input control. 
+
 Sometimes you need to set upper and lower bounds on the numeric value that can be stored in an element. An example of this can be found on the MD_ImageDescription.xaml page, where controls for providing content describing the percentage cloud cover obscuring an image is defined as illustrated below. 
 
 ```xml
@@ -330,6 +332,7 @@ Sometimes you need to set upper and lower bounds on the numeric value that can b
 ```
 
 When the validation rule for real numbers is defined in the page resources, a minimum and maximum value for the control’s content is also specified. You can provide only a minimum or only a maximum value if it is appropriate to do so.
+
 In other cases, a metadata element’s value must be an integer rather than a real number. An example of this can be found on the MD_VectorSpatialRepresentation.xaml page, where a count of the number of features in a dataset can be provided. Minimum and maximum values can also be provided for integer elements in the same manner, if it is appropriate to do so.
 
 ```xml
