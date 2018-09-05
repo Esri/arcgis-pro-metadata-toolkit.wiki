@@ -141,7 +141,7 @@ If you create a custom page for the ArcGIS metadata editor, you must also create
 If your custom page does not have any validation rules, it can be added to the appropriate section using the following format. A metadata style may include pages from several different custom libraries.
 
 ```xml
-        <page class="[Namespace].[Page class name],[Assembly name]"></page>
+<page class="[Namespace].[Page class name],[Assembly name]"></page>
 ```
 
 The namespace, page class name, and assembly name are all case-sensitive. Examples of building custom pages and adding them to a custom metadata style are provided later in this document.
