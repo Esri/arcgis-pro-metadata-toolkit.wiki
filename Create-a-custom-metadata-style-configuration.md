@@ -22,19 +22,19 @@ Similarly, you might want to use one of the metadata styles provided with ArcGIS
 Suppose you generally want to follow the FGDC CSDGM guidelines, but you prefer to record a smaller amount of information than it requires. You can leave the pages in the metadata editor as they are, but change the rules that appear in the metadata editor to require less information. If you want to keep a page in the metadata editor, but no information on that page should be considered required, remove the entire validation group of elements. You can also delete individual rules from a page as appropriate. In this example, the Overview > Citation page validation rules have been modified to eliminate all rules pertaining to optional metadata content that may be provided; the change was made to a copy of the FGDC CSDGM Metadata.cfg file. 
 
 ```xml
-        <page class="ESRI.ArcGIS.Metadata.Editor.Pages.DatasetCitation">
-          <validation>
-            <for xpath="//dataIdInfo/idCitation[resTitle | date]">
+<page class="ESRI.ArcGIS.Metadata.Editor.Pages.DatasetCitation">
+  <validation>
+    <for xpath="//dataIdInfo/idCitation[resTitle | date]">
 
-              <!-- title is required -->
-              <exists xpath="resTitle[. != '']" ref="resTitle"/>
+      <!-- title is required -->
+      <exists xpath="resTitle[. != '']" ref="resTitle"/>
 
-              <!-- publication date is required -->
-              <exists xpath="date/pubDate[. != '']" ref="pubDate"/>
+      <!-- publication date is required -->
+      <exists xpath="date/pubDate[. != '']" ref="pubDate"/>
 
-            </for>            
-          </validation>
-        </page>
+    </for>            
+  </validation>
+</page>
 ```
 
 Adding custom validation rules is discussed in Customizing the validation rules for a page. 
