@@ -54,6 +54,7 @@ _Visual Studio 2015:_ The **Download and Install** dialog box for ArcGIS Pro Met
 Verify that the ArcGIS Pro Metadata Toolkit is installed in Visual Studio. You should see an ArcGIS folder within the set of New Project templates for Visual C#. 
 
 
+
 Note: After installation, the Extensions and Updates dialog box can be used to enable, disable, update, or uninstall the ArcGIS Pro Metadata Toolkit for .NET packages.
 
 See ProGuide: Build your first add-in to learn how to create add-ins to customize and extend ArcGIS Pro.
