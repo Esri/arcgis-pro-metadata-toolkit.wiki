@@ -13,8 +13,8 @@ Visual Studio: 2015, 2017
 This ProGuide explains how to install and uninstall ArcGIS Pro Metadata Toolkit for .NET.
 
 **In this topic**
-* [Install ArcGIS Pro Metadata Toolkit for .NET](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki#install)
-* [Uninstall ArcGIS Pro Metadata Toolkit for .NET](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki#uninstall)
+* [Install ArcGIS Pro Metadata Toolkit for .NET](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/ProGuide-ArcGIS-Pro-Metadata-Toolkit-Installation#install-arcgis-pro-metadata-toolkit-for-.net)
+* [Uninstall ArcGIS Pro Metadata Toolkit for .NET](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/ProGuide-ArcGIS-Pro-Metadata-Toolkit-Installation#uninstall-arcgis-pro-metadata-toolkit-for-.net)
 
 ***
 
