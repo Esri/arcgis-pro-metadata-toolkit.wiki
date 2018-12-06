@@ -10,6 +10,7 @@ Extend ArcGIS Pro with ArcGIS Pro Metadata Toolkit. The ArcGIS Pro Metadata Tool
 * [Installing ArcGIS Pro Metadata Toolkit](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki#installing-arcgis-pro-metadata-toolkit)
 * [ArcGIS Pro Metadata Toolkit components](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki#arcgis-pro-metadata-toolkit-components)
 * [ArcGIS Pro Metadata Toolkit templates](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki#arcgis-pro-metadata-toolkit-templates)
+* [Get Started](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki#arcgis-pro-metadata-toolkit-getstarted)
 
 ## Introduction[](#intro)
 
@@ -54,3 +55,6 @@ ArcGIS Pro Metadata Toolkit provides the following project templates:
 | C#	| VB	| Name	|
 | ----- | -----	| -----	|
 |	|	| ArcGIS Pro Custom Metadata Editor Source Project template |
+
+## Get Started[](#arcgis-pro-metadata-toolkit-getstarted)
+See Build your first add-in for step-by-step instructions on creating a basic button that appears on the ArcGIS Pro ribbon.
