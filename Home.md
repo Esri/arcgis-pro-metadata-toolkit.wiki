@@ -54,4 +54,3 @@ ArcGIS Pro Metadata Toolkit provides the following project templates:
 | C#	| VB	| Name	|
 | ----- | -----	| -----	|
 |	|	| ArcGIS Pro Custom Metadata Editor Source Project template |
-|	|	| ArcGIS Pro New Metadata Editor Page Project template |
