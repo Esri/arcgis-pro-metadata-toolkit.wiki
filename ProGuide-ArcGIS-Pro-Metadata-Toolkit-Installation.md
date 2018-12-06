@@ -1,6 +1,6 @@
 ProGuide ArcGIS Pro Metadata Toolkit Installation
 
-'''
+```
 Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
@@ -8,7 +8,7 @@ Organization:  Esri, http://www.esri.com
 Date:          6/7/2018
 ArcGIS Pro:    2.2
 Visual Studio: 2015, 2017
-'''
+```
 
 This ProGuide explains how to install and uninstall ArcGIS Pro Metadata Toolkit for .NET.
 
