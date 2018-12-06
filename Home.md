@@ -16,21 +16,18 @@ Extend ArcGIS Pro with ArcGIS Pro Metadata Toolkit. The ArcGIS Pro Metadata Tool
 The ArcGIS Metadata Toolkit provides information and supports the following activities relating to the creation and management of metadata in ArcGIS Pro. Customization of the metadata experience in ArcMap, ArcCatalog, ArcGlobe, and ArcScene is not supported by this toolkit.
 
 - Document the XML format in which an item’s metadata is made available to the metadata editor.
-- Change the manner in which metadata is displayed.
-- Change the settings used to populate the metadata geoprocessing tools when buttons are clicked in the Description tab.
-    - Specify the Translator used to export metadata to a standard XML format.
-    - Specify if and how the metadata may be validated using an XML Schema or XML DTD.
 - Change the pages included in the metadata editor, except for the Item Description page, which must be included.
 - Change the values provided in drop-down lists in the metadata editor.
 - Change the validation rules associated with the content that can be provided in the metadata editor.
 - Change the elements included in an existing metadata page, except for metadata elements that are required by ArcGIS software.
 - Add a custom metadata element to a page and to the ArcGIS metadata format.
 - Add a custom page to the metadata editor.
+- Change the manner in which metadata is displayed.
+- Change the Translator that is specified by default in the Export Metadata and Import Metadata dialog boxes. The Translator converts an item's ArcGIS metadata to a standard XML format, or converts metadata in a standard XML format to ArcGIS metadata.
 
 The ArcGIS Metadata Toolkit is not intended to be used for the following purposes.
 
 - Change the manner in which ArcGIS software communicates with the metadata editor or an item’s metadata.
-- Change the buttons that appear in the Description tab.
 - Change the entire metadata editor to store content in a different XML format instead of storing content in the ArcGIS metadata format.
 
 ## Requirements[](#requirements)
@@ -38,7 +35,7 @@ The ArcGIS Pro Metadata Toolkit has the same requirements as the ArcGIS Pro SDK 
 * [Requirements](https://github.com/Esri/arcgis-pro-sdk/wiki#requirements)
 
 ## Installing ArcGIS Pro Metadata Toolkit[](#installing-arcgis-pro-metadata-toolkit)
-After the ArcGIS Pro SDE for .NET has been downloaded and installed, the ArcGIS Pro Metadata Toolkit can also be downloaded and installed from within Visual Studio.
+After the ArcGIS Pro SDK for .NET has been downloaded and installed, the ArcGIS Pro Metadata Toolkit can also be downloaded and installed from within Visual Studio.
 * [Installing ArcGIS Pro SDK for .NET](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Installation-and-Upgrade)
 * Installing ArcGIS Pro Metadata Toolkit
 
