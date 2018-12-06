@@ -1,6 +1,6 @@
 # ArcGIS Pro Metadata Toolkit
 
-Extend ArcGIS Pro with ArcGIS Pro Metadata Toolkit. The ArcGIS Pro Metadata Toolkit is based on the add-in and configurations extensibility pattern. This toolkit provides resources to support customizing the pages that appear in the ArcGIS Pro metadata editor to suit your organizational, community, or regional requirements. Your modifications can be distributed as an add-in.
+Extend ArcGIS Pro with ArcGIS Pro Metadata Toolkit. The ArcGIS Pro Metadata Toolkit is based on the add-in and configurations extensibility pattern. This toolkit provides resources to support customizing the pages that appear in the ArcGIS Pro metadata editor to suit your organizational, community, or regional requirements. Your modifications can be distributed as an ArcGIS Pro Add-In.
 
 ***
 
@@ -13,7 +13,7 @@ Extend ArcGIS Pro with ArcGIS Pro Metadata Toolkit. The ArcGIS Pro Metadata Tool
 
 ## Introduction[](#intro)
 
-The ArcGIS Metadata Toolkit provides information and supports the following activities relating to the creation and management of metadata in the ArcMap, ArcCatalog, and ArcGlobe ArcGIS for Desktop applications. Customization of the metadata experience in ArcGIS Pro is not supported by this toolkit.
+The ArcGIS Metadata Toolkit provides information and supports the following activities relating to the creation and management of metadata in ArcGIS Pro. Customization of the metadata experience in ArcMap, ArcCatalog, ArcGlobe, and ArcScene is not supported by this toolkit.
 
 - Document the XML format in which an item’s metadata is made available to the metadata editor.
 - Change the manner in which metadata is displayed.
