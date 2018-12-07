@@ -22,28 +22,30 @@ The following steps are required to build and test the toolkit’s custom metada
 5. Click OK.
     - A new project is created that contains all of the metadata editor pages included with the toolkit as well as a new blank custom page.
 6. Build this project.
+7. Run the project by clicking the **Start** button.
+    - ArcGIS Pro will start.
+8. Open any project.
+9. Click the **Project** tab on the ribbon and click **Options**.
+10. In the **Options** dialog box, click the **Metadata** tab.
+11. Click the **Metadata style** drop-down list and click the metadata style for your custom metadata editor, e.g. CustomMetadataEditor1 Metadata Toolkit Editor.
+12. Click OK.
+13. Click the Back button at the top of the menu to return to the project.
+14. Click the **View** menu on the ribbon, and click **Catalog View** in the **Windows** group.
+15. Click Databases in the **Contents** pane, then click the project's default geodatabase in the catalog view's contents list.
+16. On the catalog view's tab on the ribbon in the **Metadata** group, click **Edit**.
+    - All pages included in the ArcGIS Pro Metadata Toolkit are present in the editor. This includes copies of the metadata editor pages provided with ArcGIS Pro but which are derived from your custom metadata editor project instead of the installed version of ArcGIS Pro. A sample Custom Page is also included in the Overview group of pages.
+17. Make some edits to the item's metadata on the Item Description page in the metadata editor.
+18. Click Save on the Metadata tab on the ribbon to save your changes.
+19. Close the metadata editor view to stop editing the item's metadata.
+20. If the Details panel is not open in the catalog view, click the Show/Hide Details Panel button in the top right corner to open it.
+    - You can see the changes you saved to the item's metadata.
 
-2. Open the CustomMetadataEditor solution in Visual Studio.
-3. Examine the project’s references in the Solution Explorer window. Add references to the files listed below by clicking the Project > Add Reference menu option. Use the Browse tab to browse to and select these files in the <ArcGIS Installation Location>\bin folder. As each reference is added, the warning symbol for that file will disappear in the Solution Explorer window.
 
-    * ESRI.ArcGIS.ItemIndex.dll
-    * ESRI.ArcGIS.MetadataEditor.dll
-    * ESRI.ArcGIS.SearchCore.dll
-    * WPFToolkit.dll
-
-    If you have trouble adding a reference to the project, remove the existing broken reference and add the reference again.
-
-4. Build the CustomMetadataEditor project. This creates a new CustomMetadataEditor.dll in the project’s bin folder.
-5. Copy the CustomMetadataEditor.dll to the <ArcGIS Installation Location>\bin folder.
+# More stuff
 6. Copy the Custom Metadata Editor All Pages.cfg metadata style configuration file from the ArcGIS Metadata Toolkit 10.6\Examples\custom metadata styles folder to the <ArcGIS Installation Location>\Metadata\Config folder.
 7. The Custom Metadata Editor All Pages.cfg metadata style uses the XML.xsl stylesheet provided with this toolkit for display. Copy this custom stylesheet from the ArcGIS Metadata Toolkit 10.6\Examples\custom display folder to <ArcGIS Installation Location>\Metadata\Stylesheets.
-8. Start an ArcGIS for Desktop application such as ArcCatalog.
-9. Open the application’s Options dialog box, for example, by clicking Customize > ArcCatalog Options.
-10. Click the Metadata tab.
-11. Choose the Custom Metadata Editor All Pages style in the drop-down list.
-12. Click OK.
-13. If the Description tab is active, click another tab and click the Description tab again to reload the ArcGIS metadata editor based on the new configuration.
-14. View an item’s metadata in the Description Tab.
+
+
 15. Click Edit. All pages provided with ArcGIS are present in the editor; the pages provided with ArcGIS for Desktop are replaced by the equivalent pages derived from the CustomMetadataEditor.dll.
 16. _NEED TO ADD STEPS TO COVER CREATING THE CUSTOM METADATA EDITOR CONFIGURATION REPLACING THE FOLLOWING STEPS FROM BEFORE_ Provide a new name for the custom editor that will appear in the ArcGIS Pro Options dialog box
 17. Reference sample files provided with the toolkit in the configuration (add these into the project as resources?)
