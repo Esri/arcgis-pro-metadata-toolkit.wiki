@@ -55,14 +55,14 @@ Verify that the ArcGIS Pro Metadata Toolkit is installed in Visual Studio. You s
 
 ![ArcGIS Pro Metadata Toolkit Template](https://camo.githubusercontent.com/d0ffc78eb7d0ec631ed25bf013052ed477705dd2/687474703a2f2f457372692e6769746875622e696f2f6172636769732d70726f2d73646b2f696d616765732f496e7374616c6c6174696f6e2d496e737472756374696f6e732f4172634749535f50726f5f416464696e735f4353312e706e67 "ArcGIS Pro Metadata Toolkit Template")
 
-Note: After installation, the Extensions and Updates dialog box can be used to enable, disable, update, or uninstall the ArcGIS Pro Metadata Toolkit packages.
+Note: After installation, the **Extensions and Updates** dialog box can be used to enable, disable, update, or uninstall the ArcGIS Pro Metadata Toolkit and other ArcGIS Pro SDK for .NET packages.
 
 See ProGuide: Build your first add-in to learn how to create add-ins to customize and extend ArcGIS Pro.
 
 ## Uninstall ArcGIS Pro Metadata Toolkit[](#uninstall-arcgis-pro-metadata-toolkit)
 1. Start Visual Studio.
 2. On the **Tools** menu, choose **Extensions and Updates**.
-3. Click **Installed** folder on the left and choose **All**.
+3. Click **Installed** on the left and choose **All**.
 4. Find the ArcGIS Pro Metadata Toolkit package and click the **Uninstall** button.
 
 ![ArcGIS Pro Metadata Toolkit Uninstall](https://camo.githubusercontent.com/4845579b305d4c0ca64b865a890dfe72ccd75b77/687474703a2f2f457372692e6769746875622e696f2f6172636769732d70726f2d73646b2f696d616765732f4641512f767369782d756e696e7374616c6c2e706e67 "ArcGIS Pro Metadata Toolkit Uninstall")
