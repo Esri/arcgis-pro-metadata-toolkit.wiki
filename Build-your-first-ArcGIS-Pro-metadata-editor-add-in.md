@@ -15,7 +15,14 @@ The CustomMetadataEditor project uses the following set of folders:
 ## Compile and test the custom metadata editor without changes
 The following steps are required to build and test the toolkit’s custom metadata pages.
 
-1. Copy the contents CustomMetadataEditor Source folder for the appropriate version of Visual Studio to a suitable location.
+1. In Visual Studio, click the **File** menu and click **New > Project**.
+2. In the **New Project** dialog box, click **Installed > Visual C# > ArcGIS** on the left.
+3. Click ArcGIS Pro Metadata Toolkit in the list.
+4. At the bottom of the New Project dialog box, provide a name for the project such as CustomMetadataEditor1, and a location such as C:\test\ProCustomMetadataEditor.
+5. Click OK.
+    - A new project is created that contains all of the metadata editor pages included with the toolkit as well as a new blank custom page.
+6. Build this project.
+
 2. Open the CustomMetadataEditor solution in Visual Studio.
 3. Examine the project’s references in the Solution Explorer window. Add references to the files listed below by clicking the Project > Add Reference menu option. Use the Browse tab to browse to and select these files in the <ArcGIS Installation Location>\bin folder. As each reference is added, the warning symbol for that file will disappear in the Solution Explorer window.
 
