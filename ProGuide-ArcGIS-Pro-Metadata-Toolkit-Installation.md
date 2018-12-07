@@ -19,19 +19,19 @@ This ProGuide explains how to install and uninstall ArcGIS Pro Metadata Toolkit.
 ***
 
 ## Install ArcGIS Pro Metadata Toolkit[](#install-arcgis-pro-metadata-toolkit-for-.net)
-ArcGIS Pro Metadata Toolkit templates and utilities are available as Visual Studio extensions (.vsix files). You do not need administrative access or elevated user permissions to install ArcGIS Pro Metadata Toolkit.
+The ArcGIS Pro Metadata Toolkit template is available as a Visual Studio extension (.vsix file). You do not need administrative access or elevated user permissions to install ArcGIS Pro Metadata Toolkit.
 
 To install ArcGIS Pro Metadata Toolkit, complete the following steps:
 
 1. Start Visual Studio.
 2. On the **Tools** menu, choose **Extensions and Updates**.
-3. Search for ArcGIS Pro Metadata Toolkit:
-* _Visual Studio 2015:_ Expand the **Online** folder on the left and choose **Visual Studio Gallery**.
-* _Visual Studio 2017:_ Expand the **Online** folder on the left and choose **Visual Studio Marketplace**.
+3. In the **Extensions and Updates** dialog box, search for ArcGIS Pro Metadata Toolkit:
+* _Visual Studio 2015:_ Click **Online** on the left and choose **Visual Studio Gallery**.
+* _Visual Studio 2017:_ Click **Online** on the left and choose **Visual Studio Marketplace**.
 
 ![Visual Studio Marketplace](https://camo.githubusercontent.com/1a9848e9e9dfc351f94afdfe34711b959827ea6e/687474703a2f2f457372692e6769746875622e696f2f6172636769732d70726f2d73646b2f696d616765732f496e7374616c6c6174696f6e2d496e737472756374696f6e732f4f6e6c696e655f4f7074696f6e312e706e67 "Visual Studio Marketplace")
 
-4. Type ArcGIS Pro in the search box in the upper right corner of the **Extensions and Updates** dialog box. The ArcGIS Pro Metadata Toolkit will be included in the search results list along with other ArcGIS Pro SDK packages.
+4. Type ArcGIS Pro in the search box in the upper right corner of the **Extensions and Updates** dialog box. ArcGIS Pro Metadata Toolkit will appear in the search results list along with other ArcGIS Pro SDK packages.
 
 ![ArcGIS Pro SDK Search](https://camo.githubusercontent.com/4684038247f8ef6663402d1269609a12d70efe16/687474703a2f2f457372692e6769746875622e696f2f6172636769732d70726f2d73646b2f696d616765732f496e7374616c6c6174696f6e2d496e737472756374696f6e732f536561726368312e706e67 "ArcGIS Pro SDK Search")
 
@@ -51,7 +51,7 @@ _Visual Studio 2015:_ The **Download and Install** dialog box for ArcGIS Pro Met
 
 ![ArcGIS Pro SDK Install](https://camo.githubusercontent.com/8ee3bc697621574e65f6de055d5ba3ce94bebfaa/687474703a2f2f457372692e6769746875622e696f2f6172636769732d70726f2d73646b2f696d616765732f496e7374616c6c6174696f6e2d496e737472756374696f6e732f53444b5f496e7374616c6c2e706e67 "ArcGIS Pro SDK Install")
 
-Verify that the ArcGIS Pro Metadata Toolkit is installed in Visual Studio. You should see an ArcGIS folder within the set of New Project templates for Visual C#. 
+7. Verify that the ArcGIS Pro Metadata Toolkit is installed in Visual Studio. You should see an ArcGIS folder within the set of New Project templates for Visual C#. 
 
 ![ArcGIS Pro Metadata Toolkit Template](https://camo.githubusercontent.com/d0ffc78eb7d0ec631ed25bf013052ed477705dd2/687474703a2f2f457372692e6769746875622e696f2f6172636769732d70726f2d73646b2f696d616765732f496e7374616c6c6174696f6e2d496e737472756374696f6e732f4172634749535f50726f5f416464696e735f4353312e706e67 "ArcGIS Pro Metadata Toolkit Template")
 
