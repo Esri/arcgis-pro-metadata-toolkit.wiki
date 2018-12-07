@@ -57,7 +57,7 @@ _Visual Studio 2015:_ The **Download and Install** dialog box for ArcGIS Pro Met
 
 Note: After installation, the **Extensions and Updates** dialog box can be used to enable, disable, update, or uninstall the ArcGIS Pro Metadata Toolkit and other ArcGIS Pro SDK for .NET packages.
 
-See ProGuide: Build your first add-in to learn how to create add-ins to customize and extend ArcGIS Pro.
+See [ProGuide: Build your first ArcGIS Pro metadata editor add-in](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/ProGuide:-Build-your-first-ArcGIS-Pro-metadata-editor-add-in) to learn how to create add-ins to customize and extend ArcGIS Pro.
 
 ## Uninstall ArcGIS Pro Metadata Toolkit[](#uninstall-arcgis-pro-metadata-toolkit)
 1. Start Visual Studio.
