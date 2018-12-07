@@ -51,7 +51,7 @@ _Visual Studio 2015:_ The **Download and Install** dialog box for ArcGIS Pro Met
 
 ![ArcGIS Pro SDK Install](https://camo.githubusercontent.com/8ee3bc697621574e65f6de055d5ba3ce94bebfaa/687474703a2f2f457372692e6769746875622e696f2f6172636769732d70726f2d73646b2f696d616765732f496e7374616c6c6174696f6e2d496e737472756374696f6e732f53444b5f496e7374616c6c2e706e67 "ArcGIS Pro SDK Install")
 
-7. Verify that the ArcGIS Pro Metadata Toolkit is installed in Visual Studio. You should see an ArcGIS folder within the set of New Project templates for Visual C#. 
+7. Verify that the ArcGIS Pro Metadata Toolkit is installed in Visual Studio. Click the **File** menu and click New > Project. In the **New Project** dialog box, click Installed > Visual C# > ArcGIS on the left. ArcGIS Pro Metadata Toolkit should be included in the list of New Project templates that are available for Visual C#. 
 
 ![ArcGIS Pro Metadata Toolkit Template](https://camo.githubusercontent.com/d0ffc78eb7d0ec631ed25bf013052ed477705dd2/687474703a2f2f457372692e6769746875622e696f2f6172636769732d70726f2d73646b2f696d616765732f496e7374616c6c6174696f6e2d496e737472756374696f6e732f4172634749535f50726f5f416464696e735f4353312e706e67 "ArcGIS Pro Metadata Toolkit Template")
 
