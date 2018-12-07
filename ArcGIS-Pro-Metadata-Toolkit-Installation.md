@@ -1,4 +1,4 @@
-# ProGuide ArcGIS Pro Metadata Toolkit Installation
+# ArcGIS Pro Metadata Toolkit Installation
 
 ```
 Language:      C#
