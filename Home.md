@@ -57,4 +57,4 @@ ArcGIS Pro Metadata Toolkit provides the following project templates:
 |	|	| ArcGIS Pro Custom Metadata Editor Source Project template |
 
 ## Get started[](#get-started)
-See "Build your first add-in" for step-by-step instructions on creating a basic button that appears on the ArcGIS Pro ribbon.
+See [Build your first ArcGIS Pro metadata editor add-in](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/ProGuide:-Build-your-first-ArcGIS-Pro-metadata-editor-add-in) for step-by-step instructions on creating a custom metadata editor that is available in the ArcGIS Pro Options dialog box on the Metadata tab.
