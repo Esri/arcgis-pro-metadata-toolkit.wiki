@@ -26,8 +26,8 @@ To install ArcGIS Pro Metadata Toolkit, complete the following steps:
 1. Start Visual Studio.
 2. Click the **Tools** menu and click **Extensions and Updates**.
 3. In the **Extensions and Updates** dialog box, search for ArcGIS Pro Metadata Toolkit:
-* _Visual Studio 2015:_ Click **Online** on the left and choose **Visual Studio Gallery**.
-* _Visual Studio 2017:_ Click **Online** on the left and choose **Visual Studio Marketplace**.
+* _Visual Studio 2015:_ Click **Online** on the left and click **Visual Studio Gallery**.
+* _Visual Studio 2017:_ Click **Online** on the left and click **Visual Studio Marketplace**.
 
 ![Visual Studio Marketplace](https://camo.githubusercontent.com/1a9848e9e9dfc351f94afdfe34711b959827ea6e/687474703a2f2f457372692e6769746875622e696f2f6172636769732d70726f2d73646b2f696d616765732f496e7374616c6c6174696f6e2d496e737472756374696f6e732f4f6e6c696e655f4f7074696f6e312e706e67 "Visual Studio Marketplace")
 
