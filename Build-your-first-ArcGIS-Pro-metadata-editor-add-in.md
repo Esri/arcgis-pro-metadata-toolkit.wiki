@@ -39,7 +39,9 @@ The following steps are required to build and test the toolkit’s custom metada
 19. Close the metadata editor view to stop editing the item's metadata.
 20. If the Details panel is not open in the catalog view, click the Show/Hide Details Panel button in the top right corner to open it.
     - You can see the changes you saved to the item's metadata.
+21. Stop debugging in Visual Studio.
 
+If you browse into the Visual Studio project's bin folder for that was created when the project was compiled, you can see an ArcGIS Pro Add-In was created.
 
 # More stuff
 6. Copy the Custom Metadata Editor All Pages.cfg metadata style configuration file from the ArcGIS Metadata Toolkit 10.6\Examples\custom metadata styles folder to the <ArcGIS Installation Location>\Metadata\Config folder.
