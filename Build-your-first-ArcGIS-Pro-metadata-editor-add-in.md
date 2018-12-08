@@ -2,18 +2,10 @@
 
 The complete source code for the pages provided with the ArcGIS Pro metadata editor are included in this Visual Studio project template. 
 
-While the code for the pages is the same as that provided in ArcGIS Pro, projects created from this template use a different namespace, and any pages you customize are compiled into a separate assembly. This allows pages that you customize to be used in the ArcGIS Pro metadata editor alongside pages provided with ArcGIS Pro with no conflict. 
-
-The default namespace CustomMetadataEditor and default build target CustomMetadataEditor.dll are used; these should be changed to more appropriate names before any customizations are distributed. 
-
-The CustomMetadataEditor project uses the following set of folders:
-* Icons—The graphic icons used throughout the editor
-* Pages—The WPF user controls that define the forms for editing metadata
-* Properties—The string resources and code lists used in the editor
-* Themes—The location of generic.xaml containing all the visual styles used in the project
+While the code for the pages is the same as that provided in ArcGIS Pro, projects created from this template use a different namespace, and any pages you customize are compiled into an ArcGIS Pro Add-In (.esriAddinX file). This allows pages that you customize to be used in the ArcGIS Pro metadata editor alongside pages provided with ArcGIS Pro with no conflict. 
 
 ## Compile and test the custom metadata editor without changes
-The following steps are required to build and test the toolkit’s custom metadata pages.
+The following steps are required to build and test the toolkit’s custom metadata editor.
 
 1. In Visual Studio, click the **File** menu and click **New > Project**.
 2. In the **New Project** dialog box, click **Installed > Visual C# > ArcGIS** on the left.
@@ -44,6 +36,16 @@ The following steps are required to build and test the toolkit’s custom metada
 If you browse into the Visual Studio project's bin folder for that was created when the project was compiled, you can see an ArcGIS Pro Add-In was created.
 
 # More stuff
+
+The default namespace CustomMetadataEditor and default build target CustomMetadataEditor.dll are used; these should be changed to more appropriate names before any customizations are distributed. 
+
+The CustomMetadataEditor project uses the following set of folders:
+* Icons—The graphic icons used throughout the editor
+* Pages—The WPF user controls that define the forms for editing metadata
+* Properties—The string resources and code lists used in the editor
+* Themes—The location of generic.xaml containing all the visual styles used in the project
+
+
 6. Copy the Custom Metadata Editor All Pages.cfg metadata style configuration file from the ArcGIS Metadata Toolkit 10.6\Examples\custom metadata styles folder to the <ArcGIS Installation Location>\Metadata\Config folder.
 7. The Custom Metadata Editor All Pages.cfg metadata style uses the XML.xsl stylesheet provided with this toolkit for display. Copy this custom stylesheet from the ArcGIS Metadata Toolkit 10.6\Examples\custom display folder to <ArcGIS Installation Location>\Metadata\Stylesheets.
 
