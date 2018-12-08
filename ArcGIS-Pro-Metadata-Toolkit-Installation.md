@@ -45,7 +45,7 @@ _Visual Studio 2017:_ ArcGIS Pro Metadata Toolkit will be scheduled for install 
 
 The VSIX Installer dialog will appear. Click **Modify** to install ArcGIS Pro Metadata Toolkit. Proceed with the VSIX Install wizard to complete the installation.
 
-![ArcGIS Pro SDK Install](https://camo.githubusercontent.com/be3b31ec7580f606bd882535023266e4252cee76/687474703a2f2f457372692e6769746875622e696f2f6172636769732d70726f2d73646b2f696d616765732f496e7374616c6c6174696f6e2d496e737472756374696f6e732f565349582d322e706e67 "ArcGIS Pro SDK Install")
+![ArcGIS Pro SDK Install](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/gh-pages/images/ArcGIS_Pro_Metadata_Toolkit_Installer.png "ArcGIS Pro SDK Install")
 
 _Visual Studio 2015:_ The **Download and Install** dialog box for ArcGIS Pro Metadata Toolkit appears. Click **Install** to complete the installation.
 
@@ -53,7 +53,7 @@ _Visual Studio 2015:_ The **Download and Install** dialog box for ArcGIS Pro Met
 
 7. Verify that the ArcGIS Pro Metadata Toolkit is installed in Visual Studio. Click the **File** menu and click **New > Project**. In the **New Project** dialog box, click **Installed > Visual C# > ArcGIS** on the left. ArcGIS Pro Metadata Toolkit should be included in the list of New Project templates that are available for Visual C#. 
 
-![ArcGIS Pro Metadata Toolkit Template](https://camo.githubusercontent.com/d0ffc78eb7d0ec631ed25bf013052ed477705dd2/687474703a2f2f457372692e6769746875622e696f2f6172636769732d70726f2d73646b2f696d616765732f496e7374616c6c6174696f6e2d496e737472756374696f6e732f4172634749535f50726f5f416464696e735f4353312e706e67 "ArcGIS Pro Metadata Toolkit Template")
+![ArcGIS Pro Metadata Toolkit Template](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/gh-pages/images/verify_toolkit_installed.png "ArcGIS Pro Metadata Toolkit Template")
 
 Note: After installation, the **Extensions and Updates** dialog box can be used to enable, disable, update, or uninstall ArcGIS Pro Metadata Toolkit and other ArcGIS Pro SDK for .NET packages.
 
