@@ -47,11 +47,11 @@ The CustomMetadataEditor project uses the following set of folders:
 
 
 6. Copy the Custom Metadata Editor All Pages.cfg metadata style configuration file from the ArcGIS Metadata Toolkit 10.6\Examples\custom metadata styles folder to the <ArcGIS Installation Location>\Metadata\Config folder.
+
 7. The Custom Metadata Editor All Pages.cfg metadata style uses the XML.xsl stylesheet provided with this toolkit for display. Copy this custom stylesheet from the ArcGIS Metadata Toolkit 10.6\Examples\custom display folder to <ArcGIS Installation Location>\Metadata\Stylesheets.
 
+16. Provide a new name for the custom editor that will appear in the ArcGIS Pro Options dialog box
 
-15. Click Edit. All pages provided with ArcGIS are present in the editor; the pages provided with ArcGIS for Desktop are replaced by the equivalent pages derived from the CustomMetadataEditor.dll.
-16. _NEED TO ADD STEPS TO COVER CREATING THE CUSTOM METADATA EDITOR CONFIGURATION REPLACING THE FOLLOWING STEPS FROM BEFORE_ Provide a new name for the custom editor that will appear in the ArcGIS Pro Options dialog box
 17. Reference sample files provided with the toolkit in the configuration (add these into the project as resources?)
 * <ArcGIS Installation Location>\Metadata\Stylesheets—custom metadata XSLT stylesheet for display
 * <ArcGIS Installation Location>\Metadata\Translator—custom translator configuration file for exporting metadata
@@ -59,8 +59,6 @@ The CustomMetadataEditor project uses the following set of folders:
 
 **NOTE:** When an update is provided for ArcGIS Pro, the add-in that provides the custom metadata editor must be recompiled against the new version of the _ESRI.ArcGIS.MetadataEditor.dll_. 
 
-
-This document does not intend to provide a complete tutorial for modifying the pages in the ArcGIS metadata editor or detailed XAML programming instructions. 
 
 Customizations should be made to the provided XAML pages and string resources as needed. 
 
