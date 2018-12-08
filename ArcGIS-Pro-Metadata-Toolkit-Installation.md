@@ -39,11 +39,7 @@ To install ArcGIS Pro Metadata Toolkit, complete the following steps:
 
 6. The installation experience after this point varies slightly depending on if you are using Visual Studio 2015 or 2017. Follow the appropriate section for the IDE you are working with.
 
-_Visual Studio 2017:_ ArcGIS Pro Metadata Toolkit will be scheduled for install when Visual Studio 2017 windows are closed. Click Close to dismiss the **Extensions and Update** dialog, and exit Visual Studio.
-
-![ArcGIS Pro SDK Install](https://camo.githubusercontent.com/1463146fb6dfe4a3c0d2b13b20ce76d705176a38/687474703a2f2f457372692e6769746875622e696f2f6172636769732d70726f2d73646b2f696d616765732f496e7374616c6c6174696f6e2d496e737472756374696f6e732f53444b5f496e7374616c6c5f312e706e67 "ArcGIS Pro SDK Install")
-
-The VSIX Installer dialog will appear. Click **Modify** to install ArcGIS Pro Metadata Toolkit. Proceed with the VSIX Install wizard to complete the installation.
+_Visual Studio 2017:_ ArcGIS Pro Metadata Toolkit will be scheduled for install when Visual Studio 2017 windows are closed. Click Close to dismiss the **Extensions and Update** dialog, and exit Visual Studio. The VSIX Installer dialog will appear. Click **Modify** to install ArcGIS Pro Metadata Toolkit. Proceed with the VSIX Install wizard to complete the installation.
 
 ![ArcGIS Pro SDK Install](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/gh-pages/images/ArcGIS_Pro_Metadata_Toolkit_Installer.png "ArcGIS Pro SDK Install")
 
