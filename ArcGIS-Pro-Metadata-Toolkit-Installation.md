@@ -33,7 +33,7 @@ To install ArcGIS Pro Metadata Toolkit, complete the following steps:
 
 4. Type ArcGIS Pro in the search box in the upper right corner of the **Extensions and Updates** dialog box and press Enter. ArcGIS Pro Metadata Toolkit will appear in the search results list along with other ArcGIS Pro SDK packages.
 
-![ArcGIS Pro SDK Search](https://camo.githubusercontent.com/4684038247f8ef6663402d1269609a12d70efe16/687474703a2f2f457372692e6769746875622e696f2f6172636769732d70726f2d73646b2f696d616765732f496e7374616c6c6174696f6e2d496e737472756374696f6e732f536561726368312e706e67 "ArcGIS Pro SDK Search")
+![ArcGIS Pro SDK Search](https://arcgis.github.io/arcgis-pro-metadata-toolkit/images/ArcGIS_Pro_SDK_Search.png "ArcGIS Pro SDK Search")
 
 5. Click ArcGIS Pro Metadata Toolkit in the search results list and click the **Download** button.
 
