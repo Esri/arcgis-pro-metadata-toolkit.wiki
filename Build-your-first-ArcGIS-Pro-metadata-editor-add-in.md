@@ -20,7 +20,7 @@ The following steps are required to build and test the toolkit’s custom metada
 9. Click the **Project** tab on the ribbon and click **Options**.
 10. In the **Options** dialog box, click the **Metadata** tab.
 11. Click the **Metadata style** drop-down list and click the metadata style for your custom metadata editor, e.g. CustomMetadataEditor1 Metadata Toolkit Editor.
-[Select Custom Metadata Style](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/gh-pages/images/get_started_select_custom_style.png)
+![Select Custom Metadata Style](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/gh-pages/images/get_started_select_custom_style.png "Select Custom Metadata Style")
 12. Click OK.
 13. Click the Back button at the top of the menu to return to the project.
 14. Click the **View** menu on the ribbon, and click **Catalog View** in the **Windows** group.
