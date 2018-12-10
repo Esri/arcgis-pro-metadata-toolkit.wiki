@@ -54,12 +54,12 @@ The CustomMetadataEditor project uses the following set of folders:
 
 The Config.daml file opens (by default) in Visual Studio. The Module1.cs file contains your add-in module code. The code will be similar to this:
 
-```
+```cs
 internalclassModule1 : Module {
 
     private static Module1 _this = null;
 
-	/// <summary>
+    /// <summary>
     /// Retrieve the singleton instance to this module here
     /// </summary>
 
