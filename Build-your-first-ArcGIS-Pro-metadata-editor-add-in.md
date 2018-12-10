@@ -8,6 +8,7 @@ While the code for the pages is the same as that provided in ArcGIS Pro, project
 The following steps are required to build and test the toolkit’s custom metadata editor.
 
 1. In Visual Studio, click the **File** menu and click **New > Project**.
+    - ![New Project](https://camo.githubusercontent.com/77a060c71c274e3a7114dce64858dc615c369c37/68747470733a2f2f657372692e6769746875622e696f2f6172636769732d70726f2d73646b2f696d616765732f436f6d6d6f6e2f4e657750726f6a6563742e706e67 "New Project")
 2. In the **New Project** dialog box, click **Installed > Visual C# > ArcGIS** on the left.
 3. Click ArcGIS Pro Metadata Toolkit in the list.
 4. At the bottom of the New Project dialog box, provide a name for the project such as CustomMetadataEditor1, and a location such as C:\test\ProCustomMetadataEditor.
