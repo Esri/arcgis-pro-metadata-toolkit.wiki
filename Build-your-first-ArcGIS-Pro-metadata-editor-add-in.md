@@ -57,7 +57,9 @@ The Config.daml file opens by default in Visual Studio. It defines both the add-
 The MetadataToolkitModule1.cs file contains your add-in module code. The code will be similar to this:
 
 ```cs
-internal class MetadataToolkitModule : Module {
+namespace CustomMetadataEditor1 {
+
+  internal class MetadataToolkitModule : Module {
 
     private static MetadataToolkitModule _this = null;
 
@@ -72,6 +74,7 @@ internal class MetadataToolkitModule : Module {
       }
     }
   }
+}
 ```
 
 The default namespace CustomMetadataEditor and default build target CustomMetadataEditor.dll are used; these should be changed to more appropriate names before any customizations are distributed. 
