@@ -42,36 +42,40 @@ If you browse into the Visual Studio project's bin folder for that was created w
 # ArcGIS Pro Metadata Toolkit project
 
 The Visual C# project has the following content:
+
 ![New Toolkit Project Content](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/gh-pages/images/get_started_solution_explorer.png "New Toolkit Project Content")
 
-The default namespace CustomMetadataEditor and default build target CustomMetadataEditor.dll are used; these should be changed to more appropriate names before any customizations are distributed. 
-
-The CustomMetadataEditor project uses the following set of folders:
-* Icons—The graphic icons used throughout the editor
-* Pages—The WPF user controls that define the forms for editing metadata
+A ArcGIS Pro Metadata Toolkit project includes the following folders:
 * Properties—The string resources and code lists used in the editor
-* Themes—The location of generic.xaml containing all the visual styles used in the project
+* Icons—The graphic icons used in the editor
+* Pages—The WPF user controls that define the forms for editing metadata
+* Sections—The groups of pages in the metadata editor's table of contents
+* Utils—The functions that are used to process metadata content
 
+The Config.daml file opens by default in Visual Studio. It defines both the add-in and the custom metadata style.  
 
-The Config.daml file opens (by default) in Visual Studio. The Module1.cs file contains your add-in module code. The code will be similar to this:
+The MetadataToolkitModule1.cs file contains your add-in module code. The code will be similar to this:
 
 ```cs
-internalclassModule1 : Module {
+internal class MetadataToolkitModule : Module {
 
-    private static Module1 _this = null;
+    private static MetadataToolkitModule _this = null;
 
     /// <summary>
     /// Retrieve the singleton instance to this module here
     /// </summary>
 
-    publicstaticModule1 Current {
+    public static MetadataToolkitModule Current {
       get 
-	  {
-        return _this ?? (_this = (Module1)FrameworkApplication.FindModule("ProAppModule_Module"));
+      {
+        return _this ?? (_this = (MetadataToolkitModule)FrameworkApplication.FindModule("CustomMetadataEditor1_Module"));
       }
     }
   }
 ```
+
+The default namespace CustomMetadataEditor and default build target CustomMetadataEditor.dll are used; these should be changed to more appropriate names before any customizations are distributed. 
+
 
 6. Copy the Custom Metadata Editor All Pages.cfg metadata style configuration file from the ArcGIS Metadata Toolkit 10.6\Examples\custom metadata styles folder to the <ArcGIS Installation Location>\Metadata\Config folder.
 
