@@ -30,7 +30,7 @@ The following steps are required to build and test the toolkit’s custom metada
 17. Make some edits to the item's metadata on the Item Description page in the metadata editor.
 18. Click Save on the Metadata tab on the ribbon to save your changes.
 19. Close the metadata editor view to stop editing the item's metadata.
-20. If the Details panel is not open in the catalog view, click the Show/Hide Details Panel button in the top right corner to open it.
+20. If the Details panel is not open in the catalog view, click the **Show/Hide Details Panel** button in the top right corner to open it.
     - You can see the changes you saved to the item's metadata.
 21. Stop debugging in Visual Studio.
 
