@@ -4,7 +4,7 @@ The complete source code for the pages provided with the ArcGIS Pro metadata edi
 
 While the code for the pages is the same as that provided in ArcGIS Pro, projects created from this template use a different namespace, and any pages you customize are compiled into an ArcGIS Pro Add-In (.esriAddinX file). This allows pages that you customize to be used in the ArcGIS Pro metadata editor alongside pages provided with ArcGIS Pro with no conflict. 
 
-## Compile and test the custom metadata editor without changes
+## Compile and test the custom metadata editor
 The following steps are required to build and test the toolkit’s custom metadata editor.
 
 1. In Visual Studio, click the **File** menu and click **New > Project**.
@@ -39,7 +39,7 @@ The following steps are required to build and test the toolkit’s custom metada
 
 If you browse into the Visual Studio project's bin folder for that was created when the project was compiled, you can see an ArcGIS Pro Add-In was created.
 
-# More stuff
+# ArcGIS Pro Metadata Toolkit project
 
 The default namespace CustomMetadataEditor and default build target CustomMetadataEditor.dll are used; these should be changed to more appropriate names before any customizations are distributed. 
 
