@@ -41,6 +41,8 @@ If you browse into the Visual Studio project's bin folder for that was created w
 
 # ArcGIS Pro Metadata Toolkit project
 
+The Visual C# project has the following content:
+
 The default namespace CustomMetadataEditor and default build target CustomMetadataEditor.dll are used; these should be changed to more appropriate names before any customizations are distributed. 
 
 The CustomMetadataEditor project uses the following set of folders:
@@ -49,6 +51,26 @@ The CustomMetadataEditor project uses the following set of folders:
 * Properties—The string resources and code lists used in the editor
 * Themes—The location of generic.xaml containing all the visual styles used in the project
 
+
+The Config.daml file opens (by default) in Visual Studio. The Module1.cs file contains your add-in module code. The code will be similar to this:
+
+```
+internalclassModule1 : Module {
+
+    private static Module1 _this = null;
+
+	/// <summary>
+    /// Retrieve the singleton instance to this module here
+    /// </summary>
+
+    publicstaticModule1 Current {
+      get 
+	  {
+        return _this ?? (_this = (Module1)FrameworkApplication.FindModule("ProAppModule_Module"));
+      }
+    }
+  }
+```
 
 6. Copy the Custom Metadata Editor All Pages.cfg metadata style configuration file from the ArcGIS Metadata Toolkit 10.6\Examples\custom metadata styles folder to the <ArcGIS Installation Location>\Metadata\Config folder.
 
