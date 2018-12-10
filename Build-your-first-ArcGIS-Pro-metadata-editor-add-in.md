@@ -27,6 +27,7 @@ The following steps are required to build and test the toolkit’s custom metada
 15. Click Databases in the **Contents** pane, then click the project's default geodatabase in the catalog view's contents list.
 16. On the catalog view's tab on the ribbon in the **Metadata** group, click **Edit**.
     - All pages included in the ArcGIS Pro Metadata Toolkit are present in the editor. This includes copies of the metadata editor pages provided with ArcGIS Pro but which are derived from your custom metadata editor project instead of the installed version of ArcGIS Pro. A sample Custom Page is also included in the Overview group of pages.
+    - ![Custom Pages Loaded](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/gh-pages/images/get_started_pages_loaded.png "Custom Pages Loaded")
 17. Make some edits to the item's metadata on the **Item Description** page in the metadata editor.
 18. Click **Save** on the **Metadata** tab on the ribbon to save your changes.
 19. Close the metadata editor view to stop editing the item's metadata.
