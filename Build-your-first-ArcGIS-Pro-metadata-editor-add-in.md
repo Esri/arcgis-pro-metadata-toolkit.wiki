@@ -54,7 +54,7 @@ A ArcGIS Pro Metadata Toolkit project includes the following folders:
 
 The Config.daml file opens by default in Visual Studio. It defines both the add-in and the custom metadata style.  
 
-The MetadataToolkitModule1.cs file contains your add-in module code. The code will be similar to this:
+The MetadataToolkitModule.cs file contains your add-in module code. The code will be similar to this:
 
 ```cs
 namespace CustomMetadataEditor1 {
@@ -76,28 +76,25 @@ namespace CustomMetadataEditor1 {
 }
 ```
 
-Note that the module contains a private reference to your module instance, which is a singleton. The string ProAppModule_Module is your module ID. Framework uses this ID to reference your module in the DAML file and to find your associated module instance in the FindModule method of the FrameworkApplication module. By default, your module class is called Module1. The default namespace is the name you entered on the New Project dialog box, which in this case, is ProAppModule.
+Note that the module contains a private reference to your module instance, which is a singleton. The string CustomMetadataEditor1_Module is your module ID. Framework uses this ID to reference your module in the DAML file and to find your associated module instance in the FindModule method of the FrameworkApplication module. By default, your module class is called MetadataToolkitModule. The default namespace is the name you entered on the New Project dialog box, which in this case, is CustomMetadataEditor1.
 
 Note also in the Config.daml file that the id attribute of the insertModule tag matches the ID within the Module1.cs file and the className attribute also matches the class name of the module.
 
 ```
 <modules>
-    <insertModule id="ProAppModule_Module" className="Module1" autoLoad="false" caption="Module1">
+    <insertModule id="CustomMetadataEditor1_Module" className="MetadataToolkitModule" autoLoad="false" caption="Metadata Toolkit Module">
 ```
 
-The default namespace CustomMetadataEditor and default build target CustomMetadataEditor.dll are used; these should be changed to more appropriate names before any customizations are distributed. 
+The portion of the Config.daml file that defines the metadata style includes the display name, which appears in the ArcGIS Pro Options dialog box. 
 
+```
+<categories>
+  <updateCategory refID="esri_metadata_metadataEditors">
+    <insertComponent id="CustomMetadataEditor1_metadataEditor_toolkit" className="ToolkitMetadataEditor">
+      <content type="ToolkitEditor" displayName="CustomMetadataEditor1 Metadata Toolkit Editor" ...
+```
 
-6. Copy the Custom Metadata Editor All Pages.cfg metadata style configuration file from the ArcGIS Metadata Toolkit 10.6\Examples\custom metadata styles folder to the <ArcGIS Installation Location>\Metadata\Config folder.
-
-7. The Custom Metadata Editor All Pages.cfg metadata style uses the XML.xsl stylesheet provided with this toolkit for display. Copy this custom stylesheet from the ArcGIS Metadata Toolkit 10.6\Examples\custom display folder to <ArcGIS Installation Location>\Metadata\Stylesheets.
-
-16. Provide a new name for the custom editor that will appear in the ArcGIS Pro Options dialog box
-
-17. Reference sample files provided with the toolkit in the configuration (add these into the project as resources?)
-* <ArcGIS Installation Location>\Metadata\Stylesheets—custom metadata XSLT stylesheet for display
-* <ArcGIS Installation Location>\Metadata\Translator—custom translator configuration file for exporting metadata
-* <ArcGIS Installation Location>\Metadata\Translator\Transforms—custom XSLT transformations for importing or exporting metadata
+![Select Custom Metadata Style](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/gh-pages/images/get_started_select_custom_style.png "Select Custom Metadata Style")
 
 **NOTE:** When an update is provided for ArcGIS Pro, the add-in that provides the custom metadata editor must be recompiled against the new version of the _ESRI.ArcGIS.MetadataEditor.dll_. 
 
