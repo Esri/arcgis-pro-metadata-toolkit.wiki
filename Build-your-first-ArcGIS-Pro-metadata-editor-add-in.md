@@ -68,13 +68,21 @@ namespace CustomMetadataEditor1 {
     /// </summary>
 
     public static MetadataToolkitModule Current {
-      get 
-      {
+      get {
         return _this ?? (_this = (MetadataToolkitModule)FrameworkApplication.FindModule("CustomMetadataEditor1_Module"));
       }
     }
   }
 }
+```
+
+Note that the module contains a private reference to your module instance, which is a singleton. The string ProAppModule_Module is your module ID. Framework uses this ID to reference your module in the DAML file and to find your associated module instance in the FindModule method of the FrameworkApplication module. By default, your module class is called Module1. The default namespace is the name you entered on the New Project dialog box, which in this case, is ProAppModule.
+
+Note also in the Config.daml file that the id attribute of the insertModule tag matches the ID within the Module1.cs file and the className attribute also matches the class name of the module.
+
+```
+<modules>
+    <insertModule id="ProAppModule_Module" className="Module1" autoLoad="false" caption="Module1">
 ```
 
 The default namespace CustomMetadataEditor and default build target CustomMetadataEditor.dll are used; these should be changed to more appropriate names before any customizations are distributed. 
