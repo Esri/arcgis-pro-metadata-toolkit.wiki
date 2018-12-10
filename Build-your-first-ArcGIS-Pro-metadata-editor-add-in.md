@@ -42,6 +42,7 @@ If you browse into the Visual Studio project's bin folder for that was created w
 # ArcGIS Pro Metadata Toolkit project
 
 The Visual C# project has the following content:
+![New Toolkit Project Content](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/gh-pages/images/get_started_solution_explorer.png "New Toolkit Project Content")
 
 The default namespace CustomMetadataEditor and default build target CustomMetadataEditor.dll are used; these should be changed to more appropriate names before any customizations are distributed. 
 
