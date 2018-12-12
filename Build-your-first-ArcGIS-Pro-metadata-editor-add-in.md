@@ -45,11 +45,12 @@ The Visual C# project has the following content:
 
 ![New Toolkit Project Content](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/gh-pages/images/get_started_solution_explorer.png "New Toolkit Project Content")
 
-* Properties—The string resources and code lists used in the editor
-* Icons—The graphic icons used in the editor
-* Pages—The WPF user controls that define the forms for editing metadata
-* Sections—The groups of pages in the metadata editor's table of contents
-* Utils—The functions that are used to process metadata content
+* Properties—The string resources used on the metadata editor pages, and code lists used in the metadata editor's drop-down lists.
+* References—Links between the project and the ArcGIS Pro dlls and resources that are installed on the computer.
+* Icons—The graphic icons used in the editor that are not publicly available from ArcGIS Pro resources.
+* Pages—The WPF user controls that define the forms for editing metadata.
+* Sections—The groups of pages in the metadata editor's table of contents.
+* Utils—The functions that are used by the editor to process metadata content.
 
 The Config.daml file opens by default in Visual Studio. It defines both the add-in and the custom metadata style.  
 
