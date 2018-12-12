@@ -145,13 +145,15 @@ This name is recorded in the item’s metadata when it is edited with the ArcGIS
 
 Identifies if content will be validated by the ArcGIS metadata editor while it is being edited.
 
-When the ValidatePages attribute is True, content is validated by the metadata editor according to the rules specified for each page. When the attribute is False or absent, content is not validated while you are editing metadata.
+When the ValidatePages attribute is True, content is validated by the metadata editor according to the rules specified for each page in the metadata style. When the attribute is False or absent, content is not validated while you are editing metadata.
 
-All metadata styles provided with ArcGIS for Desktop validate metadata content in a manner that is appropriate for that style.
+All metadata styles provided with ArcGIS Pro validate metadata content in a manner that is appropriate for that style.
 
-### Translator
+### Transformation
 
-Determines how metadata is exported from the ArcGIS metadata format to a metadata standard’s XML format.
+Determines how metadata is transformed to and from the ArcGIS metadata format to a metadata standard’s XML format.
+
+
 
 This value is appended to the ArcGIS for Desktop installation location to locate a Translator configuration file. The translators provided with ArcGIS for Desktop are installed in the <ArcGIS Installation Location>\Metadata\Translators folder.
 
@@ -160,12 +162,11 @@ This value is used to automatically populate the Translator parameter in the Exp
 If a value isn’t provided, the Export button won’t appear in the Description tab. The Export Metadata button on the ArcCatalog Metadata toolbar will still be available; a default Translator won’t be provided when the Export Metadata tool is opened.
 
 ### Validation Schema
+NOTE: Validating an item's metadata content using an XML Schema is not yet available in ArcGIS Pro. However, the properties that allow for this capability in the future are present in the metadata style. 
 
-Determines the schema that will be used to validate exported metadata using .NET Framework’s XML parser. Either an XML Schema or an XML DTD can be used for validation.
+Determines the schema that will be used to validate exported metadata using an XML Schema or an XML DTD.
 
-ArcGIS metadata is exported to a standard XML format; then the exported file is validated using the XML schema identified by this value. Schemas are not provided with ArcGIS for Desktop to validate standard metadata XML formats. Metadata is intended to be validated using schemas provided by the standards organizations. This value should provide a URL address or an absolute file path to locate the appropriate XSD or DTD.
-
-This value is used to automatically populate the Schema URL parameter in the Validate Metadata geoprocessing tool when you click the Validate button in the Description tab or the Validate Metadata button on the ArcCatalog Metadata toolbar. If a value isn’t provided, the Validate button won’t appear in the Description tab. However, the Validate Metadata button will still be available on the ArcCatalog Metadata toolbar—the Schema URL parameter will be empty when the Validate Metadata tool opens.
+ArcGIS metadata will be exported to a standard XML format; then the exported file will be validated using the XML schema identified by this value. Schemas are not provided with ArcGIS Pro. Use schemas provided by an appropriate standards organizations or metadata community. This value should provide a URL address or an absolute file path to locate the appropriate XSD or DTD.
 
 ### Validation Namespace
 
