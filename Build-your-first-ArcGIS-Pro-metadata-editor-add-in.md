@@ -115,14 +115,6 @@ A portion of the Config.daml file defines the component that is being inserted b
 
 A metadata style determines how ArcGIS Pro displays, edits, transforms, and validates metadata content. Metadata styles installed with ArcGIS Pro and any metadata styles installed by an add-in created with the ArcGIS Pro Metadata Toolkit appear in the Metadata Styles drop-down list in the ArcGIS Pro Options dialog box on the Metadata tab.  
 
-Customize the metadata style in the Config.daml file, the metadata editor pages and their string resources as needed. 
-Learn how to:
-- Change which pages are included in the metadata editor
-- Customize the contents of a drop-down list on an existing page
-- Create a new custom page
-- Change how metadata is displayed
-- Customize how metadata is imported and exported
-
 A metadata style defines the following properties.
 
 | Property | Optionality | Domain | XPath |
@@ -209,3 +201,14 @@ Determines the rules that will be used to evaluate the content that may be enter
 If a page has a validation element that contains a set of rules, the ArcGIS Pro metadata editor will use those rules to evaluate the content associated with that page. If all rules pass, the page’s icon in the table of contents will have a green check mark. If any rule fails, the page’s icon will have a red X. The message associated with a failed rule appears at the top of the page.
 
 If a page element does not contain a validation group element, no rules will be evaluated for this page. The page will always have a plain icon in the metadata editor’s table of contents.
+
+# Customize the metadata editor
+
+Customize the metadata style in the Config.daml file, the metadata editor pages, and the string resources as needed to support a custom profile, or organizational or community requirements for metadata. 
+
+Learn how to:
+- Change which pages are included in the metadata editor
+- Customize the contents of a drop-down list on an existing page
+- Create a new custom page
+- Change how metadata is displayed
+- Customize how metadata is imported and exported
