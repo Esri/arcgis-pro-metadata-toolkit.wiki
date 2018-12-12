@@ -9,7 +9,6 @@ There are several reasons to customize one of the metadata styles provided with 
 
 These are illustrated using examples below. In each case, a base metadata style configuration file should be copied and given a new name. Make the desired modifications to the new metadata style configuration file. 
 
-
 ## The Item Description metadata style
 
 You can learn about configure a metadata style by looking at the configuration for the default Item Description metadata style. It is illustrated in the example provided below.
@@ -18,16 +17,13 @@ The Item Description metadata style's configuration has the following format:
 
 ```xml
 <metadataConfig ArcGISProfile="ItemDescription" ValidatePages="True">
-  <translator></translator>
-  <validationNamespaceURI></validationNamespaceURI>
-  <validationSchemaURL></validationSchemaURL>
-  <viewerXslt>Metadata\Stylesheets\ArcGIS_ItemDescription.xsl</viewerXslt>
-  <editor hideSidebar="True">
+  <transformStyle>ISO19139</transformStyle>
+  <viewerXslt>Metadata\Stylesheets\ArcGISPro.xsl</viewerXslt>
+  <editor>
     <forms>
-      <section class="ESRI.ArcGIS.Metadata.Editor.Sections.Overview">		
-        <page class="ESRI.ArcGIS.Metadata.Editor.Pages.ItemInfo">
+      <section class="CustomMetadataEditor1.Sections.Overview">		
+        <page class="CustomMetadataEditor1.Pages.MTK_ItemInfo">
           <validation>
-
             <!-- title is required -->
             <exists xpath="/metadata/dataIdInfo/idCitation/resTitle[. != '']" ref="resTitle"/>
             
