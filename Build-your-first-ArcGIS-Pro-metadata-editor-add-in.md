@@ -113,7 +113,15 @@ A portion of the Config.daml file defines the component that is being inserted b
                     ...
 ```
 
-The metadata style determines how ArcGIS Pro displays, edits, transforms, and validates metadata content. Metadata styles installed with ArcGIS Pro and any metadata styles installed by an add-in created with the ArcGIS Pro Metadata Toolkit appear in the Metadata Styles drop-down list in the ArcGIS Pro Options dialog box on the Metadata tab.  
+A metadata style determines how ArcGIS Pro displays, edits, transforms, and validates metadata content. Metadata styles installed with ArcGIS Pro and any metadata styles installed by an add-in created with the ArcGIS Pro Metadata Toolkit appear in the Metadata Styles drop-down list in the ArcGIS Pro Options dialog box on the Metadata tab.  
+
+Customize the metadata style in the Config.daml file, the metadata editor pages and their string resources as needed. 
+Learn how to:
+- Change which pages are included in the metadata editor
+- Customize the contents of a drop-down list on an existing page
+- Create a new custom page
+- Change how metadata is displayed
+- Customize how metadata is imported and exported
 
 A metadata style defines the following properties.
 
@@ -126,7 +134,6 @@ A metadata style defines the following properties.
 | Validation Schema | Optional | Absolute File Path, or URL | content/metadataConfig/validationSchemaURL |
 | Validation Namespace | Optional | URI | content/metadataConfig/validationNamespaceURI |
 | Display XSLT | Required | Relative File Path, Absolute File Path, or URL | content/metadataConfig/viewerXslt |
-| Editor table of contents visibility | Optional | True or False | content/metadataConfig/editor/@hideSidebar |
 | Editor table of contents sections | Required | Assembly-Qualified Name (AQN) | content/metadataConfig/editor/forms/section/@class |
 | Pages included in metadata editor | Required | Assembly Qualified Name (AQN) | content/metadataConfig/editor/forms/section/page/@class |
 | Page validation rules evaluated by the metadata editor | Optional | ArcGIS metadata editor validation rules | content/metadataConfig/editor/forms/section/page/validation/* |
@@ -151,28 +158,23 @@ All metadata styles provided with ArcGIS Pro validate metadata content in a mann
 
 ### Transformation
 
-Determines how metadata is transformed to and from the ArcGIS metadata format to a metadata standard’s XML format.
+Determines how metadata is transformed when metadata is imported from a metadata standard's XML format to the ArcGIS metadata format, and when metadata is exported from the ArcGIS metadata format to a metadata standard’s XML format.
 
-
-
-This value is appended to the ArcGIS for Desktop installation location to locate a Translator configuration file. The translators provided with ArcGIS for Desktop are installed in the <ArcGIS Installation Location>\Metadata\Translators folder.
-
-This value is used to automatically populate the Translator parameter in the Export Metadata geoprocessing tool when you click the Export and Validate buttons in the Description tab, or when you click the Export Metadata and Validate Metadata buttons on the Metadata toolbar in ArcCatalog.
-
-If a value isn’t provided, the Export button won’t appear in the Description tab. The Export Metadata button on the ArcCatalog Metadata toolbar will still be available; a default Translator won’t be provided when the Export Metadata tool is opened.
+For metadata styles installed with ArcGIS Pro, the value references a Profile Name value. Each Profile Name is associated with an import XSLT and an export XSLT that is installed with the software. The importers are installed in the <ArcGIS Pro Installation Location>\Resources\Metadata\Import folder. The exporters are installed in the <ArcGIS Pro Installation Location>\Resources\Metadata\Export folder.
 
 ### Validation Schema
-NOTE: Validating an item's metadata content using an XML Schema is not yet available in ArcGIS Pro. However, the properties that allow for this capability in the future are present in the metadata style. 
+**NOTE:** Validating an item's metadata content using an XML Schema is not yet available in ArcGIS Pro. However, the properties that allow for this capability in the future are present in the metadata style. 
 
 Determines the schema that will be used to validate exported metadata using an XML Schema or an XML DTD.
 
 ArcGIS metadata will be exported to a standard XML format; then the exported file will be validated using the XML schema identified by this value. Schemas are not provided with ArcGIS Pro. Use schemas provided by an appropriate standards organizations or metadata community. This value should provide a URL address or an absolute file path to locate the appropriate XSD or DTD.
 
 ### Validation Namespace
+**NOTE:** Validating an item's metadata content using an XML Schema is not yet available in ArcGIS Pro. However, the properties that allow for this capability in the future are present in the metadata style. 
 
 Identifies the XML namespace or element that will be validated by the schema provided in the Validation Schema property.
 
-If Validation Schema identifies an XML Schema, specify the namespace that will be validated, if appropriate. Some XML Schemas require you to specify a namespace, while others do not. If Validation Schema identifies an XML DTD, specify the root element of the exported XML document that will be validated.<br/>If a value isn’t provided and a Validation Schema is specified, a default Namespace URI won’t be provided when the Validate Metadata tool is opened.
+If Validation Schema identifies an XML Schema, specify the namespace that will be validated, if appropriate. Some XML Schemas require you to specify a namespace, while others do not. If Validation Schema identifies an XML DTD, specify the root element of the exported XML document that will be validated. If a value isn’t provided and a Validation Schema is specified, a default Namespace URI won’t be provided when the Validate Metadata tool is opened.
 
 ### Display XSLT
 
@@ -180,17 +182,9 @@ Determines the XSLT 1.0 stylesheet that will be used to display metadata in the 
 
 An item’s metadata is made available to the ArcGIS metadata editor as an XML document. To display this information, an XSLT stylesheet generates an HTML page. The XSLT must operate in a manner that is consistent with Microsoft .NET Framework; a stylesheet that works in XML Spy or Firefox may not work in ArcGIS due to .NET Framework requirements, even if it can interpret the ArcGIS metadata format.
 
-This value is appended to the ArcGIS for Desktop installation location to locate a stylesheet. Two stylesheets are provided with ArcGIS for Desktop that can be used for display: ArcGIS.xsl and ArcGIS_ItemDesription.xsl. These files are installed in the <ArcGIS Installation Location>\Metadata\Stylesheets folder. Alternatively provide a URL address or an absolute file path to locate the appropriate stylesheet.
+When a relative file path is provided, this value is appended to the <ArcGIS Installation Location>\Resources to locate a stylesheet that was installed by ArcGIS Pro. Two stylesheets are provided with ArcGIS Pro for display: ArcGISPro.xsl and ArcGISProFull.xsl. Alternatively provide a URL address or an absolute file path to locate the appropriate stylesheet.
 
-If a value isn’t provided, the item’s metadata will be displayed using the ArcGIS.xsl stylesheet. If the provided XSLT stylesheet can’t be located, or it produces an error while generating the HTML page, an error message will indicate this problem.
-
-### Editor table of contents visibility
-
-Determines if the metadata editor’s table of contents is visible.
-
-When the hideSidebar attribute is True, the table of contents is hidden. The table of contents should be hidden only if the editor has a single page. This setting is used with the Item Description metadata style.
-
-When the hideSidebar attribute is False or absent, the table of contents is displayed. When many pages are available, you must use the table of contents to access the available pages. This setting is used by all metadata styles except Item Description.
+If a value isn’t provided, the item’s metadata will be displayed using the ArcGISProFull.xsl stylesheet. If the provided XSLT stylesheet can’t be located, or it produces an error while generating the HTML page, an error message will indicate this problem.
 
 ### Editor table of contents sections
 
@@ -204,23 +198,14 @@ Determines the pages that are available when editing metadata and the label that
 
 Each page element identifies an XAML page that is included in the ArcGIS metadata editor and adds it to the table of contents. Pages are identified by Assembly Qualified Name (AQN). They appear in the table of contents in the same order in which they are provided in the configuration file.
 
-All metadata styles should include the Item Description page. This page is required to support ArcGIS software. Updated metadata content is inserted into the associated map or layer files and the ArcGIS for Desktop Search index. This page is identified by the AQN: ESRI.ArcGIS.Metadata.Editor.Pages.ItemInfo.
+All metadata styles should include the Item Description page. This page is required to support the ArcGIS platform. Updated metadata content is inserted into the associated map or layer files and the ArcGIS Pro search index. This page is identified by the AQN: CustomMetadataEditor1.Pages.MTK_ItemInfo.
 
-If the page identified by the fully qualified name or its assembly can’t be found by the ArcGIS metadata editor, there will be an empty entry in the editor’s table of contents. The page won’t load because it can’t be found. For example, this might occur if the assembly name or page name was spelled incorrectly.
+If the page identified by the fully qualified name or its assembly can’t be found by the ArcGIS Pro metadata editor, there will be an empty entry in the editor’s table of contents. For example, this might occur if the assembly name or page name was spelled incorrectly.
 
 ### Page validation rules evaluated by the metadata editor
 
 Determines the rules that will be used to evaluate the content that may be entered on that page.
 
-If a page has a validation element that contains a set of rules, the ArcGIS metadata editor will use those rules to evaluate the content associated with that page. If all rules pass, the page’s icon in the table of contents will have a green check mark. If any rule fails, the page’s icon will have a red X. The message associated with a failed rule appears at the top of the page.
+If a page has a validation element that contains a set of rules, the ArcGIS Pro metadata editor will use those rules to evaluate the content associated with that page. If all rules pass, the page’s icon in the table of contents will have a green check mark. If any rule fails, the page’s icon will have a red X. The message associated with a failed rule appears at the top of the page.
 
 If a page element does not contain a validation group element, no rules will be evaluated for this page. The page will always have a plain icon in the metadata editor’s table of contents.
-
-Customizations should be made to the metadata style and the provided XAML pages and string resources as needed. 
-Learn how to:
-- Change which pages are included in the metadata editor
-- Customize the contents of a drop-down list on an existing page
-- Create a new custom page
-- Change how metadata is displayed
-- Customize how metadata is imported and exported
-
