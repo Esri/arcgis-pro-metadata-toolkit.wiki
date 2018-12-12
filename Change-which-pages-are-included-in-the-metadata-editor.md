@@ -36,7 +36,6 @@ The Item Description metadata style's configuration has the following format:
             <for xpath="/metadata/dataIdInfo/searchKeys">
               <exists xpath="bag[. != '']" ref="searchKeys"/>   
             </for> 
-
           </validation>
         </page>
       </section>
@@ -59,39 +58,37 @@ In contrast, the FGDC CSDGM Metadata.cfg file has the following overall formatâ€
 
 ```xml
 <metadataConfig ArcGISProfile="FGDC" ValidatePages="True">
-  <translator>Metadata\Translator\ArcGIS2FGDC.xml</translator>
-  <validationNamespaceURI>metadata</validationNamespaceURI>
-  <validationSchemaURL>http://www.fgdc.gov/schemas/metadata/fgdc-std-001-1998.dtd</validationSchemaURL>
-  <viewerXslt>Metadata\Stylesheets\ArcGIS.xsl</viewerXslt>
+  <transformStyle>FGDC</transformStyle>
+  <viewerXslt>Metadata\Stylesheets\ArcGISProFull.xsl</viewerXslt>
   <editor>
     <forms>
-      <section class="ESRI.ArcGIS.Metadata.Editor.Sections.Overview">
-        <page class="ESRI.ArcGIS.Metadata.Editor.Pages.ItemInfo"></page>
-        <page class="ESRI.ArcGIS.Metadata.Editor.Pages.Keywords"></page>
-        <page class="ESRI.ArcGIS.Metadata.Editor.Pages.DatasetCitation"></page>
-        <page class="ESRI.ArcGIS.Metadata.Editor.Pages.ResourceCitationContacts"></page>
-        <page class="ESRI.ArcGIS.Metadata.Editor.Pages.ContactManager"></page>
+      <section class="CustomMetadataEditor1.Sections.Overview">
+        <page class="CustomMetadataEditor1.Pages.MTK_ItemInfo"></page>
+        <page class="CustomMetadataEditor1.Pages.MTK_Keywords"></page>
+        <page class="CustomMetadataEditor1.Pages.MTK_DatasetCitation"></page>
+        <page class="CustomMetadataEditor1.Pages.MTK_ResourceCitationContacts"></page>
+        <page class="CustomMetadataEditor1.Pages.MTK_ContactManager"></page>
       </section>
-      <section class="ESRI.ArcGIS.Metadata.Editor.Sections.Metadata">
-        <page class="ESRI.ArcGIS.Metadata.Editor.Pages.MetadataDetails"></page>
-        <page class="ESRI.ArcGIS.Metadata.Editor.Pages.MetadataContacts"></page>
-        <page class="ESRI.ArcGIS.Metadata.Editor.Pages.MetadataMaintenance"></page>
-        <page class="ESRI.ArcGIS.Metadata.Editor.Pages.MetadataConstraints"></page>
+      <section class="CustomMetadataEditor1.Sections.Metadata">
+        <page class="CustomMetadataEditor1.Pages.MTK_MetadataDetails"></page>
+        <page class="CustomMetadataEditor1.Pages.MTK_MetadataContacts"></page>
+        <page class="CustomMetadataEditor1.Pages.MTK_MetadataMaintenance"></page>
+        <page class="CustomMetadataEditor1.Pages.MTK_MetadataConstraints"></page>
       </section>
-      <section class="ESRI.ArcGIS.Metadata.Editor.Sections.Resource">
-        <page class="ESRI.ArcGIS.Metadata.Editor.Pages.ResourceDetails"></page>
-        <page class="ESRI.ArcGIS.Metadata.Editor.Pages.ResourceExtent"></page>
-        <page class="ESRI.ArcGIS.Metadata.Editor.Pages.ResourcePoc"></page>
-        <page class="ESRI.ArcGIS.Metadata.Editor.Pages.ResourceMaintenance"></page>
-        <page class="ESRI.ArcGIS.Metadata.Editor.Pages.ResourceConstraints"></page>
-        <page class="ESRI.ArcGIS.Metadata.Editor.Pages.SpatialRepresentation"></page>
-        <page class="ESRI.ArcGIS.Metadata.Editor.Pages.ContentInformation"></page>
-        <page class="ESRI.ArcGIS.Metadata.Editor.Pages.DataQuality"></page>
-        <page class="ESRI.ArcGIS.Metadata.Editor.Pages.LI_Lineage"></page>
-        <page class="ESRI.ArcGIS.Metadata.Editor.Pages.DistributionInfo"></page>
-        <page class="ESRI.ArcGIS.Metadata.Editor.Pages.EntityAttributeInfo"></page>
-        <page class="ESRI.ArcGIS.Metadata.Editor.Pages.References"></page>
-        <page class="ESRI.ArcGIS.Metadata.Editor.Pages.GeoprocessingHistory"></page>
+      <section class="CustomMetadataEditor1.Sections.Resource">
+        <page class="CustomMetadataEditor1.Pages.MTK_ResourceDetails"></page>
+        <page class="CustomMetadataEditor1.Pages.MTK_ResourceExtent"></page>
+        <page class="CustomMetadataEditor1.Pages.MTK_ResourcePoc"></page>
+        <page class="CustomMetadataEditor1.Pages.MTK_ResourceMaintenance"></page>
+        <page class="CustomMetadataEditor1.Pages.MTK_ResourceConstraints"></page>
+        <page class="CustomMetadataEditor1.Pages.MTK_SpatialRepresentation"></page>
+        <page class="CustomMetadataEditor1.Pages.MTK_ContentInformation"></page>
+        <page class="CustomMetadataEditor1.Pages.MTK_DataQuality"></page>
+        <page class="CustomMetadataEditor1.Pages.MTK_LI_Lineage"></page>
+        <page class="CustomMetadataEditor1.Pages.MTK_DistributionInfo"></page>
+        <page class="CustomMetadataEditor1.Pages.MTK_EntityAttributeInfo"></page>
+        <page class="CustomMetadataEditor1.Pages.MTK_References"></page>
+        <page class="CustomMetadataEditor1.Pages.MTK_GeoprocessingHistory"></page>
       </section>
     </forms>
   </editor>
