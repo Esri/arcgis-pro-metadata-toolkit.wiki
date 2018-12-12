@@ -78,7 +78,7 @@ namespace CustomMetadataEditor1 {
 
 Note that the module contains a private reference to your module instance, which is a singleton. The string CustomMetadataEditor1_Module is your module ID. Framework uses this ID to reference your module in the DAML file and to find your associated module instance in the FindModule method of the FrameworkApplication module. By default, your module class is called MetadataToolkitModule. The default namespace is the name you entered on the New Project dialog box, which in this case, is CustomMetadataEditor1.
 
-Note also in the Config.daml file that the id attribute of the insertModule tag matches the ID within the Module1.cs file and the className attribute also matches the class name of the module.
+Note also in the Config.daml file that the id attribute of the insertModule tag matches the ID within the MetadataToolkitModule.cs file and the className attribute also matches the class name of the module.
 
 ```
 <modules>
@@ -96,8 +96,7 @@ The portion of the Config.daml file that defines the metadata style includes the
 
 ![Select Custom Metadata Style](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/gh-pages/images/get_started_select_custom_style.png "Select Custom Metadata Style")
 
-**NOTE:** When an update is provided for ArcGIS Pro, the add-in that provides the custom metadata editor must be recompiled against the new version of the _ESRI.ArcGIS.MetadataEditor.dll_. 
-
+**NOTE:** When an update is provided for ArcGIS Pro, the add-in that provides the custom metadata editor must be recompiled for the current version of ArcGIS Pro. 
 
 Customizations should be made to the metadata style and the provided XAML pages and string resources as needed. It is not recommended to remove resources or XAML pages from the Visual Studio project that will not be customized. There are many dependencies between different pages, subpages, and resources. If a page is removed but later you want to add the page back to the project, it may be difficult to reestablish the dependencies properly.  
 
