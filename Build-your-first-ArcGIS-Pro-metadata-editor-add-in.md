@@ -104,7 +104,13 @@ A portion of the Config.daml file defines the component that is being inserted b
           <tranformStyle>ISO19139</tranformStyle>
           <viewerXslt>Metadata\Stylesheets\ArcGISProFull.xsl</viewerXslt>
           <editor>
-            ...
+            <forms>
+              <section class="CustomMetadataEditor1.Sections.Overview">
+                <page class="CustomMetadataEditor1.Pages.MTK_ItemInfo">
+                  <validation>
+                    <!-- title -->
+                    <exists xpath="/metadata/dataIdInfo/idCitation/resTitle[. != '']" ref="resTitle" />
+                    ...
 ```
 
 The metadata style determines how ArcGIS Pro displays, edits, transforms, and validates metadata content. Metadata styles installed with ArcGIS Pro and any metadata styles installed by an add-in created with the ArcGIS Pro Metadata Toolkit appear in the Metadata Styles drop-down list in the ArcGIS Pro Options dialog box on the Metadata tab.  
@@ -113,7 +119,7 @@ A metadata style defines the following properties.
 
 | Property | Optionality | Domain | XPath |
 | ---- | ---- | ---- | ---- |
-| Display Name | Required | Text, by default "{Project Name} Metadata Toolkit Editor" | content/@displayName |
+| Display Name | Required | Text | content/@displayName |
 | Profile Name | Required | ItemDescription, ISO19139, NAP, INSPIRE, or FGDC | content/metadataConfig/@ArcGISProfile |
 | Validate Page Content	| Optional | True or False | content/metadataConfig/@ValidatePages |
 | Transformation | Optional | Profile Name or Absolute File Path | content/metadataConfig/transformStyle |
@@ -126,17 +132,9 @@ A metadata style defines the following properties.
 | Page validation rules evaluated by the metadata editor | Optional | ArcGIS metadata editor validation rules | content/metadataConfig/editor/forms/section/page/validation/* |
 
 ### Display Name
-The portion of the Config.daml file that defines the metadata style includes the display name, which appears in the ArcGIS Pro Options dialog box. 
-
-```
-<categories>
-  <updateCategory refID="esri_metadata_metadataEditors">
-    <insertComponent id="CustomMetadataEditor1_metadataEditor_toolkit" className="ToolkitMetadataEditor">
-      <content type="ToolkitEditor" displayName="CustomMetadataEditor1 Metadata Toolkit Editor" ...
-```
+Identifies the metadata style in the ArcGIS Pro Options dialog box. By default, metadata styles created from the metadata toolkit will have the name "{Project Name} Metadata Toolkit Editor". 
 
 ![Select Custom Metadata Style](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/gh-pages/images/get_started_select_custom_style.png "Select Custom Metadata Style")
-
 
 ### Profile Name
 Uniquely identifies the metadata standard or profile that is being adhered to by the metadata style. 
