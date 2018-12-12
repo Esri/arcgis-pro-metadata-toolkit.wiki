@@ -45,7 +45,7 @@ The Visual C# project has the following content:
 
 ![New Toolkit Project Content](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/gh-pages/images/get_started_solution_explorer.png "New Toolkit Project Content")
 
-A ArcGIS Pro Metadata Toolkit project includes the following folders:
+An ArcGIS Pro Metadata Toolkit project includes the following folders:
 * Properties—The string resources and code lists used in the editor
 * Icons—The graphic icons used in the editor
 * Pages—The WPF user controls that define the forms for editing metadata
