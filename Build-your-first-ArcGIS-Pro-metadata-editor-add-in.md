@@ -98,7 +98,15 @@ The portion of the Config.daml file that defines the metadata style includes the
 
 **NOTE:** When an update is provided for ArcGIS Pro, the add-in that provides the custom metadata editor must be recompiled for the current version of ArcGIS Pro. 
 
-Customizations should be made to the metadata style and the provided XAML pages and string resources as needed. It is not recommended to remove resources or XAML pages from the Visual Studio project that will not be customized. There are many dependencies between different pages, subpages, and resources. If a page is removed but later you want to add the page back to the project, it may be difficult to reestablish the dependencies properly.  
+Customizations should be made to the metadata style and the provided XAML pages and string resources as needed. 
+Learn how to:
+- Change which pages are included in the metadata editor
+- Customize the contents of a drop-down list on an existing page
+- Create a new custom page
+- Change how metadata is displayed
+- Customize how metadata is imported and exported
+
+However, it is not recommended to remove resources or XAML pages from the Visual Studio project that will not be customized. There are many dependencies between different pages, subpages, and resources. If a page is removed but later you want to add the page back to the project, it may be difficult to reestablish the dependencies properly.  
 
 Provide your customizations to others by installing the add-in that was compiled. This adds the custom metadata editor as an option to ArcGIS Pro.
 
