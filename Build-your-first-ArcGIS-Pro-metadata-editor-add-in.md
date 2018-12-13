@@ -247,7 +247,7 @@ If a page element does not contain a validation group element, no rules will be 
 Customize the metadata style in the Config.daml file, the metadata editor pages, and the string resources as needed to support a custom profile, or organizational or community requirements for metadata. 
 
 Learn how to:
-- [Load fewer pages into the metadata editor](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Modify-the-pages-included-in-the-metadata-editor)
+- [Change the pages loaded into the metadata editor](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Change-the-pages-loaded-into-the-metadata-editor)
 - [Customize the pages provided with the metadata toolkit](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Modifying-the-pages-provided-with-the-metadata-toolkit)
 - [Use a custom XSLT stylesheet to display content](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Use-a-custom-XSLT-stylesheet-to-display-content)
 - [Create a new custom page](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Create-a-custom-metadata-editor-page)
