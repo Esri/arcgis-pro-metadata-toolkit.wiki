@@ -1,6 +1,6 @@
 **In this topic**
 * [Overview](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in#overview)
-* [Compile and test the custom metadata editor](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Compile-and-test-the-custom-metadata-editor)
+* [Compile and test the custom metadata editor](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in#Compile-and-test-the-custom-metadata-editor)
 * [ArcGIS Pro Metadata Toolkit project](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in#ArcGIS-Pro-Metadata-Toolkit-project)
 * [Configuring a metadata style](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in#Configuring-a-metadata-style)
 
