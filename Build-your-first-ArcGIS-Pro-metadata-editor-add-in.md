@@ -247,10 +247,10 @@ If a page element does not contain a validation group element, no rules will be 
 Customize the metadata style in the Config.daml file, the metadata editor pages, and the string resources as needed to support a custom profile, or organizational or community requirements for metadata. 
 
 Learn how to:
-- [Change the pages loaded into the metadata editor](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Change-the-pages-loaded-into-the-metadata-editor)
-- [Change the values included in a list](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Change-the-values-included-in-a-list)
-- [Use a custom XSLT stylesheet to display content](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Use-a-custom-XSLT-stylesheet-to-display-content)
-- [Create a new custom page](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Create-a-custom-metadata-editor-page)
-- [Use a custom set of validation rules on a page](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Use-a-custom-set-of-validation-rules-on-a-page)
+- [Change the pages used in the metadata editor](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Change-the-pages-used-in-the-metadata-editor)
+- [Change the values in a list](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Change-the-values-in-a-list)
+- [Customize the metadata display](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Customize-the-metadata-display)
+- [Create a custom page](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Create-a-custom-page)
+- [Use custom validation rules on a page](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Use-custom-validation-rules-on-a-page)
 - [Use a different translator to import or export content](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Use-a-different-translator-to-import-or-export-content)
 
