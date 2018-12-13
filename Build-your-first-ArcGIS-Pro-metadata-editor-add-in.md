@@ -247,15 +247,11 @@ If a page element does not contain a validation group element, no rules will be 
 Customize the metadata style in the Config.daml file, the metadata editor pages, and the string resources as needed to support a custom profile, or organizational or community requirements for metadata. 
 
 Learn how to:
-- [Change which pages are included in the metadata editor](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Change-which-pages-are-included-in-the-metadata-editor)
+- [Modify the pages included in the metadata editor](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Modify-the-pages-included-in-the-metadata-editor)
 - [Create a new custom page](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Create-a-custom-metadata-editor-page)
-- Customize the contents of a drop-down list on an existing page
-- [Change how metadata is displayed](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Customize-the-metadata-display)
-- [Customize the validation rules for a page](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Customize-the-validation-rules-for-a-page)
-- [Customize how metadata is imported and exported](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Create-a-custom-metadata-translator)
+- [Modifying the pages provided with the metadata toolkit](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Modifying-the-pages-provided-with-the-metadata-toolkit)
+- [Use a custom XSLT stylesheet to display content](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Use-a-custom-XSLT-stylesheet-to-display-content)
+- [Use a custom set of validation rules on a page](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Use-a-custom-set-of-validation-rules-on-a-page)
+- [Use a different translator to import or export content](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Use-a-different-translator-to-import-or-export-content)
 
-- Use a different schema for validation.
-- Use a different translator to export metadata.
-- Use a custom XSLT stylesheet for display.
-- Use a custom set of validation rules to evaluate content.
 - Use a different set of pages to author content.
