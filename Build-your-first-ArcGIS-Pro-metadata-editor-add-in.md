@@ -1,5 +1,6 @@
 **In this topic**
 * [Overview](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in#overview)
+* [Compile and test the custom metadata editor](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Compile-and-test-the-custom-metadata-editor)
 * [ArcGIS Pro Metadata Toolkit project](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in#ArcGIS-Pro-Metadata-Toolkit-project)
 * [Configuring a metadata style](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in#Configuring-a-metadata-style)
 
@@ -9,7 +10,7 @@ The complete source code for the pages provided with the ArcGIS Pro metadata edi
 
 While the code for the pages is the same as that provided in ArcGIS Pro, projects created from this template use a different namespace, and any pages you customize are compiled into an ArcGIS Pro Add-In (.esriAddinX file). This allows pages that you customize to be used in the ArcGIS Pro metadata editor alongside pages provided with ArcGIS Pro with no conflict. 
 
-## Compile and test the custom metadata editor
+# Compile and test the custom metadata editor
 The following steps are required to build and test the toolkit’s custom metadata editor.
 
 1. In Visual Studio, click the **File** menu and click **New > Project**.
