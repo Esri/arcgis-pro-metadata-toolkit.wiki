@@ -126,15 +126,15 @@ A metadata style defines the following properties.
 | Property | Optionality | Domain | XPath |
 | ---- | ---- | ---- | ---- |
 | [Display Name](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in#Display-Name) | Required | Text | content/@displayName |
-| Profile Name | Required | ItemDescription, ISO19139, NAP, INSPIRE, or FGDC | content/metadataConfig/@ArcGISProfile |
-| Validate Page Content	| Optional | True or False | content/metadataConfig/@ValidatePages |
-| Transformation | Optional | Profile Name or Absolute File Path | content/metadataConfig/transformStyle |
-| Validation Schema | Optional | Absolute File Path, or URL | content/metadataConfig/validationSchemaURL |
-| Validation Namespace | Optional | URI | content/metadataConfig/validationNamespaceURI |
-| Display XSLT | Required | Relative File Path, Absolute File Path, or URL | content/metadataConfig/viewerXslt |
-| Editor table of contents sections | Required | Assembly-Qualified Name (AQN) | content/metadataConfig/editor/forms/section/@class |
-| Pages included in metadata editor | Required | Assembly Qualified Name (AQN) | content/metadataConfig/editor/forms/section/page/@class |
-| Page validation rules evaluated by the metadata editor | Optional | ArcGIS metadata editor validation rules | content/metadataConfig/editor/forms/section/page/validation/* |
+| [Profile Name](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in#Profile-Name) | Required | ItemDescription, ISO19139, NAP, INSPIRE, or FGDC | content/metadataConfig/@ArcGISProfile |
+| [Validate Page Content](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in#Validate-Page-Content)	| Optional | True or False | content/metadataConfig/@ValidatePages |
+| [Transformation](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in#Transformation) | Optional | Profile Name or Absolute File Path | content/metadataConfig/transformStyle |
+| [Validation Schema](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in#Validation-Schema) | Optional | Absolute File Path, or URL | content/metadataConfig/validationSchemaURL |
+| [Validation Namespace](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in#Validation-Namespace) | Optional | URI | content/metadataConfig/validationNamespaceURI |
+| [Display XSLT](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in#Display-XSLT) | Required | Relative File Path, Absolute File Path, or URL | content/metadataConfig/viewerXslt |
+| [Editor table of contents sections](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in#Editor-table-of-contents-sections) | Required | Assembly-Qualified Name (AQN) | content/metadataConfig/editor/forms/section/@class |
+| [Pages included in metadata editor](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in#Pages-included-in-metadata-editor) | Required | Assembly Qualified Name (AQN) | content/metadataConfig/editor/forms/section/page/@class |
+| [Page validation rules evaluated by the metadata editor](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in#Page-validation-rules-evaluated-by-the-metadata-editor) | Optional | ArcGIS metadata editor validation rules | content/metadataConfig/editor/forms/section/page/validation/* |
 
 ## Display Name
 Identifies the metadata style in the ArcGIS Pro Options dialog box. By default, metadata styles created from the metadata toolkit will have the name "{Project Name} Metadata Toolkit Editor". 
