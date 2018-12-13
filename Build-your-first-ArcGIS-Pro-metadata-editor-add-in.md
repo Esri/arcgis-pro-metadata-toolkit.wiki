@@ -195,14 +195,14 @@ Determines how metadata is transformed when metadata is imported from a metadata
 For metadata styles installed with ArcGIS Pro, the value references a Profile Name value. Each Profile Name is associated with an import XSLT and an export XSLT that is installed with the software. The importers are installed in the <ArcGIS Pro Installation Location>\Resources\Metadata\Import folder. The exporters are installed in the <ArcGIS Pro Installation Location>\Resources\Metadata\Export folder.
 
 ### Validation Schema
-**NOTE:** Validating an item's metadata content using an XML Schema is not yet available in ArcGIS Pro. However, the properties that allow for this capability in the future are present in the metadata style. 
+_**NOTE:** Validating an item's metadata content using an XML Schema is not yet available in ArcGIS Pro. However, the properties that allow for this capability in the future are present in the metadata style. _
 
 Determines the schema that will be used to validate exported metadata using an XML Schema or an XML DTD.
 
 ArcGIS metadata will be exported to a standard XML format; then the exported file will be validated using the XML schema identified by this value. Schemas are not provided with ArcGIS Pro. Use schemas provided by an appropriate standards organizations or metadata community. This value should provide a URL address or an absolute file path to locate the appropriate XSD or DTD.
 
 ### Validation Namespace
-**NOTE:** Validating an item's metadata content using an XML Schema is not yet available in ArcGIS Pro. However, the properties that allow for this capability in the future are present in the metadata style. 
+_**NOTE:** Validating an item's metadata content using an XML Schema is not yet available in ArcGIS Pro. However, the properties that allow for this capability in the future are present in the metadata style. _
 
 Identifies the XML namespace or element that will be validated by the schema provided in the Validation Schema property.
 
