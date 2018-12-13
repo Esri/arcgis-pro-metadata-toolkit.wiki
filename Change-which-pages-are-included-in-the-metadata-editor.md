@@ -1,13 +1,4 @@
-# Customizing a metadata style
-
-There are several reasons to customize one of the metadata styles provided with ArcGIS. For example
-- Use a different schema for validation.
-- Use a different translator to export metadata.
-- Use a custom XSLT stylesheet for display.
-- Use a custom set of validation rules to evaluate content.
-- Use a different set of pages to author content.
-
-These are illustrated using examples below. In each case, a base metadata style configuration file should be copied and given a new name. Make the desired modifications to the new metadata style configuration file. 
+Some organizations have a requirement to follow a geospatial metadata content standard such as _ISO 19115:2003 - Geographic information -- Metadata_ or the U.S. Federal Geospatial Data Committee (FGDC) _Content Standard for Digital Geospatial Metadata_ (CSDGM)
 
 
 ## The FGDC CSDGM metadata style
