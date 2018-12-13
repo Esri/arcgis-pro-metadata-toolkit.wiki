@@ -1,5 +1,3 @@
-# Creating a custom metadata translator
-
 Use the Export Metadata geoprocessing tool to export an item’s ArcGIS metadata to the appropriate standard metadata XML format. When you run this tool, the Translator parameter doesn’t directly reference the XSLT that performs the transformation. Instead, it references an XML configuration file—a Translator—that identifies what operations to perform. The Translator files used by the current version of ArcGIS for Desktop to export metadata only perform one operation; they call an XSLT 1.0 stylesheet to perform the transformation. 
 
 ## XSLT-based translators provided with ArcGIS for Desktop
