@@ -253,3 +253,9 @@ Learn how to:
 - [Change how metadata is displayed](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Customize-the-metadata-display)
 - [Customize the validation rules for a page](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Customize-the-validation-rules-for-a-page)
 - [Customize how metadata is imported and exported](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Create-a-custom-metadata-translator)
+
+- Use a different schema for validation.
+- Use a different translator to export metadata.
+- Use a custom XSLT stylesheet for display.
+- Use a custom set of validation rules to evaluate content.
+- Use a different set of pages to author content.
