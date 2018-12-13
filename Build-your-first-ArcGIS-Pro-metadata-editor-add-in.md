@@ -248,10 +248,9 @@ Customize the metadata style in the Config.daml file, the metadata editor pages,
 
 Learn how to:
 - [Modify the pages included in the metadata editor](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Modify-the-pages-included-in-the-metadata-editor)
-- [Create a new custom page](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Create-a-custom-metadata-editor-page)
 - [Modifying the pages provided with the metadata toolkit](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Modifying-the-pages-provided-with-the-metadata-toolkit)
 - [Use a custom XSLT stylesheet to display content](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Use-a-custom-XSLT-stylesheet-to-display-content)
+- [Create a new custom page](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Create-a-custom-metadata-editor-page)
 - [Use a custom set of validation rules on a page](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Use-a-custom-set-of-validation-rules-on-a-page)
 - [Use a different translator to import or export content](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Use-a-different-translator-to-import-or-export-content)
 
-- Use a different set of pages to author content.
