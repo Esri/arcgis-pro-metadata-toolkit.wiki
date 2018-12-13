@@ -1,5 +1,3 @@
-# Customizing the contents of a drop-down list
-
 One of the most common customizations that would require you to change a page that has been provided with ArcGIS for Desktop involves changing the values included in a drop-down list. The following steps walk you through the process of changing a drop-down list’s values on an existing page in the ArcGIS metadata editor. 
 
 In this example, the ArcGIS metadata editor’s Content page will be modified to add custom values to the Content Type drop-down list. The values that are currently included in the Content Type drop-down list are defined by ISO 19115 and are illustrated below. 
