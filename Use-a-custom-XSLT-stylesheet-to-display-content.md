@@ -1,5 +1,3 @@
-# Creating a custom metadata XSLT stylesheet for display
-
 The ArcGIS metadata editor displays an item’s metadata using an XSLT 1.0 stylesheet. Two metadata stylesheets are provided with ArcGIS for Desktop and used to display metadata. They are installed at <ArcGIS Installation Location>\Metadata\Stylesheets. The ArcGIS_ItemDescription.xsl stylesheet is only used by the Item Description metadata style. It displays only the description that is indexed for searching in ArcGIS for Desktop and published with items to ArcGIS.com. 
 
 The ArcGIS.xsl stylesheet is used by all other metadata styles provided with ArcGIS for Desktop, which are associated with different metadata standards. It displays the item description, complete ArcGIS metadata, and any FGDC CSDGM-formatted metadata that may be present. If the item contains metadata in ISO 19139 format, that information is displayed by the ArcGIS.xsl stylesheet with a different look and feel than ArcGIS metadata is displayed. If the item is XML, but the data is not a recognized metadata format, the actual XML data is displayed.
