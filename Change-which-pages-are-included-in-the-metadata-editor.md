@@ -9,48 +9,6 @@ There are several reasons to customize one of the metadata styles provided with 
 
 These are illustrated using examples below. In each case, a base metadata style configuration file should be copied and given a new name. Make the desired modifications to the new metadata style configuration file. 
 
-## The Item Description metadata style
-
-You can learn about configure a metadata style by looking at the configuration for the default Item Description metadata style. It is illustrated in the example provided below.
-
-The Item Description metadata style's configuration has the following format:
-
-```xml
-<metadataConfig ArcGISProfile="ItemDescription" ValidatePages="True">
-  <transformStyle>ISO19139</transformStyle>
-  <viewerXslt>Metadata\Stylesheets\ArcGISPro.xsl</viewerXslt>
-  <editor>
-    <forms>
-      <section class="CustomMetadataEditor1.Sections.Overview">		
-        <page class="CustomMetadataEditor1.Pages.MTK_ItemInfo">
-          <validation>
-            <!-- title is required -->
-            <exists xpath="/metadata/dataIdInfo/idCitation/resTitle[. != '']" ref="resTitle"/>
-            
-            <!-- summary (purpose) is required -->
-            <for xpath="/metadata[not(tool)]">
-              <exists xpath="dataIdInfo/idPurp[. != '']" ref="idPurp"/>  
-            </for>
-            
-            <!-- at least one tag is required -->
-            <for xpath="/metadata/dataIdInfo/searchKeys">
-              <exists xpath="bag[. != '']" ref="searchKeys"/>   
-            </for> 
-          </validation>
-        </page>
-      </section>
-    </forms>
-  </editor>
-</metadataConfig>
-```
-
-This configuration defines a metadata style intended to describe items that will be shared using ArcGIS Online or Portal for ArcGIS, by organizations with no obligation or desire to create standard-compliant metadata. The Profile Name property has the value “ItemDescription”. 
-
-Only the Item Description page is included in the metadata editor, within one Overview section. This style uses a brief metadata display that only shows the content that can be edited on the Item Description page. This display is accomplished using the brief metadata stylesheet, ArcGISPro.xsl.
-
-Descriptions authored with this metadata style are not intended to conform to a metadata standard. However, the style is associated with the ISO 19139 metadata format in case a need arises to import or export metadata to a standard-compliant XML format. 
-
-When items are published to ArcGIS Online, they must have a title, a brief summary, and at least one tag. Therefore, the Validate Pages property has the value “True”, and validation rules requiring this information have been provided for the MTK_ItemInfo page. If any of the required metadata elements are missing from the item’s metadata or if they are present but have no content, error messages will appear at the top of the page indicating that the information is required, and the controls used to provide that information will have a red background. 
 
 ## The FGDC CSDGM metadata style
 
