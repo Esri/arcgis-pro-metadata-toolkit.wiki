@@ -1,5 +1,3 @@
-# Customize the validation rules for a page
-
 With ArcGIS for Desktop 10.1 and later, validation within the ArcGIS metadata editor is accomplished outside the traditional WPF validation framework. This new framework was put in place to support the various and complex methods with which metadata content is evaluated for different metadata standards. 
 
 When you start editing an item’s metadata, the validation rules for the pages in the ArcGIS metadata editor are tested. Every metadata style defines its own set of validation rules that are evaluated for each page included in the ArcGIS Metadata Toolkit. Each XAML page must know about any rules associated with the content it manages so the page can react appropriately when problems are found. When the XPath associated with a control on the XAML page matches an XPath calculated from the validation tests in a metadata style, the ArcGIS metadata editor’s framework reacts accordingly. If the validation rule fails, the editor can:
