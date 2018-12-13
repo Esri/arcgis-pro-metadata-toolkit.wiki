@@ -16,7 +16,7 @@ This topic explains how to install and uninstall ArcGIS Pro Metadata Toolkit.
 
 ***
 
-# Install ArcGIS Pro Metadata Toolkit[](#install-arcgis-pro-metadata-toolkit-for-.net)
+## Install ArcGIS Pro Metadata Toolkit[](#install-arcgis-pro-metadata-toolkit-for-.net)
 The ArcGIS Pro Metadata Toolkit template is available as a Visual Studio extension (.vsix file). You do not need administrative access or elevated user permissions to install ArcGIS Pro Metadata Toolkit.
 
 To install ArcGIS Pro Metadata Toolkit, complete the following steps:
@@ -53,7 +53,7 @@ Note: After installation, the **Extensions and Updates** dialog box can be used 
 
 See [Build your first ArcGIS Pro metadata editor add-in](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in) to learn how to create add-ins to customize and extend ArcGIS Pro.
 
-# Uninstall ArcGIS Pro Metadata Toolkit[](#uninstall-arcgis-pro-metadata-toolkit)
+## Uninstall ArcGIS Pro Metadata Toolkit[](#uninstall-arcgis-pro-metadata-toolkit)
 1. Start Visual Studio.
 2. On the **Tools** menu, choose **Extensions and Updates**.
 3. Click **Installed** on the left and click **All**.
