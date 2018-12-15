@@ -160,7 +160,6 @@ A metadata style defines the following properties.
 | Property | Optionality | Domain | XPath |
 | ---- | ---- | ---- | ---- |
 | [Display Name](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in#Display-Name) | Required | Text | content/@displayName |
-| [Profile Name](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in#Profile-Name) | Required | ItemDescription, ISO19139, NAP, INSPIRE, or FGDC | content/metadataConfig/@ArcGISProfile |
 | [Validate Page Content](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in#Validate-Page-Content)	| Optional | True or False | content/metadataConfig/@ValidatePages |
 | [Transformation](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in#Transformation) | Optional | Profile Name or Import and Export File Paths | content/metadataConfig/transformStyle<br/>content/metadataConfig/transformStyle/importStyle<br/>content/metadataConfig/transformStyle/exportStyle |
 | [Validation Schema](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in#Validation-Schema) | Optional | Absolute File Path, or URL | content/metadataConfig/validationSchemaURL |
@@ -174,11 +173,6 @@ A metadata style defines the following properties.
 Identifies the metadata style in the ArcGIS Pro Options dialog box. By default, metadata styles created from the metadata toolkit will have the name "{Project Name} Metadata Toolkit Editor". 
 
 ![Select Custom Metadata Style](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/gh-pages/images/get_started_select_custom_style.png "Select Custom Metadata Style")
-
-### Profile Name
-Uniquely identifies the metadata standard or profile that is being adhered to by the metadata style. 
-
-This name is recorded in the item’s metadata when it is edited with the ArcGIS metadata editor and changes are saved. Both translators and the metadata editor pages may handle content differently based on this value.
 
 ### Validate Page Content
 
