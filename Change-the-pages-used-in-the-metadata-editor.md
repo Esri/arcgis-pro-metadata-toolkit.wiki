@@ -155,6 +155,8 @@ To include only metadata editor pages that let you provide mandatory or conditio
 
 ## Author ISO 19115 content using core metadata concepts
 
+The FGDC CSDGM Metadata style that is installed with ArcGIS Pro has the following overall format. 
+
 If you want to use the ISO 19139 Metadata Implementation Specification metadata style provided with ArcGIS Pro, but you prefer to maintain only the core set of information recommended by ISO 19115, you can create a version of the provided metadata style configuration that includes fewer pages. Mandatory, conditional, and optional core elements are indicated by (M), (C), and (O), respectively.
 
 **Overview**
