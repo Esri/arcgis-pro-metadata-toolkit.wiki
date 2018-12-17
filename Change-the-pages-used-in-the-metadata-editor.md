@@ -66,13 +66,14 @@ This metadata style is intended to author complete ArcGIS metadata content that 
 - No validation rules are present for any page in the example above. They were intentionally left out because they are extensive. 
 - The pages used to author ArcGIS metadata content are divided into three sections: a general overview of the item, details about the metadata itself, and detailed information about the item's data. 
 
-In the new metadata style configuration file, limit the page entries in each section as follows. Mandatory, conditional, and optional core elements are indicated by (M), (C), and (O), respectively.
+In the new metadata style configuration file, limit the page entries in each section as follows. Mandatory and conditional elements are indicated by (M) and (C), respectively.
 
 Overview
 - Item Description (MTK_ItemInfo)
-    - Citation Title (M)
+    - Title (M)
     - Abstract (M)
     - Purpose (M)
+    - Use Constraints (M)
     - Bounding Coordinates (M)
     - Tags (C)
         - a tag, a topic category, or a keyword is required; any of these that are provided will be exported to the CSDGM format as a theme keyword
@@ -81,39 +82,31 @@ Overview
         - a tag, a topic category, or a keyword is required; any of these that are provided will be exported to the CSDGM format as a theme keyword
     - Theme Keywords (C)
 - Citation (MTK_DatasetCitation)
-    - Citation Title (M)
+    - Title (M)
     - Publication Date (M)
 - Citation Contacts (MTK_ResourceCitationContacts)
     - Originator (M)
 
 Metadata
 - Details (MTK_MetadataDetails)
-    - Metadata date stamp (M)
-    - Metadata language (C)
-    - Metadata file identifier (O)
-    - Metadata character set (C)
-        - The metadata character set is always UTF-8 when metadata is created, upgraded, or processed in ArcGIS; therefore, the appropriate character set code is always added by ArcGIS software.
+    - Metadata Date (M)
 - Contacts (MTK_MetadataContacts)
-    - Metadata point of contact (M)
+    - Metadata Contact (M)
 
 Resource
 - Details (MTK_ResourceDetails)
     - Progress (M)
-    - Spatial resolution of the dataset (O)
-    - Spatial representation type (O)
 - Extent (MTK_ResourceExtent)
-    - Geographic location of the dataset (by four coordinates or by geographic identifier) (C)
-    - Additional extent information for the dataset (vertical and temporal) (O)
-- Points of Contact (MTK_ResourcePoc)
-    - Dataset responsible party (O)
+    - Currentness Reference (M)
+    - Time Period Information (M)
+    - Bounding Coordinates (M)
 - Maintenance (MTK_ResourceMaintenance)
     - Maintenance and Update Frequency (M)
-- Spatial Reference (MTK_ReferenceSystem)
-    - Reference system (O)
-- Lineage (MTK_LI_Lineage)
-    - Lineage (O)
+- Constraints (MTK_ResourceConstraints)
+    - Access Constraints (M)
+    - Use Constraints (M)
 - Distribution (MTK_DistributionInfo)
-    - Distribution format (O)
+    - Online Linkage (C)
 
 
 ## Author ISO 19115 content using core metadata concepts
