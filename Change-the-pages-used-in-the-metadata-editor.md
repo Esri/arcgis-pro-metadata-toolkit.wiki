@@ -59,11 +59,12 @@ The FGDC CSDGM Metadata style that is installed with ArcGIS Pro has the followin
 </categories>
 ```
 
-This metadata style is intended to author complete ArcGIS metadata content that conforms to the FGDC CSDGM metadata standard. When that content is shared outside of the ArcGIS platform in the FGDC CSGDM XML format, or when metadata is imported from the FGDC CSDGM XML format to an ArcGIS item, the installed translators for this style are referenced using the transformStyle keyword “FGDC”. Complete ArcGIS metadata content is displayed using the full metadata stylesheet, ArcGISProFull.xsl.
-
-The pages used to author ArcGIS metadata content are divided into three sections: a general overview of the item, details about the metadata itself, and detailed information about the item's data. 
-
-The FGDC CSDGM standard requires many metadata elements to be provided. The validation rules used by ArcGIS Pro are intentionally left out of the example above because they are extensive. However, because the Validate Pages property has the value “True”, the FGDC CSDGM Metadata style used in ArcGIS Pro uses those validation rules to guide you through the process of creating CSDGM-compliant metadata content. As you type, validation error messages will appear at the top of a page to indicate if additional content must be provided. 
+This metadata style is intended to author complete ArcGIS metadata content that conforms to the FGDC CSDGM metadata standard. You can identify a few of the properties associated with this metadata style:
+- When that content is shared outside of the ArcGIS platform in the FGDC CSGDM XML format, or when metadata is imported from the FGDC CSDGM XML format to an ArcGIS item, the installed translators for this style are referenced using the transformStyle keyword “FGDC”.
+- Complete ArcGIS metadata content is displayed using the full metadata stylesheet, ArcGISProFull.xsl.
+- Because the Validate Pages property has the value “True”, validation rules defined for each page are used to validate metadata content as you type.
+- No validation rules are present for any page in the example above. They were intentionally left out because they are extensive. 
+- The pages used to author ArcGIS metadata content are divided into three sections: a general overview of the item, details about the metadata itself, and detailed information about the item's data. 
 
 Suppose you generally want to follow the FGDC CSDGM guidelines, but you prefer to record a smaller amount of information than the standard requires, there are a couple different options.
 - You can leave the pages in the metadata editor as they are, but change the rules that appear in the metadata editor to require less information.
