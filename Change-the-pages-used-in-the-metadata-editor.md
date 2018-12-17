@@ -8,45 +8,55 @@ For example, an organization may choose to present a metadata editor that is mor
 
 ## Author minimum mandatory FGDC CSDGM metadata content
 
-In contrast, the FGDC CSDGM Metadata style has the following overall format. The validation rules are intentionally left out in the XML shown below because they are extensive.
+The FGDC CSDGM Metadata style has the following overall format. The validation rules are intentionally left out in the XML shown below because they are extensive.
 
 ```xml
-<metadataConfig ArcGISProfile="FGDC" ValidatePages="True">
-  <transformStyle>FGDC</transformStyle>
-  <viewerXslt>Metadata\Stylesheets\ArcGISProFull.xsl</viewerXslt>
-  <editor>
-    <forms>
-      <section class="CustomMetadataEditor1.Sections.Overview">
-        <page class="CustomMetadataEditor1.Pages.MTK_ItemInfo"></page>
-        <page class="CustomMetadataEditor1.Pages.MTK_Keywords"></page>
-        <page class="CustomMetadataEditor1.Pages.MTK_DatasetCitation"></page>
-        <page class="CustomMetadataEditor1.Pages.MTK_ResourceCitationContacts"></page>
-        <page class="CustomMetadataEditor1.Pages.MTK_ContactManager"></page>
-      </section>
-      <section class="CustomMetadataEditor1.Sections.Metadata">
-        <page class="CustomMetadataEditor1.Pages.MTK_MetadataDetails"></page>
-        <page class="CustomMetadataEditor1.Pages.MTK_MetadataContacts"></page>
-        <page class="CustomMetadataEditor1.Pages.MTK_MetadataMaintenance"></page>
-        <page class="CustomMetadataEditor1.Pages.MTK_MetadataConstraints"></page>
-      </section>
-      <section class="CustomMetadataEditor1.Sections.Resource">
-        <page class="CustomMetadataEditor1.Pages.MTK_ResourceDetails"></page>
-        <page class="CustomMetadataEditor1.Pages.MTK_ResourceExtent"></page>
-        <page class="CustomMetadataEditor1.Pages.MTK_ResourcePoc"></page>
-        <page class="CustomMetadataEditor1.Pages.MTK_ResourceMaintenance"></page>
-        <page class="CustomMetadataEditor1.Pages.MTK_ResourceConstraints"></page>
-        <page class="CustomMetadataEditor1.Pages.MTK_SpatialRepresentation"></page>
-        <page class="CustomMetadataEditor1.Pages.MTK_ContentInformation"></page>
-        <page class="CustomMetadataEditor1.Pages.MTK_DataQuality"></page>
-        <page class="CustomMetadataEditor1.Pages.MTK_LI_Lineage"></page>
-        <page class="CustomMetadataEditor1.Pages.MTK_DistributionInfo"></page>
-        <page class="CustomMetadataEditor1.Pages.MTK_EntityAttributeInfo"></page>
-        <page class="CustomMetadataEditor1.Pages.MTK_References"></page>
-        <page class="CustomMetadataEditor1.Pages.MTK_GeoprocessingHistory"></page>
-      </section>
-    </forms>
-  </editor>
-</metadataConfig>
+<categories>
+  <insertCategory id="esri_metadata_metadataEditors">
+    <insertComponent id="esri_metadata_metadataEditor_fgdc" className="FGDCMetadataEditor">
+      <content type="FGDC" id="FGDC CSDGM Metadata" displayName="FGDC CSDGM Metadata">
+        <metadataConfig ArcGISProfile="FGDC" ValidatePages="True">
+          <validationNamespaceURI>metadata</validationNamespaceURI>
+          <validationSchemaURL>http://www.fgdc.gov/schemas/metadata/fgdc-std-001-1998.dtd</validationSchemaURL>
+          <tranformStyle>FGDC</tranformStyle>
+          <viewerXslt>Metadata\Stylesheets\ArcGISProFull.xsl</viewerXslt>
+          <editor>
+            <forms>
+              <section class="CustomMetadataEditor1.Sections.Overview">
+                <page class="CustomMetadataEditor1.Pages.MTK_ItemInfo"></page>
+                <page class="CustomMetadataEditor1.Pages.MTK_Keywords"></page>
+                <page class="CustomMetadataEditor1.Pages.MTK_DatasetCitation"></page>
+                <page class="CustomMetadataEditor1.Pages.MTK_ResourceCitationContacts"></page>
+                <page class="CustomMetadataEditor1.Pages.MTK_ContactManager"></page>
+              </section>
+              <section class="CustomMetadataEditor1.Sections.Metadata">
+                <page class="CustomMetadataEditor1.Pages.MTK_MetadataDetails"></page>
+                <page class="CustomMetadataEditor1.Pages.MTK_MetadataContacts"></page>
+                <page class="CustomMetadataEditor1.Pages.MTK_MetadataMaintenance"></page>
+                <page class="CustomMetadataEditor1.Pages.MTK_MetadataConstraints"></page>
+              </section>
+              <section class="CustomMetadataEditor1.Sections.Resource">
+                <page class="CustomMetadataEditor1.Pages.MTK_ResourceDetails"></page>
+                <page class="CustomMetadataEditor1.Pages.MTK_ResourceExtent"></page>
+                <page class="CustomMetadataEditor1.Pages.MTK_ResourcePoc"></page>
+                <page class="CustomMetadataEditor1.Pages.MTK_ResourceMaintenance"></page>
+                <page class="CustomMetadataEditor1.Pages.MTK_ResourceConstraints"></page>
+                <page class="CustomMetadataEditor1.Pages.MTK_SpatialRepresentation"></page>
+                <page class="CustomMetadataEditor1.Pages.MTK_ContentInformation"></page>
+                <page class="CustomMetadataEditor1.Pages.MTK_DataQuality"></page>
+                <page class="CustomMetadataEditor1.Pages.MTK_LI_Lineage"></page>
+                <page class="CustomMetadataEditor1.Pages.MTK_DistributionInfo"></page>
+                <page class="CustomMetadataEditor1.Pages.MTK_EntityAttributeInfo"></page>
+                <page class="CustomMetadataEditor1.Pages.MTK_References"></page>
+                <page class="CustomMetadataEditor1.Pages.MTK_GeoprocessingHistory"></page>
+              </section>
+            </forms>
+          </editor>
+        </metadataConfig>
+      </content>
+    </insertComponent>
+  </insertCategory>
+</categories>
 ```
 
 This metadata style is intended to author complete ArcGIS metadata content that conforms to the FGDC CSDGM standard, and to share that content outside of ArcGIS in the FGDC CSGDM XML format. The Profile Name property has the value “FGDC”. 
