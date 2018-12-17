@@ -66,30 +66,55 @@ This metadata style is intended to author complete ArcGIS metadata content that 
 - No validation rules are present for any page in the example above. They were intentionally left out because they are extensive. 
 - The pages used to author ArcGIS metadata content are divided into three sections: a general overview of the item, details about the metadata itself, and detailed information about the item's data. 
 
-Suppose you generally want to follow the FGDC CSDGM guidelines, but you prefer to record a smaller amount of information than the standard requires, there are a couple different options.
-- You can leave the pages in the metadata editor as they are, but change the rules that appear in the metadata editor to require less information.
-- If you want to keep a page in the metadata editor, but no information on that page should be considered required, remove the entire validation group of elements.
-- You can also delete individual rules from a page as appropriate. 
+In the new metadata style configuration file, limit the page entries in each section as follows. Mandatory, conditional, and optional core elements are indicated by (M), (C), and (O), respectively.
 
-In this example, the Overview > Citation page validation rules have been modified to eliminate all rules pertaining to optional metadata content that may be provided; the change was made to a copy of the FGDC CSDGM Metadata.cfg file. 
+Overview
+- Item Description (MTK_ItemInfo)
+    - Citation Title (M)
+    - Abstract (M)
+    - Purpose (M)
+    - Bounding Coordinates (M)
+    - Tags (C)
+        - a tag, a topic category, or a keyword is required; any of these that are provided will be exported to the CSDGM format as a theme keyword
+- Topics & Keywords (MTK_Keywords)
+    - Topic category (C)
+        - a tag, a topic category, or a keyword is required; any of these that are provided will be exported to the CSDGM format as a theme keyword
+    - Theme Keywords (C)
+- Citation (MTK_DatasetCitation)
+    - Citation Title (M)
+    - Publication Date (M)
+- Citation Contacts (MTK_ResourceCitationContacts)
+    - Originator (M)
 
-```xml
-<page class="ESRI.ArcGIS.Metadata.Editor.Pages.DatasetCitation">
-  <validation>
-    <for xpath="//dataIdInfo/idCitation[resTitle | date]">
+Metadata
+- Details (MTK_MetadataDetails)
+    - Metadata date stamp (M)
+    - Metadata language (C)
+    - Metadata file identifier (O)
+    - Metadata character set (C)
+        - The metadata character set is always UTF-8 when metadata is created, upgraded, or processed in ArcGIS; therefore, the appropriate character set code is always added by ArcGIS software.
+- Contacts (MTK_MetadataContacts)
+    - Metadata point of contact (M)
 
-      <!-- title is required -->
-      <exists xpath="resTitle[. != '']" ref="resTitle"/>
+Resource
+- Details (MTK_ResourceDetails)
+    - Progress (M)
+    - Spatial resolution of the dataset (O)
+    - Spatial representation type (O)
+- Extent (MTK_ResourceExtent)
+    - Geographic location of the dataset (by four coordinates or by geographic identifier) (C)
+    - Additional extent information for the dataset (vertical and temporal) (O)
+- Points of Contact (MTK_ResourcePoc)
+    - Dataset responsible party (O)
+- Maintenance (MTK_ResourceMaintenance)
+    - Maintenance and Update Frequency (M)
+- Spatial Reference (MTK_ReferenceSystem)
+    - Reference system (O)
+- Lineage (MTK_LI_Lineage)
+    - Lineage (O)
+- Distribution (MTK_DistributionInfo)
+    - Distribution format (O)
 
-      <!-- publication date is required -->
-      <exists xpath="date/pubDate[. != '']" ref="pubDate"/>
-
-    </for>            
-  </validation>
-</page>
-```
-
-Adding custom validation rules is discussed in Customizing the validation rules for a page. 
 
 ## Author ISO 19115 content using core metadata concepts
 
