@@ -9,6 +9,91 @@ When you start editing an item’s metadata, the validation rules for the pages 
 
 If all of a page’s validation rules pass, the metadata editor will show a green check mark on the page’s icon in the editor’s table of contents.
 
+## Modify validation rules for FGDC CSDGM metadata content
+
+The FGDC CSDGM Metadata style that is installed with ArcGIS Pro has the following overall format. 
+
+```xml
+<categories>
+  <insertCategory id="esri_metadata_metadataEditors">
+    <insertComponent id="esri_metadata_metadataEditor_fgdc" className="FGDCMetadataEditor">
+      <content type="FGDC" id="FGDC CSDGM Metadata" displayName="FGDC CSDGM Metadata">
+        <metadataConfig ArcGISProfile="FGDC" ValidatePages="True">
+          <validationNamespaceURI>metadata</validationNamespaceURI>
+          <validationSchemaURL>http://www.fgdc.gov/schemas/metadata/fgdc-std-001-1998.dtd</validationSchemaURL>
+          <tranformStyle>FGDC</tranformStyle>
+          <viewerXslt>Metadata\Stylesheets\ArcGISProFull.xsl</viewerXslt>
+          <editor>
+            <forms>
+              <section class="CustomMetadataEditor1.Sections.Overview">
+                <page class="CustomMetadataEditor1.Pages.MTK_ItemInfo"></page>
+                <page class="CustomMetadataEditor1.Pages.MTK_Keywords"></page>
+                <page class="CustomMetadataEditor1.Pages.MTK_DatasetCitation"></page>
+                <page class="CustomMetadataEditor1.Pages.MTK_ResourceCitationContacts"></page>
+                <page class="CustomMetadataEditor1.Pages.MTK_ContactManager"></page>
+              </section>
+              <section class="CustomMetadataEditor1.Sections.Metadata">
+                <page class="CustomMetadataEditor1.Pages.MTK_MetadataDetails"></page>
+                <page class="CustomMetadataEditor1.Pages.MTK_MetadataContacts"></page>
+                <page class="CustomMetadataEditor1.Pages.MTK_MetadataMaintenance"></page>
+                <page class="CustomMetadataEditor1.Pages.MTK_MetadataConstraints"></page>
+              </section>
+              <section class="CustomMetadataEditor1.Sections.Resource">
+                <page class="CustomMetadataEditor1.Pages.MTK_ResourceDetails"></page>
+                <page class="CustomMetadataEditor1.Pages.MTK_ResourceExtent"></page>
+                <page class="CustomMetadataEditor1.Pages.MTK_ResourcePoc"></page>
+                <page class="CustomMetadataEditor1.Pages.MTK_ResourceMaintenance"></page>
+                <page class="CustomMetadataEditor1.Pages.MTK_ResourceConstraints"></page>
+                <page class="CustomMetadataEditor1.Pages.MTK_SpatialRepresentation"></page>
+                <page class="CustomMetadataEditor1.Pages.MTK_ContentInformation"></page>
+                <page class="CustomMetadataEditor1.Pages.MTK_DataQuality"></page>
+                <page class="CustomMetadataEditor1.Pages.MTK_LI_Lineage"></page>
+                <page class="CustomMetadataEditor1.Pages.MTK_DistributionInfo"></page>
+                <page class="CustomMetadataEditor1.Pages.MTK_EntityAttributeInfo"></page>
+                <page class="CustomMetadataEditor1.Pages.MTK_References"></page>
+                <page class="CustomMetadataEditor1.Pages.MTK_GeoprocessingHistory"></page>
+              </section>
+            </forms>
+          </editor>
+        </metadataConfig>
+      </content>
+    </insertComponent>
+  </insertCategory>
+</categories>
+```
+
+This metadata style is intended to author complete ArcGIS metadata content that conforms to the FGDC CSDGM metadata standard. When that content is shared outside of the ArcGIS platform in the FGDC CSGDM XML format, or when metadata is imported from the FGDC CSDGM XML format to an ArcGIS item, the installed translators for this style are referenced using the transformStyle keyword “FGDC”. Complete ArcGIS metadata content is displayed using the full metadata stylesheet, ArcGISProFull.xsl.
+
+The pages used to author ArcGIS metadata content are divided into three sections: a general overview of the item, details about the metadata itself, and detailed information about the item's data. 
+
+The FGDC CSDGM standard requires many metadata elements to be provided. The validation rules used by ArcGIS Pro are intentionally left out of the example above because they are extensive. However, because the Validate Pages property has the value “True”, the FGDC CSDGM Metadata style used in ArcGIS Pro uses those validation rules to guide you through the process of creating CSDGM-compliant metadata content. As you type, validation error messages will appear at the top of a page to indicate if additional content must be provided. 
+
+Suppose you generally want to follow the FGDC CSDGM guidelines, but you prefer to record a smaller amount of information than the standard requires, there are a couple different options.
+- You can leave the pages in the metadata editor as they are, but change the rules that appear in the metadata editor to require less information.
+- If you want to keep a page in the metadata editor, but no information on that page should be considered required, remove the entire validation group of elements.
+- You can also delete individual rules from a page as appropriate. 
+
+In this example, the Overview > Citation page validation rules have been modified to eliminate all rules pertaining to optional metadata content that may be provided; the change was made to a copy of the FGDC CSDGM Metadata.cfg file. 
+
+```xml
+<page class="ESRI.ArcGIS.Metadata.Editor.Pages.DatasetCitation">
+  <validation>
+    <for xpath="//dataIdInfo/idCitation[resTitle | date]">
+
+      <!-- title is required -->
+      <exists xpath="resTitle[. != '']" ref="resTitle"/>
+
+      <!-- publication date is required -->
+      <exists xpath="date/pubDate[. != '']" ref="pubDate"/>
+
+    </for>            
+  </validation>
+</page>
+```
+
+Adding custom validation rules is discussed in Customizing the validation rules for a page. 
+
+
 ## Overview of the validation framework
 
 Take a look at any metadata style in an XML editor such as Visual Studio. The validation rules for the Overview > Item Description page always begin as illustrated below. All of the rules for a page are defined in a validation element within the page element.
