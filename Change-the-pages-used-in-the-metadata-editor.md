@@ -111,7 +111,7 @@ In the new metadata style configuration file, limit the page entries in each sec
     - Online Linkage (C)
         - although not strictly required according to the CSDGM rules, this information is usually required when completed metadata is published, for example, to the data.gov site
 
-If you wanted to update the Config.daml file to include only metadata editor pages that let you provide mandatory or conditional content, you can do so by removing references to pages that are not included in the above list as illustrated below.
+To include only metadata editor pages that let you provide mandatory or conditional content as specified above, update the FGDC CSDGM Metadata style's Config.daml file by removing references to pages that are not included in the above list, as illustrated below.
 
 ```xml
 <categories>
@@ -155,54 +155,52 @@ If you wanted to update the Config.daml file to include only metadata editor pag
 
 ## Author ISO 19115 content using core metadata concepts
 
-If you want to use the ISO 19139 Metadata Implementation Specification.cfg metadata style provided with ArcGIS, but you prefer to maintain only the core set of information recommended by ISO 19115, you can create a version of the provided metadata style configuration that includes fewer pages. To do this, copy the ISO 19139 Metadata Implementation Specification.cfg file and name it ISO 19139 Core Metadata Implementation Specification.cfg. In the new metadata style configuration file, limit the page entries in each section as follows. Mandatory, conditional, and optional core elements are indicated by (M), (C), and (O), respectively.
+If you want to use the ISO 19139 Metadata Implementation Specification metadata style provided with ArcGIS Pro, but you prefer to maintain only the core set of information recommended by ISO 19115, you can create a version of the provided metadata style configuration that includes fewer pages. Mandatory, conditional, and optional core elements are indicated by (M), (C), and (O), respectively.
 
-Overview
-- Item Description—ESRI.ArcGIS.Metadata.Editor.Pages.ItemInfo
+**Overview**
+- Item Description (MTK_ItemInfo)
     - Abstract describing the dataset (M)
     - Dataset title (M)
-- Topics & Keywords—ESRI.ArcGIS.Metadata.Editor.Pages.Keywords
+- Topics & Keywords (MTK_Keywords)
     - Dataset topic category (M)
-- Citation—ESRI.ArcGIS.Metadata.Editor.Pages.DatasetCitation
+- Citation (MTK_DatasetCitation)
     - Dataset title (M)
     - Dataset reference date (M)
 
-Metadata
-- Details—ESRI.ArcGIS.Metadata.Editor.Pages.MetadataDetails
+**Metadata**
+- Details (MTK_MetadataDetails)
     - Metadata date stamp (M)
     - Metadata language (C)
     - Metadata file identifier (O)
     - Metadata character set (C)
         - The metadata character set is always UTF-8 when metadata is created, upgraded, or processed in ArcGIS; therefore, the appropriate character set code is always added by ArcGIS software.
-- Contacts—ESRI.ArcGIS.Metadata.Editor.Pages.MetadataContacts
+- Contacts (MTK_MetadataContacts)
     - Metadata point of contact (M)
 
-Resource
-- Details—ESRI.ArcGIS.Metadata.Editor.Pages.ResourceDetails
+**Resource**
+- Details (MTK_ResourceDetails)
     - Dataset language (M)
     - Dataset character set (C) 
         - The dataset character set is set by default to UTF-8, which is generally appropriate for current data created with ArcGIS. However, this may not be appropriate for the data format that is being used, the RDBMS code page, or the version of ArcGIS that was used to initially create the data. You may need to modify this value.
     - Spatial resolution of the dataset (O)
     - Spatial representation type (O)
-- Extent—ESRI.ArcGIS.Metadata.Editor.Pages.ResourceExtent
+- Extent (MTK_ResourceExtent)
     - Geographic location of the dataset (by four coordinates or by geographic identifier) (C)
     - Additional extent information for the dataset (vertical and temporal) (O)
-- Points of Contact—ESRI.ArcGIS.Metadata.Editor.Pages.ResourcePoc
+- Points of Contact (MTK_ResourcePoc)
     - Dataset responsible party (O)
-- Spatial Reference—ESRI.ArcGIS.Metadata.Editor.Pages.ReferenceSystem
+- Spatial Reference (MTK_ReferenceSystem)
     - Reference system (O)
-- Lineage—ESRI.ArcGIS.Metadata.Editor.Pages.LI_Lineage
+- Lineage (MTK_LI_Lineage)
     - Lineage (O)
-- Distribution—ESRI.ArcGIS.Metadata.Editor.Pages.DistributionInfo
+- Distribution (MTK_DistributionInfo)
     - Distribution format (O)
 
 The ISO core elements Metadata standard name (O) and Metadata standard version (O) are always added automatically when metadata is exported to the ISO 19139 XML format based on the Profile Name property in the metadata style configuration file. These elements are not available in the editor. If they were included in the editor and contained manually provided content, and you later change the metadata style used by ArcGIS, those values would no longer be appropriate.
 
 If you want to include geoprocessing operations in the resource’s lineage, you might also include the Geoprocessing History page—ESRI.ArcGIS.Metadata.Editor.Pages.GeoprocessingHistory. 
 
-If you were interested in documenting services following ISO 19119, you might also want to include the Service Details page—ESRI.ArcGIS.Metadata.Editor.Pages.Services. 
-
-The modified configuration file, without any validation rules, would look like this:
+To include only metadata editor pages that let you provide mandatory or conditional content as specified above, update the the ISO 19139 Metadata Implementation Specification style's Config.daml file by removing references to pages that are not included in the above list, as illustrated below.
 
 ```xml
 <metadataConfig ArcGISProfile="ISO19139">
