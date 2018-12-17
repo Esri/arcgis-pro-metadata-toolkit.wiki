@@ -4,7 +4,7 @@ For example, an organization may choose to present a metadata editor that is mor
 
 **In this topic:**
 - [Author minimum mandatory FGDC CSDGM metadata content](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Change-the-pages-used-in-the-metadata-editor#Author-minimum-mandatory-FGDC-CSDGM-metadata-content)
-- [Author ISO 19115 content using core metadata concepts](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Change-the-pages-used-in-the-metadata-editor#Author-ISO-19115-content-using-core-metadata-concepts) style.
+- [Author ISO 19115 content using core metadata concepts](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Change-the-pages-used-in-the-metadata-editor#Author-ISO-19115-content-using-core-metadata-concepts)
 
 ## Author minimum mandatory FGDC CSDGM metadata content
 
