@@ -86,6 +86,8 @@ Overview
     - Publication Date (M)
 - Citation Contacts (MTK_ResourceCitationContacts)
     - Originator (M)
+- Contact Manager (MTK_ContactManager)
+        - used to save contact information that is used often so it can be easily loaded into the item's metadata when needed
 
 Metadata
 - Details (MTK_MetadataDetails)
@@ -107,6 +109,48 @@ Resource
     - Use Constraints (M)
 - Distribution (MTK_DistributionInfo)
     - Online Linkage (C)
+        - although not strictly required according to the CSDGM rules, this information is usually required when completed metadata is published, for example, to the data.gov site
+
+If you wanted to update the Config.daml file to include only metadata editor pages that let you provide mandatory or conditional content, you can do so by removing references to pages that are not included in the above list as illustrated below.
+
+```xml
+<categories>
+  <insertCategory id="esri_metadata_metadataEditors">
+    <insertComponent id="esri_metadata_metadataEditor_fgdc" className="FGDCMetadataEditor">
+      <content type="FGDC" id="FGDC CSDGM Metadata" displayName="FGDC CSDGM Metadata">
+        <metadataConfig ArcGISProfile="FGDC" ValidatePages="True">
+          <validationNamespaceURI>metadata</validationNamespaceURI>
+          <validationSchemaURL>http://www.fgdc.gov/schemas/metadata/fgdc-std-001-1998.dtd</validationSchemaURL>
+          <tranformStyle>FGDC</tranformStyle>
+          <viewerXslt>Metadata\Stylesheets\ArcGISProFull.xsl</viewerXslt>
+          <editor>
+            <forms>
+              <section class="CustomMetadataEditor1.Sections.Overview">
+                <page class="CustomMetadataEditor1.Pages.MTK_ItemInfo"></page>
+                <page class="CustomMetadataEditor1.Pages.MTK_Keywords"></page>
+                <page class="CustomMetadataEditor1.Pages.MTK_DatasetCitation"></page>
+                <page class="CustomMetadataEditor1.Pages.MTK_ResourceCitationContacts"></page>
+                <page class="CustomMetadataEditor1.Pages.MTK_ContactManager"></page>
+              </section>
+              <section class="CustomMetadataEditor1.Sections.Metadata">
+                <page class="CustomMetadataEditor1.Pages.MTK_MetadataDetails"></page>
+                <page class="CustomMetadataEditor1.Pages.MTK_MetadataContacts"></page>
+              </section>
+              <section class="CustomMetadataEditor1.Sections.Resource">
+                <page class="CustomMetadataEditor1.Pages.MTK_ResourceDetails"></page>
+                <page class="CustomMetadataEditor1.Pages.MTK_ResourceExtent"></page>
+                <page class="CustomMetadataEditor1.Pages.MTK_ResourceMaintenance"></page>
+                <page class="CustomMetadataEditor1.Pages.MTK_ResourceConstraints"></page>
+                <page class="CustomMetadataEditor1.Pages.MTK_DistributionInfo"></page>
+              </section>
+            </forms>
+          </editor>
+        </metadataConfig>
+      </content>
+    </insertComponent>
+  </insertCategory>
+</categories>
+```
 
 
 ## Author ISO 19115 content using core metadata concepts
