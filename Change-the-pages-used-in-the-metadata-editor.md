@@ -1,4 +1,4 @@
-Many agencies have a requirement to follow a geospatial metadata content standard such as _ISO 19115:2003 - Geographic information -- Metadata_ or the U.S. Federal Geospatial Data Committee (FGDC) _Content Standard for Digital Geospatial Metadata_ (CSDGM). However, sometimes and organization's internal requirements don't exactly match the standard's specification. 
+Many agencies have a requirement to follow a geospatial metadata content standard such as _ISO 19115:2003 - Geographic information -- Metadata_, or the _Content Standard for Digital Geospatial Metadata_ (CSDGM) that was created by the U.S. Federal Geospatial Data Committee (FGDC). However, sometimes and organization's internal requirements don't exactly match the standard's specification. 
 
 For example, they will decide to push for greater compliance with fewer metadata elements to focus the metadata effort and achieve better results. To that end, the organizations often seek to present fewer metadata elements available to complete. 
 
