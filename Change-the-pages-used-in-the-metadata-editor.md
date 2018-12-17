@@ -1,7 +1,6 @@
 Many agencies have a requirement to follow a geospatial metadata content standard such as _ISO 19115:2003 - Geographic information -- Metadata_, or the _Content Standard for Digital Geospatial Metadata_ (CSDGM) that was created by the U.S. Federal Geospatial Data Committee (FGDC). However, sometimes and organization's internal requirements don't exactly match the standard's specification. 
 
-For example, they will decide to push for greater compliance with fewer metadata elements to focus the metadata effort and achieve better results. To that end, the organizations often seek to present fewer metadata elements available to complete. 
-
+For example, an organization may choose to present a metadata editor that is more limited in scope to focus efforts and improve the likelihood of fully completing a document that includes the most important information. To that end, you may want to take one of the metadata styles provided with ArcGIS Pro and reduce the number of pages included in the metadata editor, and/or the number of controls presented on a page. This is illustrated in the following examples for the **FGDC CSDGM Metadata** style and the **ISO 19139 Metadata Implementation Specification** style.
 
 ## The FGDC CSDGM metadata style
 
