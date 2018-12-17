@@ -8,7 +8,7 @@ For example, an organization may choose to present a metadata editor that is mor
 
 ## Author minimum mandatory FGDC CSDGM metadata content
 
-The FGDC CSDGM Metadata style has the following overall format. The validation rules are intentionally left out in the XML shown below because they are extensive.
+The FGDC CSDGM Metadata style that is installed with ArcGIS Pro has the following overall format. 
 
 ```xml
 <categories>
@@ -59,14 +59,18 @@ The FGDC CSDGM Metadata style has the following overall format. The validation r
 </categories>
 ```
 
-This metadata style is intended to author complete ArcGIS metadata content that conforms to the FGDC CSDGM standard, and to share that content outside of ArcGIS in the FGDC CSGDM XML format. The Profile Name property has the value “FGDC”. 
+This metadata style is intended to author complete ArcGIS metadata content that conforms to the FGDC CSDGM metadata standard. When that content is shared outside of the ArcGIS platform in the FGDC CSGDM XML format, or when metadata is imported from the FGDC CSDGM XML format to an ArcGIS item, the installed translators for this style are referenced using the transformStyle keyword “FGDC”. Complete ArcGIS metadata content is displayed using the full metadata stylesheet, ArcGISProFull.xsl.
 
-The pages used to author ArcGIS metadata content are divided into three sections: a general overview of the item, details about the metadata itself, and detailed information about the item's data. Complete ArcGIS metadata content is displayed using the full metadata stylesheet, ArcGISProFull.xsl.
+The pages used to author ArcGIS metadata content are divided into three sections: a general overview of the item, details about the metadata itself, and detailed information about the item's data. 
 
-The FGDC CSDGM standard requires many metadata elements to be provided. In the version of the FGDC CSDGM Metadata style used by ArcGIS Pro, many validation rules have been defined to guide people through the process of creating CSDGM-compliant metadata content. Pro The Validate Pages property has the value “True” so the validation rules will appear in the ArcGIS metadata editor.
+The FGDC CSDGM standard requires many metadata elements to be provided. The validation rules used by ArcGIS Pro are intentionally left out of the example above because they are extensive. However, because the Validate Pages property has the value “True”, the FGDC CSDGM Metadata style used in ArcGIS Pro uses those validation rules to guide you through the process of creating CSDGM-compliant metadata content. As you type, validation error messages will appear at the top of a page to indicate if additional content must be provided. 
 
 Suppose you generally want to follow the FGDC CSDGM guidelines, but you prefer to record a smaller amount of information than the standard requires, there are a couple different options.
-- You can leave the pages in the metadata editor as they are, but change the rules that appear in the metadata editor to require less information. If you want to keep a page in the metadata editor, but no information on that page should be considered required, remove the entire validation group of elements. You can also delete individual rules from a page as appropriate. In this example, the Overview > Citation page validation rules have been modified to eliminate all rules pertaining to optional metadata content that may be provided; the change was made to a copy of the FGDC CSDGM Metadata.cfg file. 
+- You can leave the pages in the metadata editor as they are, but change the rules that appear in the metadata editor to require less information.
+- If you want to keep a page in the metadata editor, but no information on that page should be considered required, remove the entire validation group of elements.
+- You can also delete individual rules from a page as appropriate. 
+
+In this example, the Overview > Citation page validation rules have been modified to eliminate all rules pertaining to optional metadata content that may be provided; the change was made to a copy of the FGDC CSDGM Metadata.cfg file. 
 
 ```xml
 <page class="ESRI.ArcGIS.Metadata.Editor.Pages.DatasetCitation">
