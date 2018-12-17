@@ -1,8 +1,12 @@
 Many agencies have a requirement to follow a geospatial metadata content standard such as _ISO 19115:2003 - Geographic information -- Metadata_, or the _Content Standard for Digital Geospatial Metadata_ (CSDGM) that was created by the U.S. Federal Geospatial Data Committee (FGDC). However, sometimes and organization's internal requirements don't exactly match the standard's specification. 
 
-For example, an organization may choose to present a metadata editor that is more limited in scope to focus efforts and improve the likelihood of fully completing a document that includes the most important information. To that end, you may want to take one of the metadata styles provided with ArcGIS Pro and reduce the number of pages included in the metadata editor, and/or the number of controls presented on a page. This is illustrated in the following examples for the **FGDC CSDGM Metadata** style and the **ISO 19139 Metadata Implementation Specification** style.
+For example, an organization may choose to present a metadata editor that is more limited in scope to focus efforts and improve the likelihood of fully completing a document that includes the most important information. To that end, you may want to take one of the metadata styles provided with ArcGIS Pro and reduce the number of pages included in the metadata editor, and/or the number of controls presented on a page. This is illustrated in the following examples.
 
-## The FGDC CSDGM metadata style
+**In this topic:**
+- [Author minimum mandatory FGDC CSDGM metadata content](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Change-the-pages-used-in-the-metadata-editor#Author-minimum-mandatory-FGDC-CSDGM-metadata-content)
+- [Author ISO 19115 content using core metadata concepts](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Change-the-pages-used-in-the-metadata-editor#Author-ISO-19115-content-using-core-metadata-concepts) style.
+
+## Author minimum mandatory FGDC CSDGM metadata content
 
 In contrast, the FGDC CSDGM Metadata style has the following overall format. The validation rules are intentionally left out in the XML shown below because they are extensive.
 
@@ -72,7 +76,7 @@ Suppose you generally want to follow the FGDC CSDGM guidelines, but you prefer t
 
 Adding custom validation rules is discussed in Customizing the validation rules for a page. 
 
-## Customizing the ISO 19139 metadata style for core elements, INSPIRE, and NAP
+## Author ISO 19115 content using core metadata concepts
 
 If you want to use the ISO 19139 Metadata Implementation Specification.cfg metadata style provided with ArcGIS, but you prefer to maintain only the core set of information recommended by ISO 19115, you can create a version of the provided metadata style configuration that includes fewer pages. To do this, copy the ISO 19139 Metadata Implementation Specification.cfg file and name it ISO 19139 Core Metadata Implementation Specification.cfg. In the new metadata style configuration file, limit the page entries in each section as follows. Mandatory, conditional, and optional core elements are indicated by (M), (C), and (O), respectively.
 
