@@ -68,7 +68,7 @@ This metadata style is intended to author complete ArcGIS metadata content that 
 
 In the new metadata style configuration file, limit the page entries in each section as follows. Mandatory and conditional elements are indicated by (M) and (C), respectively.
 
-Overview
+**Overview**
 - Item Description (MTK_ItemInfo)
     - Title (M)
     - Abstract (M)
@@ -89,13 +89,13 @@ Overview
 - Contact Manager (MTK_ContactManager)
         - used to save contact information that is used often so it can be easily loaded into the item's metadata when needed
 
-Metadata
+**Metadata**
 - Details (MTK_MetadataDetails)
     - Metadata Date (M)
 - Contacts (MTK_MetadataContacts)
     - Metadata Contact (M)
 
-Resource
+**Resource**
 - Details (MTK_ResourceDetails)
     - Progress (M)
 - Extent (MTK_ResourceExtent)
