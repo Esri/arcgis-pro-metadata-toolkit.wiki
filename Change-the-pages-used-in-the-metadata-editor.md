@@ -190,12 +190,12 @@ The ISO 19139 Metadata Implementation Specification metadata style that is insta
 ```xml
 <categories>
   <insertCategory id="esri_metadata_metadataEditors">
-    <insertComponent id="esri_metadata_metadataEditor_iso19139Gml32" className="ISO19139Gml32MetadataEditor">
-      <content type="ISO19139GML32" id="ISO 19139 Metadata Implementation Specification GML3.2" displayName="ISO 19139 Metadata Implementation Specification GML3.2">
+    <insertComponent id="esri_metadata_metadataEditor_iso19139" className="ISO19139MetadataEditor">
+      <content type="ISO19139" id="ISO 19139 Metadata Implementation Specification" displayName="ISO 19139 Metadata Implementation Specification">
         <metadataConfig ArcGISProfile="ISO19139" ValidatePages="True">
           <validationNamespaceURI>http://www.isotc211.org/2005/gmd</validationNamespaceURI>
-          <validationSchemaURL>http://standards.iso.org/ittf/PubliclyAvailableStandards/ISO_19139_Schemas/gmd/metadataEntity.xsd</validationSchemaURL>
-          <tranformXslt>ArcGIS_2ISO19139gml321.xslt</tranformXslt>
+          <validationSchemaURL>http://www.isotc211.org/schemas/2005/gmd/metadataEntity.xsd</validationSchemaURL>
+          <tranformStyle>ISO19139</tranformStyle>
           <viewerXslt>Metadata\Stylesheets\ArcGISProFull.xsl</viewerXslt>
           <editor>
             <forms>
@@ -293,8 +293,8 @@ To include only metadata editor pages that let you provide core metadata content
       <content type="ToolkitEditor" displayName="CustomMetadataEditor1 Metadata Toolkit Editor" id="...">
         <metadataConfig ArcGISProfile="ISO19139" ValidatePages="True">
           <validationNamespaceURI>http://www.isotc211.org/2005/gmd</validationNamespaceURI>
-          <validationSchemaURL>http://standards.iso.org/ittf/PubliclyAvailableStandards/ISO_19139_Schemas/gmd/metadataEntity.xsd</validationSchemaURL>
-          <tranformXslt>ArcGIS_2ISO19139gml321.xslt</tranformXslt>
+          <validationSchemaURL>http://www.isotc211.org/schemas/2005/gmd/metadataEntity.xsd</validationSchemaURL>
+          <tranformStyle>ISO19139</tranformStyle>
           <viewerXslt>Metadata\Stylesheets\ArcGISProFull.xsl</viewerXslt>
           <editor>
             <forms>
