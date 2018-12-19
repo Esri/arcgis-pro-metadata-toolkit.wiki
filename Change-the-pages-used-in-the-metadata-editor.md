@@ -59,7 +59,7 @@ The FGDC CSDGM Metadata style that is installed with ArcGIS Pro has the followin
 </categories>
 ```
 
-This metadata style is intended to author complete ArcGIS metadata content that conforms to the FGDC CSDGM metadata standard. You can identify a few of the properties associated with this metadata style:
+This metadata style is intended to author complete ArcGIS metadata content that conforms to the FGDC CSDGM metadata standard. Here is a quick look at the properties described in [Configuring a metadata style](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in#Configuring-a-metadata-style):
 - When that content is shared outside of the ArcGIS platform in the FGDC CSGDM XML format, or when metadata is imported from the FGDC CSDGM XML format to an ArcGIS item, the installed translators for this style are referenced using the transformStyle keyword “FGDC”.
 - Complete ArcGIS metadata content is displayed using the full metadata stylesheet, ArcGISProFull.xsl.
 - Because the Validate Pages property has the value “True”, validation rules defined for each page are used to validate metadata content as you type.
