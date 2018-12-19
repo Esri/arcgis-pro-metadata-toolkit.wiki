@@ -22,33 +22,33 @@ The FGDC CSDGM Metadata style that is installed with ArcGIS Pro has the followin
           <viewerXslt>Metadata\Stylesheets\ArcGISProFull.xsl</viewerXslt>
           <editor>
             <forms>
-              <section class="CustomMetadataEditor1.Sections.Overview">
-                <page class="CustomMetadataEditor1.Pages.MTK_ItemInfo"></page>
-                <page class="CustomMetadataEditor1.Pages.MTK_Keywords"></page>
-                <page class="CustomMetadataEditor1.Pages.MTK_DatasetCitation"></page>
-                <page class="CustomMetadataEditor1.Pages.MTK_ResourceCitationContacts"></page>
-                <page class="CustomMetadataEditor1.Pages.MTK_ContactManager"></page>
+              <section class="ArcGIS.Desktop.Metadata.Editor.Sections.Overview">
+                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.ItemInfo"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.Keywords"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.DatasetCitation"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.ResourceCitationContacts"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.ContactManager"></page>
               </section>
-              <section class="CustomMetadataEditor1.Sections.Metadata">
-                <page class="CustomMetadataEditor1.Pages.MTK_MetadataDetails"></page>
-                <page class="CustomMetadataEditor1.Pages.MTK_MetadataContacts"></page>
-                <page class="CustomMetadataEditor1.Pages.MTK_MetadataMaintenance"></page>
-                <page class="CustomMetadataEditor1.Pages.MTK_MetadataConstraints"></page>
+              <section class="ArcGIS.Desktop.Metadata.Editor.Sections.Metadata">
+                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.MetadataDetails"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.MetadataContacts"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.MetadataMaintenance"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.MetadataConstraints"></page>
               </section>
-              <section class="CustomMetadataEditor1.Sections.Resource">
-                <page class="CustomMetadataEditor1.Pages.MTK_ResourceDetails"></page>
-                <page class="CustomMetadataEditor1.Pages.MTK_ResourceExtent"></page>
-                <page class="CustomMetadataEditor1.Pages.MTK_ResourcePoc"></page>
-                <page class="CustomMetadataEditor1.Pages.MTK_ResourceMaintenance"></page>
-                <page class="CustomMetadataEditor1.Pages.MTK_ResourceConstraints"></page>
-                <page class="CustomMetadataEditor1.Pages.MTK_SpatialRepresentation"></page>
-                <page class="CustomMetadataEditor1.Pages.MTK_ContentInformation"></page>
-                <page class="CustomMetadataEditor1.Pages.MTK_DataQuality"></page>
-                <page class="CustomMetadataEditor1.Pages.MTK_LI_Lineage"></page>
-                <page class="CustomMetadataEditor1.Pages.MTK_DistributionInfo"></page>
-                <page class="CustomMetadataEditor1.Pages.MTK_EntityAttributeInfo"></page>
-                <page class="CustomMetadataEditor1.Pages.MTK_References"></page>
-                <page class="CustomMetadataEditor1.Pages.MTK_GeoprocessingHistory"></page>
+              <section class="ArcGIS.Desktop.Metadata.Editor.Sections.Resource">
+                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.ResourceDetails"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.ResourceExtent"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.ResourcePoc"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.ResourceMaintenance"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.ResourceConstraints"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.SpatialRepresentation"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.ContentInformation"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.DataQuality"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.LI_Lineage"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.DistributionInfo"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.EntityAttributeInfo"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.References"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.GeoprocessingHistory"></page>
               </section>
             </forms>
           </editor>
@@ -125,23 +125,23 @@ To include only metadata editor pages that let you provide mandatory or conditio
           <viewerXslt>Metadata\Stylesheets\ArcGISProFull.xsl</viewerXslt>
           <editor>
             <forms>
-              <section class="CustomMetadataEditor1.Sections.Overview">
-                <page class="CustomMetadataEditor1.Pages.MTK_ItemInfo"></page>
-                <page class="CustomMetadataEditor1.Pages.MTK_Keywords"></page>
-                <page class="CustomMetadataEditor1.Pages.MTK_DatasetCitation"></page>
-                <page class="CustomMetadataEditor1.Pages.MTK_ResourceCitationContacts"></page>
-                <page class="CustomMetadataEditor1.Pages.MTK_ContactManager"></page>
+              <section class="ArcGIS.Desktop.Metadata.Editor.Sections.Overview">
+                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.ItemInfo"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.Keywords"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.DatasetCitation"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.ResourceCitationContacts"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.ContactManager"></page>
               </section>
-              <section class="CustomMetadataEditor1.Sections.Metadata">
-                <page class="CustomMetadataEditor1.Pages.MTK_MetadataDetails"></page>
-                <page class="CustomMetadataEditor1.Pages.MTK_MetadataContacts"></page>
+              <section class="ArcGIS.Desktop.Metadata.Editor.Sections.Metadata">
+                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.MetadataDetails"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.MetadataContacts"></page>
               </section>
-              <section class="CustomMetadataEditor1.Sections.Resource">
-                <page class="CustomMetadataEditor1.Pages.MTK_ResourceDetails"></page>
-                <page class="CustomMetadataEditor1.Pages.MTK_ResourceExtent"></page>
-                <page class="CustomMetadataEditor1.Pages.MTK_ResourceMaintenance"></page>
-                <page class="CustomMetadataEditor1.Pages.MTK_ResourceConstraints"></page>
-                <page class="CustomMetadataEditor1.Pages.MTK_DistributionInfo"></page>
+              <section class="ArcGIS.Desktop.Metadata.Editor.Sections.Resource">
+                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.ResourceDetails"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.ResourceExtent"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.ResourceMaintenance"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.ResourceConstraints"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.DistributionInfo"></page>
               </section>
             </forms>
           </editor>
@@ -155,7 +155,56 @@ To include only metadata editor pages that let you provide mandatory or conditio
 
 ## Author ISO 19115 content using core metadata concepts
 
-The FGDC CSDGM Metadata style that is installed with ArcGIS Pro has the following overall format. 
+The ISO 19139 Metadata Implementation Specification metadata style that is installed with ArcGIS Pro has the following overall format. 
+
+```xml
+<categories>
+  <insertCategory id="esri_metadata_metadataEditors">
+    <insertComponent id="esri_metadata_metadataEditor_iso19139Gml32" className="ISO19139Gml32MetadataEditor">
+      <content type="ISO19139GML32" id="ISO 19139 Metadata Implementation Specification GML3.2" displayName="ISO 19139 Metadata Implementation Specification GML3.2">
+        <metadataConfig ArcGISProfile="ISO19139" ValidatePages="True">
+          <validationNamespaceURI>http://www.isotc211.org/2005/gmd</validationNamespaceURI>
+            <validationSchemaURL>http://standards.iso.org/ittf/PubliclyAvailableStandards/ISO_19139_Schemas/gmd/metadataEntity.xsd</validationSchemaURL>
+          <tranformXslt>ArcGIS_2ISO19139gml321.xslt</tranformXslt>
+          <viewerXslt>Metadata\Stylesheets\ArcGISProFull.xsl</viewerXslt>
+          <editor>
+            <forms>
+              <section class="ArcGIS.Desktop.Metadata.Editor.Sections.Overview">
+                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.ItemInfo"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.Keywords"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.DatasetCitation"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.ResourceCitationContacts"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.ContactManager"></page>
+              </section>
+              <section class="ArcGIS.Desktop.Metadata.Editor.Sections.Metadata">
+                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.MetadataDetails"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.MetadataContacts"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.MetadataMaintenance"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.MetadataConstraints"></page>
+              </section>
+              <section class="ArcGIS.Desktop.Metadata.Editor.Sections.Resource">
+                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.ResourceDetails"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.ResourceExtent"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.ResourcePoc"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.ResourceMaintenance"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.ResourceConstraints"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.SpatialRepresentation"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.ContentInformation"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.DataQuality"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.LI_Lineage"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.DistributionInfo"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.EntityAttributeInfo"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.References"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.GeoprocessingHistory"></page>
+              </section>
+            </forms>
+          </editor>
+        </metadataConfig>
+      </content>
+    </insertComponent>
+  </insertCategory>
+</categories>
+```
 
 If you want to use the ISO 19139 Metadata Implementation Specification metadata style provided with ArcGIS Pro, but you prefer to maintain only the core set of information recommended by ISO 19115, you can create a version of the provided metadata style configuration that includes fewer pages. Mandatory, conditional, and optional core elements are indicated by (M), (C), and (O), respectively.
 
