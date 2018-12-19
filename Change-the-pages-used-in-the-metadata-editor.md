@@ -63,7 +63,7 @@ This metadata style is intended to author complete ArcGIS metadata content that 
 - When content is shared outside of the ArcGIS platform in the FGDC CSGDM XML format, or when metadata is imported from the FGDC CSDGM XML format to an ArcGIS item, the installed translators for this style are referenced using the transformStyle keyword “FGDC”.
 - Complete ArcGIS metadata content is displayed using the full metadata stylesheet, ArcGISProFull.xsl.
 - Because the Validate Pages property has the value “True”, validation rules defined for each page are used to validate metadata content as you type.
-- No validation rules are present for any page in the example above. They were intentionally left out because they are extensive. 
+- No validation rules are present for any page in the example above. They were intentionally left out because they are extensive. These are discussed in another topic.
 - The pages used to author ArcGIS metadata content are divided into three sections: a general overview of the item, details about the metadata itself, and detailed information about the item's data. 
 
 In the new metadata style configuration file, limit the page entries in each section as follows. Mandatory and conditional elements are indicated by (M) and (C), respectively.
