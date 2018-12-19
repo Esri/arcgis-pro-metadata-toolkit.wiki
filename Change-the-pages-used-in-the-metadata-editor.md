@@ -194,7 +194,7 @@ The ISO 19139 Metadata Implementation Specification metadata style that is insta
       <content type="ISO19139GML32" id="ISO 19139 Metadata Implementation Specification GML3.2" displayName="ISO 19139 Metadata Implementation Specification GML3.2">
         <metadataConfig ArcGISProfile="ISO19139" ValidatePages="True">
           <validationNamespaceURI>http://www.isotc211.org/2005/gmd</validationNamespaceURI>
-           <validationSchemaURL>http://standards.iso.org/ittf/PubliclyAvailableStandards/ISO_19139_Schemas/gmd/metadataEntity.xsd</validationSchemaURL>
+          <validationSchemaURL>http://standards.iso.org/ittf/PubliclyAvailableStandards/ISO_19139_Schemas/gmd/metadataEntity.xsd</validationSchemaURL>
           <tranformXslt>ArcGIS_2ISO19139gml321.xslt</tranformXslt>
           <viewerXslt>Metadata\Stylesheets\ArcGISProFull.xsl</viewerXslt>
           <editor>
