@@ -66,7 +66,7 @@ This metadata style is intended to author complete ArcGIS metadata content that 
 - No validation rules are present for any page in the example above. They were intentionally left out because they are extensive. These are discussed in another topic.
 - The pages used to author ArcGIS metadata content are divided into three sections: a general overview of the item, details about the metadata itself, and detailed information about the item's data. 
 
-If you want to author metadata that includes only the minimum mandatory set of FGDC CSDGM metadata content, you can do so by removing pages from the configuration file that do not include minimum mandatory content. Here is a quick look at which pages in the metadata editor include CSDGM elements that are either mandatory or conditional. These are indicated in the list below by (M) and (C), respectively. The name of the page that appears in the ArcGIS metadata editor is provided along with the identifier for the page that is used in the configuration file.
+If you want to author metadata that includes only the minimum mandatory set of FGDC CSDGM metadata content, you can do so by removing pages from the configuration file that do not include minimum mandatory content. Here is a quick look at which pages in the metadata editor include CSDGM elements that are either mandatory or conditional. These are indicated in the list below by (M) and (C), respectively. The name of the page that appears in the ArcGIS metadata editor is provided along with the class name for that page.
 
 **Overview**
 - Item Description (ItemInfo)
@@ -111,6 +111,8 @@ If you want to author metadata that includes only the minimum mandatory set of F
     - Online Linkage (C)
         - although not strictly required according to the CSDGM rules, this information is usually required when completed metadata is published, for example, to the data.gov site
 
+The mandatory elements Metadata Standard Name and Metadata Standard Version do not appear in the metadata editor. While metadata is maintained in the ArcGIS platform it is always stored in the ArcGIS Metadata format. When metadata is exported to the FGDC CSDGM format, that required element is added automatically to the exported metadata as part of that process. If these elements were included in the metadata editor and contained text typed by different people, the output value would not be consistent. Also, if you later change the metadata style used by ArcGIS Pro, those typed values would no longer be appropriate.
+
 To include only metadata editor pages that let you provide mandatory or conditional content as specified above, update the FGDC CSDGM Metadata style's Config.daml file by removing references to pages that are not included in the above list, as illustrated below. 
 
 ```xml
@@ -152,45 +154,33 @@ To include only metadata editor pages that let you provide mandatory or conditio
 </categories>
 ```
 
-In this case, the Config.daml file defines a custom metadata editor add-in, but it references the sections and pages in the metadata editor that are included with ArcGIS Pro instead of the equivalent sections and pages that are included in the metadata toolkit. To reference the sections and pages included in the metadata toolkit, update the class references as illustrated below.
+In this case, the Config.daml file defines a custom metadata editor add-in, but it references the sections and pages in the metadata editor that are included with ArcGIS Pro instead of the equivalent sections and pages that are included in the metadata toolkit. 
+
+To reference the sections and pages included in the metadata toolkit, update the class references as illustrated below. The sections and pages provided in the metadata toolkit are copies of the sections and pages installed with ArcGIS Pro, but they use a different namespace and have different identifiers so they can coexist in the metadata editor in ArcGIS Pro.
 
 ```xml
-<categories>
-  <insertCategory id="esri_metadata_metadataEditors">
-    <insertComponent id="CustomMetadataEditor1_metadataEditor_toolkit" className="ToolkitMetadataEditor">
-      <content type="ToolkitEditor" displayName="CustomMetadataEditor1 Metadata Toolkit Editor" id="...">
-        <metadataConfig ArcGISProfile="FGDC" ValidatePages="True">
-          <validationNamespaceURI>metadata</validationNamespaceURI>
-          <validationSchemaURL>http://www.fgdc.gov/schemas/metadata/fgdc-std-001-1998.dtd</validationSchemaURL>
-          <tranformStyle>FGDC</tranformStyle>
-          <viewerXslt>Metadata\Stylesheets\ArcGISProFull.xsl</viewerXslt>
-          <editor>
-            <forms>
-              <section class="CustomMetadataEditor1.Sections.Overview">
-                <page class="CustomMetadataEditor1.Pages.ItemInfo"></page>
-                <page class="CustomMetadataEditor1.Pages.Keywords"></page>
-                <page class="CustomMetadataEditor1.Pages.DatasetCitation"></page>
-                <page class="CustomMetadataEditor1.Pages.ResourceCitationContacts"></page>
-                <page class="CustomMetadataEditor1.Pages.ContactManager"></page>
-              </section>
-              <section class="CustomMetadataEditor1.Sections.Metadata">
-                <page class="CustomMetadataEditor1.Pages.MetadataDetails"></page>
-                <page class="CustomMetadataEditor1.Pages.MetadataContacts"></page>
-              </section>
-              <section class="CustomMetadataEditor1.Sections.Resource">
-                <page class="CustomMetadataEditor1.Pages.ResourceDetails"></page>
-                <page class="CustomMetadataEditor1.Pages.ResourceExtent"></page>
-                <page class="CustomMetadataEditor1.Pages.ResourceMaintenance"></page>
-                <page class="CustomMetadataEditor1.Pages.ResourceConstraints"></page>
-                <page class="CustomMetadataEditor1.Pages.DistributionInfo"></page>
-              </section>
-            </forms>
-          </editor>
-        </metadataConfig>
-      </content>
-    </insertComponent>
-  </insertCategory>
-</categories>
+<editor>
+  <forms>
+    <section class="CustomMetadataEditor1.Sections.Overview">
+      <page class="CustomMetadataEditor1.Pages.MTK_ItemInfo"></page>
+      <page class="CustomMetadataEditor1.Pages.MTK_Keywords"></page>
+      <page class="CustomMetadataEditor1.Pages.MTK_DatasetCitation"></page>
+      <page class="CustomMetadataEditor1.Pages.MTK_ResourceCitationContacts"></page>
+      <page class="CustomMetadataEditor1.Pages.MTK_ContactManager"></page>
+    </section>
+    <section class="CustomMetadataEditor1.Sections.Metadata">
+      <page class="CustomMetadataEditor1.Pages.MTK_MetadataDetails"></page>
+      <page class="CustomMetadataEditor1.Pages.MTK_MetadataContacts"></page>
+    </section>
+    <section class="CustomMetadataEditor1.Sections.Resource">
+      <page class="CustomMetadataEditor1.Pages.MTK_ResourceDetails"></page>
+      <page class="CustomMetadataEditor1.Pages.MTK_ResourceExtent"></page>
+      <page class="CustomMetadataEditor1.Pages.MTK_ResourceMaintenance"></page>
+      <page class="CustomMetadataEditor1.Pages.MTK_ResourceConstraints"></page>
+      <page class="CustomMetadataEditor1.Pages.MTK_DistributionInfo"></page>
+    </section>
+   </forms>
+</editor>
 ```
 
 ## Author ISO 19115 content using core metadata concepts
@@ -246,86 +236,106 @@ The ISO 19139 Metadata Implementation Specification metadata style that is insta
 </categories>
 ```
 
-If you want to use the ISO 19139 Metadata Implementation Specification metadata style provided with ArcGIS Pro, but you prefer to maintain only the core set of information recommended by ISO 19115, you can create a version of the provided metadata style configuration that includes fewer pages. Mandatory, conditional, and optional core elements are indicated by (M), (C), and (O), respectively.
+If you want to use the ISO 19139 Metadata Implementation Specification metadata style provided with ArcGIS Pro, but you prefer to maintain only the core set of metadata content that was originally recommended by ISO 19115, you can create a version of the provided metadata style configuration that includes fewer pages. Here is a look at which pages in the metadata editor include ISO 19115 core metadata elements. The name of the page that appears in the ArcGIS metadata editor is provided along with the class name for that page. Mandatory, conditional, and optional core elements are indicated by (M), (C), and (O), respectively.
 
 **Overview**
-- Item Description (MTK_ItemInfo)
+- Item Description (ItemInfo)
     - Abstract describing the dataset (M)
     - Dataset title (M)
-- Topics & Keywords (MTK_Keywords)
+- Topics & Keywords (Keywords)
     - Dataset topic category (M)
-- Citation (MTK_DatasetCitation)
+- Citation (DatasetCitation)
     - Dataset title (M)
     - Dataset reference date (M)
 
 **Metadata**
-- Details (MTK_MetadataDetails)
+- Details (MetadataDetails)
     - Metadata date stamp (M)
     - Metadata language (C)
     - Metadata file identifier (O)
     - Metadata character set (C)
         - The metadata character set is always UTF-8 when metadata is created, upgraded, or processed in ArcGIS; therefore, the appropriate character set code is always added by ArcGIS software.
-- Contacts (MTK_MetadataContacts)
+- Contacts (MetadataContacts)
     - Metadata point of contact (M)
 
 **Resource**
-- Details (MTK_ResourceDetails)
+- Details (ResourceDetails)
     - Dataset language (M)
     - Dataset character set (C) 
         - The dataset character set is set by default to UTF-8, which is generally appropriate for current data created with ArcGIS. However, this may not be appropriate for the data format that is being used, the RDBMS code page, or the version of ArcGIS that was used to initially create the data. You may need to modify this value.
     - Spatial resolution of the dataset (O)
     - Spatial representation type (O)
-- Extent (MTK_ResourceExtent)
+- Extent (ResourceExtent)
     - Geographic location of the dataset (by four coordinates or by geographic identifier) (C)
     - Additional extent information for the dataset (vertical and temporal) (O)
 - Points of Contact (MTK_ResourcePoc)
     - Dataset responsible party (O)
-- Spatial Reference (MTK_ReferenceSystem)
+- Spatial Reference (ReferenceSystem)
     - Reference system (O)
-- Lineage (MTK_LI_Lineage)
+- Lineage (LI_Lineage)
     - Lineage (O)
-- Distribution (MTK_DistributionInfo)
+- Distribution (DistributionInfo)
     - Distribution format (O)
 
-The ISO core elements Metadata standard name (O) and Metadata standard version (O) are always added automatically when metadata is exported to the ISO 19139 XML format based on the Profile Name property in the metadata style configuration file. These elements are not available in the editor. If they were included in the editor and contained manually provided content, and you later change the metadata style used by ArcGIS, those values would no longer be appropriate.
+The optional ISO core elements Metadata Standard Name and Metadata Standard Version do not appear in the metadata editor. While metadata is maintained in the ArcGIS platform it is always stored in the ArcGIS Metadata format. When metadata is exported to the ISO 19139 format, these elements are added automatically to the exported metadata as part of that process. If these elements were included in the metadata editor and contained text typed by different people, the output value would not be consistent. Also, if you later change the metadata style used by ArcGIS Pro, those typed values would no longer be appropriate.
 
-If you want to include geoprocessing operations in the resource’s lineage, you might also include the Geoprocessing History page—ESRI.ArcGIS.Metadata.Editor.Pages.GeoprocessingHistory. 
-
-To include only metadata editor pages that let you provide mandatory or conditional content as specified above, update the the ISO 19139 Metadata Implementation Specification style's Config.daml file by removing references to pages that are not included in the above list, as illustrated below.
+To include only metadata editor pages that let you provide core metadata content as specified above, update the the Config.daml in the metadata toolkit by referencing only the installed metadata editor pages that are included in the above list, as illustrated below.
 
 ```xml
-<metadataConfig ArcGISProfile="ISO19139">
-  <translator>Metadata\Translator\ESRI_ISO2ISO19139.xml</translator>
-  <validationNamespaceURI>http://www.isotc211.org/2005/gmd</validationNamespaceURI>
-  <validationSchemaURL>http://www.isotc211.org/schemas/2005/gmd/metadataEntity.xsd</validationSchemaURL>
-  <viewerXslt>Metadata\Stylesheets\ArcGIS.xsl</viewerXslt>
-  <editor>
-    <forms>
-      <section class="ESRI.ArcGIS.Metadata.Editor.Sections.Overview">		
-        <page class="ESRI.ArcGIS.Metadata.Editor.Pages.ItemInfo"></page>		
-        <page class="ESRI.ArcGIS.Metadata.Editor.Pages.Keywords"></page>
-        <page class="ESRI.ArcGIS.Metadata.Editor.Pages.DatasetCitation"></page>
-      </section>
-      <section class="ESRI.ArcGIS.Metadata.Editor.Sections.Metadata">
-        <page class="ESRI.ArcGIS.Metadata.Editor.Pages.MetadataDetails"></page>
-        <page class="ESRI.ArcGIS.Metadata.Editor.Pages.MetadataContacts"></page>
-      </section>
-      <section class="ESRI.ArcGIS.Metadata.Editor.Sections.Resource">		
-        <page class="ESRI.ArcGIS.Metadata.Editor.Pages.ResourceDetails"></page>
-        <page class="ESRI.ArcGIS.Metadata.Editor.Pages.Services"></page>
-        <page class="ESRI.ArcGIS.Metadata.Editor.Pages.ResourceExtent"></page>
-        <page class="ESRI.ArcGIS.Metadata.Editor.Pages.ResourcePoc"></page>
-        <page class="ESRI.ArcGIS.Metadata.Editor.Pages.ReferenceSystem"></page>
-        <page class="ESRI.ArcGIS.Metadata.Editor.Pages.LI_Lineage"></page>
-        <page class="ESRI.ArcGIS.Metadata.Editor.Pages.DistributionInfo"></page>		
-        <page class="ESRI.ArcGIS.Metadata.Editor.Pages.GeoprocessingHistory"></page>
-      </section>			
-    </forms>
-  </editor>
-</metadataConfig>
+<editor>
+  <forms>
+    <section class="ESRI.ArcGIS.Metadata.Editor.Sections.Overview">		
+      <page class="ESRI.ArcGIS.Metadata.Editor.Pages.ItemInfo"></page>		
+      <page class="ESRI.ArcGIS.Metadata.Editor.Pages.Keywords"></page>
+      <page class="ESRI.ArcGIS.Metadata.Editor.Pages.DatasetCitation"></page>
+    </section>
+    <section class="ESRI.ArcGIS.Metadata.Editor.Sections.Metadata">
+      <page class="ESRI.ArcGIS.Metadata.Editor.Pages.MetadataDetails"></page>
+      <page class="ESRI.ArcGIS.Metadata.Editor.Pages.MetadataContacts"></page>
+    </section>
+    <section class="ESRI.ArcGIS.Metadata.Editor.Sections.Resource">		
+      <page class="ESRI.ArcGIS.Metadata.Editor.Pages.ResourceDetails"></page>
+      <page class="ESRI.ArcGIS.Metadata.Editor.Pages.Services"></page>
+      <page class="ESRI.ArcGIS.Metadata.Editor.Pages.ResourceExtent"></page>
+      <page class="ESRI.ArcGIS.Metadata.Editor.Pages.ResourcePoc"></page>
+      <page class="ESRI.ArcGIS.Metadata.Editor.Pages.ReferenceSystem"></page>
+      <page class="ESRI.ArcGIS.Metadata.Editor.Pages.LI_Lineage"></page>
+      <page class="ESRI.ArcGIS.Metadata.Editor.Pages.DistributionInfo"></page>		
+      <page class="ESRI.ArcGIS.Metadata.Editor.Pages.GeoprocessingHistory"></page>
+    </section>			
+  </forms>
+</editor>
 ```
 
 If you are using the North American Profile or INSPIRE metadata styles, you should also include the Locales—ESRI.ArcGIS.Metadata.Editor.Pages.Locales—page if you plan to provide any information about the item in another language using the ArcGIS metadata editor. 
+
+
+```xml
+<editor>
+  <forms>
+    <section class="CustomMetadataEditor1.Sections.MTK_Overview">		
+      <page class="CustomMetadataEditor1.Pages.MTK_ItemInfo"></page>		
+      <page class="CustomMetadataEditor1.Pages.MTK_Keywords"></page>
+      <page class="CustomMetadataEditor1.Pages.MTK_DatasetCitation"></page>
+    </section>
+    <section class="CustomMetadataEditor1.Sections.MTK_Metadata">
+      <page class="CustomMetadataEditor1.Pages.MTK_MetadataDetails"></page>
+      <page class="CustomMetadataEditor1.Pages.MTK_MetadataContacts"></page>
+    </section>
+    <section class="CustomMetadataEditor1.Sections.MTK_Resource">		
+      <page class="CustomMetadataEditor1.Pages.MTK_ResourceDetails"></page>
+      <page class="CustomMetadataEditor1.Pages.MTK_Services"></page>
+      <page class="CustomMetadataEditor1.Pages.MTK_ResourceExtent"></page>
+      <page class="CustomMetadataEditor1.Pages.MTK_ResourcePoc"></page>
+      <page class="CustomMetadataEditor1.Pages.MTK_ReferenceSystem"></page>
+      <page class="CustomMetadataEditor1.Pages.MTK_LI_Lineage"></page>
+      <page class="CustomMetadataEditor1.Pages.MTK_DistributionInfo"></page>		
+      <page class="CustomMetadataEditor1.Pages.MTK_GeoprocessingHistory"></page>
+    </section>			
+  </forms>
+</editor>
+```
+
 
 For the INSPIRE metadata style, the following pages must be included in the Resource section to provide content required by the INSPIRE Metadata Directive:
 
