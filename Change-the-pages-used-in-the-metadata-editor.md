@@ -289,6 +289,8 @@ The optional ISO core elements Metadata Standard Name and Metadata Standard Vers
 To include only metadata editor pages that let you provide core metadata content as specified above, update the the Config.daml in the metadata toolkit by referencing only the installed metadata editor pages that are included in the above list, as illustrated below.
 
 ```xml
+<categories>
+  <insertCategory id="esri_metadata_metadataEditors">
     <insertComponent id="CustomMetadataEditor1_metadataEditor_toolkit" className="ToolkitMetadataEditor">
       <content type="ToolkitEditor" displayName="CustomMetadataEditor1 Metadata Toolkit Editor" id="...">
         <metadataConfig ArcGISProfile="ISO19139" ValidatePages="True">
