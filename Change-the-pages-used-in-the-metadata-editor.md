@@ -330,9 +330,6 @@ To include only metadata editor pages that let you provide core metadata content
 
 In this case, the Config.daml file defines a custom metadata editor add-in, but it references the sections and pages in the metadata editor that are included with ArcGIS Pro instead of the equivalent sections and pages that are included in the metadata toolkit.
 
-If you are using the North American Profile or INSPIRE metadata styles, you should also include the Locales—ESRI.ArcGIS.Metadata.Editor.Pages.Locales—page if you plan to provide any information about the item in another language using the ArcGIS metadata editor. 
-
-
 ```xml
 <editor>
   <forms>
@@ -353,21 +350,7 @@ If you are using the North American Profile or INSPIRE metadata styles, you shou
       <page class="CustomMetadataEditor1.Pages.MTK_ReferenceSystem"></page>
       <page class="CustomMetadataEditor1.Pages.MTK_LI_Lineage"></page>
       <page class="CustomMetadataEditor1.Pages.MTK_DistributionInfo"></page>		
-      <page class="CustomMetadataEditor1.Pages.MTK_GeoprocessingHistory"></page>
     </section>			
   </forms>
 </editor>
 ```
-
-
-For the INSPIRE metadata style, the following pages must be included in the Resource section to provide content required by the INSPIRE Metadata Directive:
-
-Resource
-- Constraints—ESRI.ArcGIS.Metadata.Editor.Pages.ResourceConstraints
-    - Limitation of public access information (M)
-- Quality—ESRI.ArcGIS.Metadata.Editor.Pages.DataQuality
-    - Conformity with the INSPIRE specification description (M)
-
-The INSPIRE Metadata Directive indicates that Conformity with the INSPIRE specification description should be indicated by providing a data quality report of the type Domain Consistency that identifies the specification that was followed.
-
-
