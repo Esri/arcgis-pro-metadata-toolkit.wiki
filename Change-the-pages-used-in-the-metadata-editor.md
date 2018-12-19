@@ -66,10 +66,10 @@ This metadata style is intended to author complete ArcGIS metadata content that 
 - No validation rules are present for any page in the example above. They were intentionally left out because they are extensive. These are discussed in another topic.
 - The pages used to author ArcGIS metadata content are divided into three sections: a general overview of the item, details about the metadata itself, and detailed information about the item's data. 
 
-In the new metadata style configuration file, limit the page entries in each section as follows. Mandatory and conditional elements are indicated by (M) and (C), respectively.
+If you want to author metadata that includes only the minimum mandatory set of FGDC CSDGM metadata content, you can do so by removing pages from the configuration file that do not include minimum mandatory content. Here is a quick look at which pages in the metadata editor include CSDGM elements that are either mandatory or conditional. These are indicated in the list below by (M) and (C), respectively. The name of the page that appears in the ArcGIS metadata editor is provided along with the identifier for the page that is used in the configuration file.
 
 **Overview**
-- Item Description (MTK_ItemInfo)
+- Item Description (ItemInfo)
     - Title (M)
     - Abstract (M)
     - Purpose (M)
@@ -77,47 +77,47 @@ In the new metadata style configuration file, limit the page entries in each sec
     - Bounding Coordinates (M)
     - Tags (C)
         - a tag, a topic category, or a keyword is required; any of these that are provided will be exported to the CSDGM format as a theme keyword
-- Topics & Keywords (MTK_Keywords)
+- Topics & Keywords (Keywords)
     - Topic category (C)
         - a tag, a topic category, or a keyword is required; any of these that are provided will be exported to the CSDGM format as a theme keyword
     - Theme Keywords (C)
-- Citation (MTK_DatasetCitation)
+- Citation (DatasetCitation)
     - Title (M)
     - Publication Date (M)
-- Citation Contacts (MTK_ResourceCitationContacts)
+- Citation Contacts (ResourceCitationContacts)
     - Originator (M)
-- Contact Manager (MTK_ContactManager)
+- Contact Manager (ContactManager)
         - used to save contact information that is used often so it can be easily loaded into the item's metadata when needed
 
 **Metadata**
-- Details (MTK_MetadataDetails)
+- Details (MetadataDetails)
     - Metadata Date (M)
-- Contacts (MTK_MetadataContacts)
+- Contacts (MetadataContacts)
     - Metadata Contact (M)
 
 **Resource**
-- Details (MTK_ResourceDetails)
+- Details (ResourceDetails)
     - Progress (M)
-- Extent (MTK_ResourceExtent)
+- Extent (ResourceExtent)
     - Currentness Reference (M)
     - Time Period Information (M)
     - Bounding Coordinates (M)
-- Maintenance (MTK_ResourceMaintenance)
+- Maintenance (ResourceMaintenance)
     - Maintenance and Update Frequency (M)
-- Constraints (MTK_ResourceConstraints)
+- Constraints (ResourceConstraints)
     - Access Constraints (M)
     - Use Constraints (M)
-- Distribution (MTK_DistributionInfo)
+- Distribution (DistributionInfo)
     - Online Linkage (C)
         - although not strictly required according to the CSDGM rules, this information is usually required when completed metadata is published, for example, to the data.gov site
 
-To include only metadata editor pages that let you provide mandatory or conditional content as specified above, update the FGDC CSDGM Metadata style's Config.daml file by removing references to pages that are not included in the above list, as illustrated below.
+To include only metadata editor pages that let you provide mandatory or conditional content as specified above, update the FGDC CSDGM Metadata style's Config.daml file by removing references to pages that are not included in the above list, as illustrated below. 
 
 ```xml
 <categories>
   <insertCategory id="esri_metadata_metadataEditors">
-    <insertComponent id="esri_metadata_metadataEditor_fgdc" className="FGDCMetadataEditor">
-      <content type="FGDC" id="FGDC CSDGM Metadata" displayName="FGDC CSDGM Metadata">
+    <insertComponent id="CustomMetadataEditor1_metadataEditor_toolkit" className="ToolkitMetadataEditor">
+      <content type="ToolkitEditor" displayName="CustomMetadataEditor1 Metadata Toolkit Editor" id="...">
         <metadataConfig ArcGISProfile="FGDC" ValidatePages="True">
           <validationNamespaceURI>metadata</validationNamespaceURI>
           <validationSchemaURL>http://www.fgdc.gov/schemas/metadata/fgdc-std-001-1998.dtd</validationSchemaURL>
@@ -152,6 +152,46 @@ To include only metadata editor pages that let you provide mandatory or conditio
 </categories>
 ```
 
+In this case, the Config.daml file defines a custom metadata editor add-in, but it references the sections and pages in the metadata editor that are included with ArcGIS Pro instead of the equivalent sections and pages that are included in the metadata toolkit. To reference the sections and pages included in the metadata toolkit, update the class references as illustrated below.
+
+```xml
+<categories>
+  <insertCategory id="esri_metadata_metadataEditors">
+    <insertComponent id="CustomMetadataEditor1_metadataEditor_toolkit" className="ToolkitMetadataEditor">
+      <content type="ToolkitEditor" displayName="CustomMetadataEditor1 Metadata Toolkit Editor" id="...">
+        <metadataConfig ArcGISProfile="FGDC" ValidatePages="True">
+          <validationNamespaceURI>metadata</validationNamespaceURI>
+          <validationSchemaURL>http://www.fgdc.gov/schemas/metadata/fgdc-std-001-1998.dtd</validationSchemaURL>
+          <tranformStyle>FGDC</tranformStyle>
+          <viewerXslt>Metadata\Stylesheets\ArcGISProFull.xsl</viewerXslt>
+          <editor>
+            <forms>
+              <section class="CustomMetadataEditor1.Sections.Overview">
+                <page class="CustomMetadataEditor1.Pages.ItemInfo"></page>
+                <page class="CustomMetadataEditor1.Pages.Keywords"></page>
+                <page class="CustomMetadataEditor1.Pages.DatasetCitation"></page>
+                <page class="CustomMetadataEditor1.Pages.ResourceCitationContacts"></page>
+                <page class="CustomMetadataEditor1.Pages.ContactManager"></page>
+              </section>
+              <section class="CustomMetadataEditor1.Sections.Metadata">
+                <page class="CustomMetadataEditor1.Pages.MetadataDetails"></page>
+                <page class="CustomMetadataEditor1.Pages.MetadataContacts"></page>
+              </section>
+              <section class="CustomMetadataEditor1.Sections.Resource">
+                <page class="CustomMetadataEditor1.Pages.ResourceDetails"></page>
+                <page class="CustomMetadataEditor1.Pages.ResourceExtent"></page>
+                <page class="CustomMetadataEditor1.Pages.ResourceMaintenance"></page>
+                <page class="CustomMetadataEditor1.Pages.ResourceConstraints"></page>
+                <page class="CustomMetadataEditor1.Pages.DistributionInfo"></page>
+              </section>
+            </forms>
+          </editor>
+        </metadataConfig>
+      </content>
+    </insertComponent>
+  </insertCategory>
+</categories>
+```
 
 ## Author ISO 19115 content using core metadata concepts
 
