@@ -236,6 +236,13 @@ The ISO 19139 Metadata Implementation Specification metadata style that is insta
 </categories>
 ```
 
+This metadata style is intended to author complete ArcGIS metadata content that conforms to the ISO 19115 and ISO 19139 metadata standards. Here is a quick look at the properties described in [Configuring a metadata style](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in#Configuring-a-metadata-style):
+- When content is shared outside of the ArcGIS platform in the ISO 19139 XML format, or when metadata is imported from the ISO 19139 XML format to an ArcGIS item, the installed translators for this style are referenced by the string “ISO19139”.
+- Complete ArcGIS metadata content is displayed using the full metadata stylesheet, ArcGISProFull.xsl.
+- Because the Validate Pages property has the value “True”, validation rules defined for each page are used to validate metadata content as you type.
+- No validation rules are present for any page in the example above. They were intentionally left out because they are extensive. These are discussed in another topic.
+- The pages used to author ArcGIS metadata content are divided into three sections: a general overview of the item, details about the metadata itself, and detailed information about the item's data. 
+
 If you want to use the ISO 19139 Metadata Implementation Specification metadata style provided with ArcGIS Pro, but you prefer to maintain only the core set of metadata content that was originally recommended by ISO 19115, you can create a version of the provided metadata style configuration that includes fewer pages. Here is a look at which pages in the metadata editor include ISO 19115 core metadata elements. The name of the page that appears in the ArcGIS metadata editor is provided along with the class name for that page. Mandatory, conditional, and optional core elements are indicated by (M), (C), and (O), respectively.
 
 **Overview**
