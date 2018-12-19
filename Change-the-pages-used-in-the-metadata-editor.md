@@ -289,30 +289,44 @@ The optional ISO core elements Metadata Standard Name and Metadata Standard Vers
 To include only metadata editor pages that let you provide core metadata content as specified above, update the the Config.daml in the metadata toolkit by referencing only the installed metadata editor pages that are included in the above list, as illustrated below.
 
 ```xml
-<editor>
-  <forms>
-    <section class="ESRI.ArcGIS.Metadata.Editor.Sections.Overview">		
-      <page class="ESRI.ArcGIS.Metadata.Editor.Pages.ItemInfo"></page>		
-      <page class="ESRI.ArcGIS.Metadata.Editor.Pages.Keywords"></page>
-      <page class="ESRI.ArcGIS.Metadata.Editor.Pages.DatasetCitation"></page>
-    </section>
-    <section class="ESRI.ArcGIS.Metadata.Editor.Sections.Metadata">
-      <page class="ESRI.ArcGIS.Metadata.Editor.Pages.MetadataDetails"></page>
-      <page class="ESRI.ArcGIS.Metadata.Editor.Pages.MetadataContacts"></page>
-    </section>
-    <section class="ESRI.ArcGIS.Metadata.Editor.Sections.Resource">		
-      <page class="ESRI.ArcGIS.Metadata.Editor.Pages.ResourceDetails"></page>
-      <page class="ESRI.ArcGIS.Metadata.Editor.Pages.Services"></page>
-      <page class="ESRI.ArcGIS.Metadata.Editor.Pages.ResourceExtent"></page>
-      <page class="ESRI.ArcGIS.Metadata.Editor.Pages.ResourcePoc"></page>
-      <page class="ESRI.ArcGIS.Metadata.Editor.Pages.ReferenceSystem"></page>
-      <page class="ESRI.ArcGIS.Metadata.Editor.Pages.LI_Lineage"></page>
-      <page class="ESRI.ArcGIS.Metadata.Editor.Pages.DistributionInfo"></page>		
-      <page class="ESRI.ArcGIS.Metadata.Editor.Pages.GeoprocessingHistory"></page>
-    </section>			
-  </forms>
-</editor>
+    <insertComponent id="CustomMetadataEditor1_metadataEditor_toolkit" className="ToolkitMetadataEditor">
+      <content type="ToolkitEditor" displayName="CustomMetadataEditor1 Metadata Toolkit Editor" id="...">
+        <metadataConfig ArcGISProfile="ISO19139" ValidatePages="True">
+          <validationNamespaceURI>http://www.isotc211.org/2005/gmd</validationNamespaceURI>
+          <validationSchemaURL>http://standards.iso.org/ittf/PubliclyAvailableStandards/ISO_19139_Schemas/gmd/metadataEntity.xsd</validationSchemaURL>
+          <tranformXslt>ArcGIS_2ISO19139gml321.xslt</tranformXslt>
+          <viewerXslt>Metadata\Stylesheets\ArcGISProFull.xsl</viewerXslt>
+          <editor>
+            <forms>
+              <section class="ESRI.ArcGIS.Metadata.Editor.Sections.Overview">		
+                <page class="ESRI.ArcGIS.Metadata.Editor.Pages.ItemInfo"></page>		
+                <page class="ESRI.ArcGIS.Metadata.Editor.Pages.Keywords"></page>
+                <page class="ESRI.ArcGIS.Metadata.Editor.Pages.DatasetCitation"></page>
+              </section>
+              <section class="ESRI.ArcGIS.Metadata.Editor.Sections.Metadata">
+                <page class="ESRI.ArcGIS.Metadata.Editor.Pages.MetadataDetails"></page>
+                <page class="ESRI.ArcGIS.Metadata.Editor.Pages.MetadataContacts"></page>
+              </section>
+              <section class="ESRI.ArcGIS.Metadata.Editor.Sections.Resource">		
+                <page class="ESRI.ArcGIS.Metadata.Editor.Pages.ResourceDetails"></page>
+                <page class="ESRI.ArcGIS.Metadata.Editor.Pages.Services"></page>
+                <page class="ESRI.ArcGIS.Metadata.Editor.Pages.ResourceExtent"></page>
+                <page class="ESRI.ArcGIS.Metadata.Editor.Pages.ResourcePoc"></page>
+                <page class="ESRI.ArcGIS.Metadata.Editor.Pages.ReferenceSystem"></page>
+                <page class="ESRI.ArcGIS.Metadata.Editor.Pages.LI_Lineage"></page>
+                <page class="ESRI.ArcGIS.Metadata.Editor.Pages.DistributionInfo"></page>		
+                <page class="ESRI.ArcGIS.Metadata.Editor.Pages.GeoprocessingHistory"></page>
+              </section>			
+            </forms>
+          </editor>
+        </metadataConfig>
+      </content>
+    </insertComponent>
+  </insertCategory>
+</categories>
 ```
+
+In this case, the Config.daml file defines a custom metadata editor add-in, but it references the sections and pages in the metadata editor that are included with ArcGIS Pro instead of the equivalent sections and pages that are included in the metadata toolkit.
 
 If you are using the North American Profile or INSPIRE metadata styles, you should also include the Locales—ESRI.ArcGIS.Metadata.Editor.Pages.Locales—page if you plan to provide any information about the item in another language using the ArcGIS metadata editor. 
 
