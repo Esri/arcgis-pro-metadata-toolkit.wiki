@@ -286,8 +286,6 @@ The optional ISO core elements Metadata Standard Name and Metadata Standard Vers
 
 To include only metadata editor pages that let you provide core metadata content as specified above, update the the Config.daml in the metadata toolkit by referencing only the installed metadata editor pages that are included in the above list, as illustrated below.
 
-To reference the sections and pages included in the metadata toolkit, update the class references as illustrated below. Replace CustomMetadataEditor1 with the namespace you are using in your project. The sections and pages provided in the metadata toolkit are copies of the sections and pages installed with ArcGIS Pro, but they use a different namespace and have different identifiers so they can coexist in the metadata editor in ArcGIS Pro.
-
 ```xml
 <categories>
   <insertCategory id="esri_metadata_metadataEditors">
@@ -329,6 +327,8 @@ To reference the sections and pages included in the metadata toolkit, update the
 ```
 
 In this case, the Config.daml file defines a custom metadata editor add-in, but it references the sections and pages in the metadata editor that are included with ArcGIS Pro instead of the equivalent sections and pages that are included in the metadata toolkit.
+
+To reference the sections and pages included in the metadata toolkit, update the class references as illustrated below. Replace CustomMetadataEditor1 with the namespace you are using in your project. The sections and pages provided in the metadata toolkit are copies of the sections and pages installed with ArcGIS Pro, but they use a different namespace and have different identifiers so they can coexist in the metadata editor in ArcGIS Pro.
 
 ```xml
 <editor>
