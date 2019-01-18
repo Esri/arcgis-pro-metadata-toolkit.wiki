@@ -155,7 +155,7 @@ To include only metadata editor pages that let you provide mandatory or conditio
 
 In this case, the Config.daml file defines a custom metadata editor add-in, but it references the sections and pages in the metadata editor that are included with ArcGIS Pro instead of the equivalent sections and pages that are included in the metadata toolkit. 
 
-To reference the sections and pages included in the metadata toolkit, update the class references as illustrated below. The sections and pages provided in the metadata toolkit are copies of the sections and pages installed with ArcGIS Pro, but they use a different namespace and have different identifiers so they can coexist in the metadata editor in ArcGIS Pro.
+To reference the sections and pages included in the metadata toolkit, update the class references as illustrated below. Replace CustomMetadataEditor1 with the namespace you are using in your project. The sections and pages provided in the metadata toolkit are copies of the sections and pages installed with ArcGIS Pro, but they use a different namespace and have different identifiers so they can coexist in the metadata editor in ArcGIS Pro.
 
 ```xml
 <editor>
@@ -285,6 +285,8 @@ If you want to use the ISO 19139 Metadata Implementation Specification metadata 
 The optional ISO core elements Metadata Standard Name and Metadata Standard Version do not appear in the metadata editor. While metadata is maintained in the ArcGIS platform it is always stored in the ArcGIS Metadata format. When metadata is exported to the ISO 19139 format, these elements are added automatically to the exported metadata as part of that process. If these elements were included in the metadata editor and contained text typed by different people, the output value would not be consistent. Also, if you later change the metadata style used by ArcGIS Pro, those typed values would no longer be appropriate.
 
 To include only metadata editor pages that let you provide core metadata content as specified above, update the the Config.daml in the metadata toolkit by referencing only the installed metadata editor pages that are included in the above list, as illustrated below.
+
+To reference the sections and pages included in the metadata toolkit, update the class references as illustrated below. Replace CustomMetadataEditor1 with the namespace you are using in your project. The sections and pages provided in the metadata toolkit are copies of the sections and pages installed with ArcGIS Pro, but they use a different namespace and have different identifiers so they can coexist in the metadata editor in ArcGIS Pro.
 
 ```xml
 <categories>
