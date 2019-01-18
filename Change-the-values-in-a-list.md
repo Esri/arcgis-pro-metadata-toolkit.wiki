@@ -43,7 +43,7 @@ All drop-down lists in the ArcGIS metadata editor reference XML data resources t
 
 It is not possible to alter the internal XML data resources. You must comment out the internal resource and add a new resource defining the values that will populate the custom drop-down list.
 
-5. Create a new XmlDataProvider as a resource on the page. An XmlDataProvider must have a unique Key that identifies the resource. You may wish to copy the Key used by the commented-out e:Codelists resource to the new XmlDataProvider resource.
+5. Create a new XmlDataProvider as a resource on the page. An XmlDataProvider must have a unique Key that identifies the resource. You may wish to copy the Key used by the commented-out e:Codelists resource to the new XmlDataProvider resource. The key MD_CoverageContentTypeCode is used below.
 
 ```xml
 <UserControl.Resources>
