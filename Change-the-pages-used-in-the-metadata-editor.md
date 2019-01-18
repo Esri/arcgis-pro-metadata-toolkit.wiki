@@ -62,14 +62,13 @@ The FGDC CSDGM Metadata style that is installed with ArcGIS Pro has the followin
 This metadata style is intended to author complete ArcGIS metadata content that conforms to the FGDC CSDGM metadata standard. Here is a quick look at the properties described in [Configuring a metadata style](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in#Configuring-a-metadata-style):
 - When content is shared outside of the ArcGIS platform in the FGDC CSGDM XML format, or when metadata is imported from the FGDC CSDGM XML format to an ArcGIS item, the installed translators for this style are referenced using the transformStyle keyword “FGDC”.
 - Complete ArcGIS metadata content is displayed using the full metadata stylesheet, ArcGISProFull.xsl.
-- Because the Validate Pages property has the value “True”, validation rules defined for each page are used to validate metadata content as you type.
-- No validation rules are present for any page in the example above. They were intentionally left out because they are extensive. These are discussed in another topic.
-- The pages used to author ArcGIS metadata content are divided into three sections: a general overview of the item, details about the metadata itself, and detailed information about the item's data. 
+- Because the Validate Pages property has the value “True”, validation rules defined for each page are used to validate metadata content as you type. No validation rules are shown for pages in the example above. They were intentionally left out because they are extensive. These are discussed in another topic.
+- The pages used to author ArcGIS metadata content are divided into three sections: a general overview of the item, information about the metadata itself, and detailed information about the item's data. 
 
 If you want to author metadata that includes only the minimum mandatory set of FGDC CSDGM metadata content, you can do so by removing pages from the configuration file that do not include minimum mandatory content. Here is a quick look at which pages in the metadata editor include CSDGM elements that are either mandatory or conditional. These are indicated in the list below by (M) and (C), respectively. The name of the page that appears in the ArcGIS metadata editor is provided along with the class name for that page.
 
 **Overview**
-- Item Description (ItemInfo)
+- Item Description (ArcGIS.Desktop.Metadata.Editor.Pages.ItemInfo)
     - Title (M)
     - Abstract (M)
     - Purpose (M)
@@ -77,37 +76,37 @@ If you want to author metadata that includes only the minimum mandatory set of F
     - Bounding Coordinates (M)
     - Tags (C)
         - a tag, a topic category, or a keyword is required; any of these that are provided will be exported to the CSDGM format as a theme keyword
-- Topics & Keywords (Keywords)
+- Topics & Keywords (ArcGIS.Desktop.Metadata.Editor.Pages.Keywords)
     - Topic category (C)
         - a tag, a topic category, or a keyword is required; any of these that are provided will be exported to the CSDGM format as a theme keyword
     - Theme Keywords (C)
-- Citation (DatasetCitation)
+- Citation (ArcGIS.Desktop.Metadata.Editor.Pages.DatasetCitation)
     - Title (M)
     - Publication Date (M)
-- Citation Contacts (ResourceCitationContacts)
+- Citation Contacts (ArcGIS.Desktop.Metadata.Editor.Pages.ResourceCitationContacts)
     - Originator (M)
-- Contact Manager (ContactManager)
+- Contact Manager (ArcGIS.Desktop.Metadata.Editor.Pages.ContactManager)
         - used to save contact information that is used often so it can be easily loaded into the item's metadata when needed
 
 **Metadata**
-- Details (MetadataDetails)
+- Details (ArcGIS.Desktop.Metadata.Editor.Pages.MetadataDetails)
     - Metadata Date (M)
-- Contacts (MetadataContacts)
+- Contacts (ArcGIS.Desktop.Metadata.Editor.Pages.MetadataContacts)
     - Metadata Contact (M)
 
 **Resource**
-- Details (ResourceDetails)
+- Details (ArcGIS.Desktop.Metadata.Editor.Pages.ResourceDetails)
     - Progress (M)
-- Extent (ResourceExtent)
+- Extent (ArcGIS.Desktop.Metadata.Editor.Pages.ResourceExtent)
     - Currentness Reference (M)
     - Time Period Information (M)
     - Bounding Coordinates (M)
-- Maintenance (ResourceMaintenance)
+- Maintenance (ArcGIS.Desktop.Metadata.Editor.Pages.ResourceMaintenance)
     - Maintenance and Update Frequency (M)
-- Constraints (ResourceConstraints)
+- Constraints (ArcGIS.Desktop.Metadata.Editor.Pages.ResourceConstraints)
     - Access Constraints (M)
     - Use Constraints (M)
-- Distribution (DistributionInfo)
+- Distribution (ArcGIS.Desktop.Metadata.Editor.Pages.DistributionInfo)
     - Online Linkage (C)
         - although not strictly required according to the CSDGM rules, this information is usually required when completed metadata is published, for example, to the data.gov site
 
