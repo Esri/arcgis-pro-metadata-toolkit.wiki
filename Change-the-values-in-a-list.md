@@ -43,14 +43,14 @@ All drop-down lists in the ArcGIS metadata editor reference XML data resources t
 
 It is not possible to alter the internal XML data resources. You must comment out the internal resource and add a new resource defining the values that will populate the custom drop-down list.
 
-5. Create a new XmlDataProvider as a resource on the page. An XmlDataProvider must have a unique Key that identifies the resource. You may wish to copy the Key used by the commented-out e:Codelists resource to the new XmlDataProvider resource (bold below).
+5. Create a new XmlDataProvider as a resource on the page. An XmlDataProvider must have a unique Key that identifies the resource. You may wish to copy the Key used by the commented-out e:Codelists resource to the new XmlDataProvider resource.
 
 ```xml
 <UserControl.Resources>
   …
-  <!-- <e:Codelists x:Key="**MD_CoverageContentTypeCode**" 
+  <!-- <e:Codelists x:Key="MD_CoverageContentTypeCode" 
                     CodelistName="MD_CoverageContentTypeCode"/> -->
-  <XmlDataProvider x:Key="**MD_CoverageContentTypeCode**" 
+  <XmlDataProvider x:Key="MD_CoverageContentTypeCode" 
                    IsAsynchronous= "False"
                    IsInitialLoadEnabled= "True">
     <x:XData>
@@ -60,7 +60,7 @@ It is not possible to alter the internal XML data resources. You must comment ou
 </UserControl.Resources>
 ```
 
-The ComboBox control has an ItemsSource property that binds the control to a resource using its Key (also highlighted in yellow below). If you use a custom Key for your XmlDataProvider, change the properties of the ComboBox control so it will locate and use the correct resource to populate the drop-down list’s values. The key you would change to match your XmlDataProvider’s Key is highlighted yellow in the code below. This example assumes you will use the same key as the original resource.
+6. The ComboBox control has an ItemsSource property that binds the control to a resource using its Key (also highlighted in yellow below). If you use a custom Key for your XmlDataProvider, change the properties of the ComboBox control so it will locate and use the correct resource to populate the drop-down list’s values. The key you would change to match your XmlDataProvider’s Key is highlighted yellow in the code below. This example assumes you will use the same key as the original resource.
 
 ```xml
 <Grid Style="{DynamicResource EditorFrontPageStyle}">
