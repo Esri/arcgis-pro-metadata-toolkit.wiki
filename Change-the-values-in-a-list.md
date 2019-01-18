@@ -1,8 +1,8 @@
-One of the most common customizations that would require you to change a page that has been provided with ArcGIS for Desktop involves changing the values included in a drop-down list. The following steps walk you through the process of changing a drop-down list’s values on an existing page in the ArcGIS metadata editor. 
+One of the most common customizations that requires you to change a metadata editor page involves changing the values included in a drop-down list. The following steps walk you through the process of changing a drop-down list’s values on an existing page in the ArcGIS metadata editor. 
 
 In this example, the ArcGIS metadata editor’s Content page will be modified to add custom values to the Content Type drop-down list. The values that are currently included in the Content Type drop-down list are defined by ISO 19115 and are illustrated below. 
 
-_IMAGE_
+!["Content Type dropdown list"](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/gh-pages/images/change_values_installed.png "Content Type dropdown list")
 
 In the ISO 19115 metadata standard, the MD_CoverageDescription class defines general content for describing a raster dataset. That general content includes the Content Type codelist, which is used to describe the type of data stored in a raster dataset. MD_ImageDescription is a subclass of MD_CoverageDescription; it inherits the content defined by MD_CoverageDescription and adds content for describing a raster dataset’s cell values. 
 
