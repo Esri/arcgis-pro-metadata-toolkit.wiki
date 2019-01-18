@@ -86,7 +86,7 @@ If you want to author metadata that includes only the minimum mandatory set of F
 - Citation Contacts (ArcGIS.Desktop.Metadata.Editor.Pages.ResourceCitationContacts)
     - Originator (M)
 - Contact Manager (ArcGIS.Desktop.Metadata.Editor.Pages.ContactManager)
-        - used to save contact information that is used often so it can be easily loaded into the item's metadata when needed
+        - used to save contact information that is used often so it can be easily loaded when needed
 
 **Metadata**
 - Details (ArcGIS.Desktop.Metadata.Editor.Pages.MetadataDetails)
