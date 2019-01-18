@@ -25,15 +25,11 @@ To change the values in the Content Type drop-down list, the MD_CoverageDescript
 
 ![Open Page](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/gh-pages/images/change_values_open_page.png "Open Page")
 
-3. When the page opens, a warning may appear telling you that there are inconsistent line endings within the file. Click Yes to use the Windows line ending format consistently in the file.
-
-_IMAGE_
-
-4. By default, when an XAML page opens, its display is split. You see both the Design pane and the XAML pane associated with the page. Click the Swap Panes button to put the XAML pane on top, and click the Collapse Pane button to hide the Design pane.
+3. By default, when an XAML page opens, its display is split. You see both the Design pane and the XAML pane associated with the page. Click the Swap Panes button to put the XAML pane on top, and click the Collapse Pane button to hide the Design pane.
 
     If you are exploring the CustomMetadataEditor project’s pages, the Design pane can help you determine if you have found the XAML page you want to modify. However, all modifications to a page must be performed by directly editing its XAML definition. Edits should not be made using the Design pane. The custom controls built for the ArcGIS metadata editor are not created to work in the Design pane—warnings may appear only in the Design pane that do not appear elsewhere, and which don’t affect how the page operates once it has been compiled. When you know you have found the XAML page you want to edit, close the Design pane. You can optionally set Visual Studio to always open XAML pages as XML only; this way, you don’t have to hide the Design pane every time you open a page.
 
-5. Comment out the existing codelist that is included in the list of resources available on the MD_CoverageDescriptionBase.xaml page. 
+4. Comment out the existing codelist that is included in the list of resources available on the MD_CoverageDescriptionBase.xaml page. 
 
 ```xml
 <UserControl.Resources>
@@ -43,18 +39,18 @@ _IMAGE_
 </UserControl.Resources>
 ```
 
-All drop-down lists in the ArcGIS metadata editor reference XML data resources that are compiled into ESRI.ArcGIS.MetadataEditor.dll. The custom e:Codelists resource on this XAML page associates a Key with the internal XML data and makes that information available to the controls on this page. When this internal resource is used, the text that appears in the drop-down list will change depending on the language of ArcGIS. 
+All drop-down lists in the ArcGIS metadata editor reference XML data resources that are compiled into ArcGIS.Desktop.Metadata.dll. The custom e:Codelists resource on this XAML page associates a Key with the internal XML data and makes that information available to the controls on this page. When this internal resource is used, the text that appears in the drop-down list will change depending on the language of ArcGIS Pro. 
 
-It is not possible to alter the internal XML data resources. You must comment out the internal resource and add a new resource that defines the values that will populate the custom drop-down list.
+It is not possible to alter the internal XML data resources. You must comment out the internal resource and add a new resource defining the values that will populate the custom drop-down list.
 
-6. Create a new XmlDataProvider as a resource on the page. An XmlDataProvider must have a unique Key that identifies the resource. You may wish to copy the Key used by the commented-out e:Codelists resource to the new XmlDataProvider resource (highlighted in yellow below).
+5. Create a new XmlDataProvider as a resource on the page. An XmlDataProvider must have a unique Key that identifies the resource. You may wish to copy the Key used by the commented-out e:Codelists resource to the new XmlDataProvider resource (bold below).
 
 ```xml
 <UserControl.Resources>
   …
-  <!-- <e:Codelists x:Key="MD_CoverageContentTypeCode" 
+  <!-- <e:Codelists x:Key="**MD_CoverageContentTypeCode**" 
                     CodelistName="MD_CoverageContentTypeCode"/> -->
-  <XmlDataProvider x:Key="MD_CoverageContentTypeCode" 
+  <XmlDataProvider x:Key="**MD_CoverageContentTypeCode**" 
                    IsAsynchronous= "False"
                    IsInitialLoadEnabled= "True">
     <x:XData>
