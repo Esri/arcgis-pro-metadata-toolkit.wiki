@@ -54,7 +54,7 @@ ArcGIS Pro Metadata Toolkit provides the following project templates:
 
 | C#	| VB	| Name	|
 | ----- | -----	| -----	|
-|	|	| ArcGIS Pro Custom Metadata Editor Source Project template |
+| ![ArcGIS Pro Add-in C#](https://camo.githubusercontent.com/fa0bb62d6c13e36c08fecaee3f61558e40b8ba16/687474703a2f2f457372692e6769746875622e696f2f6172636769732d70726f2d73646b2f696d616765732f56697375616c53747564696f54656d706c617465732f41726347495350726f4d6f64756c654333322e706e67 "ArcGIS Pro Add-in C#") |	| ArcGIS Pro Custom Metadata Editor Source Project template |
 
 ## Get started[](#get-started)
 See [Build your first ArcGIS Pro metadata editor add-in](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in) for step-by-step instructions on creating a custom metadata editor that is available in the ArcGIS Pro Options dialog box on the Metadata tab.
