@@ -16,14 +16,14 @@ Because the MD_CoverageDescription content appears in more than one place, the c
 
 In turn, the ContentInformation.xaml page references the controls defined by the MD_CoverageDescription.xaml and MD_ImageDescription.xaml pages. When the project is compiled, the controls defined by the MD_CoverageDescriptionBase.xaml page are included in the editor in both the Coverage Description and Image Description sections.
 
-_IMAGE_
+![CoverageDescriptionBase Referenced](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/gh-pages/images/change_values_installed_referenced.png "CoverageDescriptionBase Referenced")
 
 To change the values in the Content Type drop-down list, the MD_CoverageDescriptionBase.xaml page must be modified. 
 
-1. Open the CustomMetadataEditor solution in Visual Studio.
-2. Using the Solution Explorer window, open the Pages folder. Double-click the MD_CoverageDescriptionBase.xaml page. 
+1. In your Visual Studio project's Solution Explorer window, open the Pages folder.
+2. Double-click the MD_CoverageDescriptionBase.xaml page. 
 
-_IMAGE_
+![Open Page](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/gh-pages/images/change_values_open_page.png "Open Page")
 
 3. When the page opens, a warning may appear telling you that there are inconsistent line endings within the file. Click Yes to use the Windows line ending format consistently in the file.
 
