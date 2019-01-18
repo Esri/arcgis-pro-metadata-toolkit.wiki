@@ -238,49 +238,48 @@ The ISO 19139 Metadata Implementation Specification metadata style that is insta
 This metadata style is intended to author complete ArcGIS metadata content that conforms to the ISO 19115 and ISO 19139 metadata standards. Here is a quick look at the properties described in [Configuring a metadata style](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in#Configuring-a-metadata-style):
 - When content is shared outside of the ArcGIS platform in the ISO 19139 XML format, or when metadata is imported from the ISO 19139 XML format to an ArcGIS item, the installed translators for this style are referenced by the string “ISO19139”.
 - Complete ArcGIS metadata content is displayed using the full metadata stylesheet, ArcGISProFull.xsl.
-- Because the Validate Pages property has the value “True”, validation rules defined for each page are used to validate metadata content as you type.
-- No validation rules are present for any page in the example above. They were intentionally left out because they are extensive. These are discussed in another topic.
+- Because the Validate Pages property has the value “True”, validation rules defined for each page are used to validate metadata content as you type. No validation rules are present for any page in the example above. They were intentionally left out because they are extensive. These are discussed in another topic.
 - The pages used to author ArcGIS metadata content are divided into three sections: a general overview of the item, details about the metadata itself, and detailed information about the item's data. 
 
 If you want to use the ISO 19139 Metadata Implementation Specification metadata style provided with ArcGIS Pro, but you prefer to maintain only the core set of metadata content that was originally recommended by ISO 19115, you can create a version of the provided metadata style configuration that includes fewer pages. Here is a look at which pages in the metadata editor include ISO 19115 core metadata elements. The name of the page that appears in the ArcGIS metadata editor is provided along with the class name for that page. Mandatory, conditional, and optional core elements are indicated by (M), (C), and (O), respectively.
 
 **Overview**
-- Item Description (ItemInfo)
+- Item Description (ArcGIS.Desktop.Metadata.Editor.Pages.ItemInfo)
     - Abstract describing the dataset (M)
     - Dataset title (M)
-- Topics & Keywords (Keywords)
+- Topics & Keywords (ArcGIS.Desktop.Metadata.Editor.Pages.Keywords)
     - Dataset topic category (M)
-- Citation (DatasetCitation)
+- Citation (ArcGIS.Desktop.Metadata.Editor.Pages.DatasetCitation)
     - Dataset title (M)
     - Dataset reference date (M)
 
 **Metadata**
-- Details (MetadataDetails)
+- Details (ArcGIS.Desktop.Metadata.Editor.Pages.MetadataDetails)
     - Metadata date stamp (M)
     - Metadata language (C)
     - Metadata file identifier (O)
     - Metadata character set (C)
         - The metadata character set is always UTF-8 when metadata is created, upgraded, or processed in ArcGIS; therefore, the appropriate character set code is always added by ArcGIS software.
-- Contacts (MetadataContacts)
+- Contacts (ArcGIS.Desktop.Metadata.Editor.Pages.MetadataContacts)
     - Metadata point of contact (M)
 
 **Resource**
-- Details (ResourceDetails)
+- Details (ArcGIS.Desktop.Metadata.Editor.Pages.ResourceDetails)
     - Dataset language (M)
     - Dataset character set (C) 
         - The dataset character set is set by default to UTF-8, which is generally appropriate for current data created with ArcGIS. However, this may not be appropriate for the data format that is being used, the RDBMS code page, or the version of ArcGIS that was used to initially create the data. You may need to modify this value.
     - Spatial resolution of the dataset (O)
     - Spatial representation type (O)
-- Extent (ResourceExtent)
+- Extent (ArcGIS.Desktop.Metadata.Editor.Pages.ResourceExtent)
     - Geographic location of the dataset (by four coordinates or by geographic identifier) (C)
     - Additional extent information for the dataset (vertical and temporal) (O)
-- Points of Contact (MTK_ResourcePoc)
+- Points of Contact (ArcGIS.Desktop.Metadata.Editor.Pages.ResourcePoc)
     - Dataset responsible party (O)
-- Spatial Reference (ReferenceSystem)
+- Spatial Reference (ArcGIS.Desktop.Metadata.Editor.Pages.ReferenceSystem)
     - Reference system (O)
-- Lineage (LI_Lineage)
+- Lineage (ArcGIS.Desktop.Metadata.Editor.Pages.LI_Lineage)
     - Lineage (O)
-- Distribution (DistributionInfo)
+- Distribution (ArcGIS.Desktop.Metadata.Editor.Pages.DistributionInfo)
     - Distribution format (O)
 
 The optional ISO core elements Metadata Standard Name and Metadata Standard Version do not appear in the metadata editor. While metadata is maintained in the ArcGIS platform it is always stored in the ArcGIS Metadata format. When metadata is exported to the ISO 19139 format, these elements are added automatically to the exported metadata as part of that process. If these elements were included in the metadata editor and contained text typed by different people, the output value would not be consistent. Also, if you later change the metadata style used by ArcGIS Pro, those typed values would no longer be appropriate.
