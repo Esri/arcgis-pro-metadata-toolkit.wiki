@@ -60,7 +60,7 @@ It is not possible to alter the internal XML data resources. You must comment ou
 </UserControl.Resources>
 ```
 
-6. The ComboBox control has an ItemsSource property that binds the control to a resource using its Key (also highlighted in yellow below). If you use a custom Key for your XmlDataProvider, change the properties of the ComboBox control so it will locate and use the correct resource to populate the drop-down list’s values. The key you would change to match your XmlDataProvider’s Key is highlighted yellow in the code below. This example assumes you will use the same key as the original resource.
+6. The ComboBox control has an ItemsSource property that binds the control to a resource using its Key. If you use a custom Key for your XmlDataProvider, change the properties of the ComboBox control so the correct resource is used to populate the drop-down list. This example uses the same key as the original resource (MD_CoverageContentTypeCode).
 
 ```xml
 <Grid Style="{DynamicResource EditorFrontPageStyle}">
@@ -75,12 +75,16 @@ It is not possible to alter the internal XML data resources. You must comment ou
 </Grid>
 ```
 
-7. In Windows Explorer, browse to the Toolkit’s Examples\custom metadata editor codelists folder. Open the Codelists_ArcGIS.xml file, for example, by dragging and dropping it onto Visual Studio. This file isn’t included in the Visual Studio project. 
-8. In the Codelists_ArcGIS.xml file, search for the text that is the Key for the original, commented-out e:Codelists resource—in this case, MD_CoverageContentTypeCode. You will find a codelist group element where the value of its ID attribute matches the Key text.
-9. Copy the MD_CoverageContentTypeCode codelist group element and the elements it contains from the Codelist_ArcGIS.xml file, and paste it into the new XmlDataProvider resource on the MD_CoverageDescriptionBase.xaml page inside the XData element; an abbreviated version of this XML data is shown below.
+7. The original, commented-out e:Codelists resource with the MD_CoverageContentTypeCode key is associated with the following data. Paste this piece of XML into the new XmlDataProvider resource on the MD_CoverageDescriptionBase.xaml page inside the XData element; an abbreviated version of this XML data is shown below.
 
-    It is very important for the root node of any XML data specified in an XAML page to have an xmlns attribute that sets the data’s XML namespace to an empty string; otherwise, the data inherits the System.Windows namespace and any XPath queries that attempt to select values from the XmlDataProvider will not work.
-
+```
+<codelist id="MD_CoverageContentTypeCode" source="ISO19115" xmlns="">
+  <code value="" source="ArcGIS">Empty</code>
+  <code value="001" source="ISO19115" stdvalue="image">Image</code>
+  <code value="002" source="ISO19115" stdvalue="thematicClassification">Thematic Classification</code>
+  <code value="003" source="ISO19115" stdvalue="physicalMeasurement">Physical Measurement</code>
+</codelist>
+```
 ```xml
 <XmlDataProvider x:Key="MD_CoverageContentTypeCode" 
                  IsAsynchronous= "False"
@@ -95,6 +99,11 @@ It is not possible to alter the internal XML data resources. You must comment ou
   </x:XData>
 </XmlDataProvider>
 ```
+
+9. 
+
+    It is very important for the root node of any XML data specified in an XAML page to have an xmlns attribute that sets the data’s XML namespace to an empty string; otherwise, the data inherits the System.Windows namespace and any XPath queries that attempt to select values from the XmlDataProvider will not work.
+
 
 10. Close the Codelists_ArcGIS.xml file.
 11. Add an XPath attribute to the XmlDataProvider element and set its value to “codelist/code”, as illustrated below. 
