@@ -39,10 +39,9 @@ To change the values in the Content Type drop-down list, the MD_CoverageDescript
 </UserControl.Resources>
 ```
 
+All drop-down lists in the ArcGIS metadata editor reference XML data resources that are compiled into ArcGIS.Desktop.Metadata.dll. The custom e:Codelists resource on this XAML page associates a Key with the internal XML data and makes that information available to the controls on this page. When this internal resource is used, the text that appears in the drop-down list will change depending on the language of ArcGIS Pro. 
 
-    All drop-down lists in the ArcGIS metadata editor reference XML data resources that are compiled into ArcGIS.Desktop.Metadata.dll. The custom e:Codelists resource on this XAML page associates a Key with the internal XML data and makes that information available to the controls on this page. When this internal resource is used, the text that appears in the drop-down list will change depending on the language of ArcGIS Pro. 
-
-    It is not possible to alter the internal XML data resources. You must comment out the internal resource and add a new resource defining the values that will populate the custom drop-down list.
+It is not possible to alter the internal XML data resources. You must comment out the internal resource and add a new resource defining the values that will populate the custom drop-down list.
 
 5. Create a new XmlDataProvider as a resource on the page. An XmlDataProvider must have a unique Key that identifies the resource. You may wish to copy the Key used by the commented-out e:Codelists resource to the new XmlDataProvider resource. The key MD_CoverageContentTypeCode is used below.
 
