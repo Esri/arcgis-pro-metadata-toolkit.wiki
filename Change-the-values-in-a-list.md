@@ -86,7 +86,7 @@ It is not possible to alter the internal XML data resources. You must comment ou
 </codelist>
 ```
 
-    Paste this XML data into the new XmlDataProvider resource created in step 5 that was added to the MD_CoverageDescriptionBase.xaml page. Add it inside the XData element.
+Paste this XML data into the new XmlDataProvider resource created in step 5 that was added to the MD_CoverageDescriptionBase.xaml page. Add it inside the XData element.
 
 ```xml
 <XmlDataProvider x:Key="MD_CoverageContentTypeCode" 
@@ -103,7 +103,7 @@ It is not possible to alter the internal XML data resources. You must comment ou
 </XmlDataProvider>
 ```
 
-    It is very important for the root node of any XML data specified in a XAML page to have an xmlns attribute that sets the data’s XML namespace to an empty string; otherwise, the data inherits the System.Windows namespace and any XPath queries that attempt to select values from the XmlDataProvider will not work.
+It is very important for the root node of any XML data specified in a XAML page to have an xmlns attribute that sets the data’s XML namespace to an empty string; otherwise, the data inherits the System.Windows namespace and any XPath queries that attempt to select values from the XmlDataProvider will not work.
 
 8. Add an XPath attribute to the XmlDataProvider element and set its value to “codelist/code”, as illustrated below.
 
@@ -123,7 +123,7 @@ It is not possible to alter the internal XML data resources. You must comment ou
 </XmlDataProvider>
 ```
 
-    This general XML data structure is used for all drop-down lists in the ArcGIS metadata editor. The text you see in the drop-down list when using the editor is the content stored within the XML code elements such as "Empty" or "Physical Measurement". These are the values identified by the XmlDataProvider’s XPath property.
+This general XML data structure is used for all drop-down lists in the ArcGIS metadata editor. The text you see in the drop-down list when using the editor is the content stored within the XML code elements such as "Empty" or "Physical Measurement". These are the values identified by the XmlDataProvider’s XPath property.
 
 9. Configure the ComboBox control to use the new XmlDataProvider resource by adjusting its ItemsSource property. Remove the text “, Path=List” that follows the Source declaration (change is highlighted in yellow below) in the Binding.
 
