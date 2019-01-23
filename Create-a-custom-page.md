@@ -73,6 +73,7 @@ namespace CustomMetadataEditor1
 9. Save your changes, and close the CustomPage.xaml.cs file.
 10. In the open CustomPage.xaml file, maximize the XAML pane associated with this page.
     This custom page has a root element that declares the control to be an EditorPage, with the appropriate namespaces and event handlers as illustrated below. Any ArcGIS Pro metadata editor namespaces must include its assembly. If a control provided by the WPF Toolkit is used on a page, the appropriate namespace must also be provided. All contents in this file are case-sensitive. When declaring the page’s class and its properties, make sure the namespace matches the assembly namespace and the class name matches the class name as declared in the CustomPage.xaml.cs file.
+    To the end of the declarations, add the following: Loaded="FillXml". The final declarations are illustrated below.
 
 ```xml
 <p:EditorPage x:Class="CustomMetadataEditor1.Pages.CustomPage"
@@ -80,21 +81,25 @@ namespace CustomMetadataEditor1
      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+     xmlns:local="clr-namespace:CustomMetadataEditor1.Pages"
      xmlns:r="clr-namespace:CustomPageNS.Properties" 
-     xmlns:pages="clr-namespace:ESRI.ArcGIS.Metadata.Editor.Pages;assembly=ESRI.ArcGIS.MetadataEditor" 
+     xmlns:p="clr-namespace:ArcGIS.Desktop.Metadata.Editor.Pages;assembly=ArcGIS.Desktop.Metadata"
+     xmlns:extensions="clr-namespace:ArcGIS.Desktop.Extensions;assembly=ArcGIS.Desktop.Extensions"
+     mc:Ignorable="d"
+     d:DesignHeight="450" d:DesignWidth="800" 
      Loaded="FillXml"> 
 
-</pages:EditorPage>
+</p:EditorPage>
 ```
 
-21. The controls on an XAML page must bind to specific XML elements; those elements must exist in the metadata XML document for the page to work. An ArcGIS metadata editor page must have a resource that provides an XML fragment to which the controls can bind. The XML elements in the fragment will be added to the metadata if they don’t already exist. 
+11. A page in the ArcGIS Pro metadata editor is fundamentally a UserControl. Controls added to a XAML page must bind to specific XML elements; those elements must exist in the metadata XML document for the page to work. An ArcGIS metadata editor page must have a resource that provides an XML fragment to which the controls can bind. The XML elements in the fragment will be added to the item's metadata if they don’t already exist. 
 
-    The way XAML forms typically work, if content isn’t provided when the page is used or if the content provided isn’t saved, the XML elements that were added by the XML fragment will remain saved in the document without any content. This is a problem for metadata documents, which have strict validation rules. The presence of an optional element can trigger validation rules that require additional information. Also, empty elements are considered errors when metadata is validated with an XML schema. A metadata XML document can’t include empty XML elements. Therefore, the ArcGIS metadata editor always ensures that any empty XML elements are removed before the metadata is saved. 
+    The way XAML forms typically work, if content isn’t provided when the page is used or if the content provided isn’t saved, the XML elements that were added by the XML fragment will remain saved in the document without any content. This is a problem for metadata documents, which have strict validation rules. The presence of an optional element can trigger validation rules that require additional information. Also, empty elements are considered errors when metadata is validated with an XML schema. A metadata XML document can’t include empty XML elements. Therefore, the ArcGIS Pro metadata editor always ensures that any empty XML elements are removed before the metadata is saved. 
 
-The XmlDataProvider resource below provides the XML fragment with the unique Key XmlRecord. 
+The XmlDataProvider resource illustrated below provides the XML fragment that will be added to the item's metadata to support the controls that will be added to the page. This XmlDataProvider must be added to the existing UserControl.Resources section for the custom page. The XmlDataProvider has the unique Key "XmlRecord". 
 
 ```xml
-<pages:EditorPage … >
+<p:EditorPage … >
   <UserControl.Resources>
     <XmlDataProvider x:Key="XmlRecord" XPath="/"
                      IsAsynchronous= "False"
@@ -111,10 +116,12 @@ The XmlDataProvider resource below provides the XML fragment with the unique Key
       </x:XData>
     </XmlDataProvider>
   </UserControl.Resources>
-</pages:EditorPage>
+</p:EditorPage>
 ```
 
-In this example, the custom metadata elements trackingPosition and trackingStatus are added to a custom myData section in the item’s metadata and the elements include default values. Custom metadata elements are allowed in ArcGIS metadata. They must be added within a separate section of the ArcGIS metadata XML document that is unique for your organization. The XSLT stylesheet used to display metadata must be updated to show any information the custom elements contain.
+In this example, the custom metadata elements trackingPosition and trackingStatus are added to a custom myData section in the item’s metadata and the elements include default values. Custom metadata elements are allowed in ArcGIS metadata. They must be added within a separate section of the ArcGIS metadata XML document that is unique for your organization. The XSLT stylesheet used to display metadata must be updated later to show any information the custom elements contain. 
+
+Learn how to [customize the metadata display](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Customize-the-metadata-display)
 
 22. If any additional resources are required, add them to the page. Each resource must have a unique Key. This example provides a set of values for a custom drop-down list as XML data with the Key OrgStatusCodes. 
 
@@ -145,10 +152,10 @@ In this example, the custom metadata elements trackingPosition and trackingStatu
 </pages:EditorPage>
 ```
 
-23. Controls on the page are positioned using a stack panel within a top-level grid. Place these on the page following its resources. A page that has an entry in the table of contents has the EditorFrontPageStyle. 
+12. Controls on the page are positioned using a stack panel within a top-level grid. Place these on the page following its resources. A page that has an entry in the table of contents should use the style "EditorFrontPageStyle". 
 
 ```xml
-<pages:EditorPage>
+<p:EditorPage>
   <UserControl.Resources>
     …
   </UserControl.Resources>
@@ -157,7 +164,7 @@ In this example, the custom metadata elements trackingPosition and trackingStatu
       …
     </StackPanel>
   </Grid>
-</pages:EditorPage>
+</p:EditorPage>
 ```
 
 24. The first control on the page is always the page title, which is the first child of the stack panel. The page title is displayed using a Label control that has the style EditorPageTitle. The Label control’s Content attribute specifies its text; identify the LABEL_TITLE string resource by typing r:Resources.LABEL_TITLE. When the namespaces were defined for this XAML page, xmlns:r was set appropriately to allow you to access the project’s properties.
@@ -288,6 +295,29 @@ Meanwhile, the ComboBox.SelectedValue binding determines where the selected valu
   </ListBox.ItemTemplate >
 </ListBox>
 ```
+
+12. Open the Config.daml page. By default, as described in [Build your first ArcGIS Pro metadata editor](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in), the custom metadata editor will include all pages required to create metadata that complies with the ISO 19115/19139 metadata standards. All pages in the custom editor will be derived from the custom metadata editor add-in. 
+
+    An entry is already present in the custom metadata editor's configuration for the custom page. It is included at the bottom of the Overview section following the comment:
+
+```xml
+<!-- TODO add your custom pages for Overview here -->
+<page class="CustomMetadataEditor1.Pages.CustomPage">
+  <validation>
+  </validation>
+</page>
+```
+
+13. As described in [Build your first ArcGIS Pro metadata editor](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in), build the CustomMetadataEditor project. Make sure there are no errors that prevent the project from building successfully. An .esriAddinX file is created and automatically added to ArcGIS Pro.  
+
+14. Start ArcGIS Pro, and click Settings on the Start Page.
+15. Click Options, and click the Metadata tab in the Options dialog box. Click the custom metadata style in the drop-down list, for example, CustomMetadataEditor1 Metadata Toolkit, then click OK
+
+16. Click New, and click Catalog in the Blank Templates list. 
+17. Make sure the Details panel is open in the active Catalog view, then click Project in the Catalog view's Contents pane.
+18. On the Catalog tab on the ribbon, in the Metadata group, click Edit. The Metadata view opens. All pages typically associated with the ISO 19139 metadata style are present in the editor.
+19. In the Resource section, click the Content page. 
+
 
 29. Close any XAML pages that are open in Visual Studio.
 30. Build the Visual Studio project to create a Release DLL for Any CPU. This creates a .dll in the project’s bin folder. Make sure there are no errors that prevent the project from building successfully.
