@@ -188,7 +188,7 @@ The Empty option clearly indicates that a value has not been selected in the lis
 <page class="ESRI.ArcGIS.Metadata.Editor.Pages.ContentInformation">
 ```
 
-13. Build the CustomMetadataEditor project. Make sure there are no errors that prevent the project from building successfully. An .esriAddinX file is created and automatically added to ArcGIS Pro.  
+13. As described in [Build your first ArcGIS Pro metadata editor](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in), build the CustomMetadataEditor project. Make sure there are no errors that prevent the project from building successfully. An .esriAddinX file is created and automatically added to ArcGIS Pro.  
 
 
 19. Save the changes that have been made to the ISO 19139 Metadata Implementation Specification Custom Codelist.cfg file and close the file. 
