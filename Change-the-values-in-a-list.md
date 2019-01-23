@@ -20,7 +20,7 @@ In turn, the ContentInformation.xaml page references the controls defined by the
 
 To change the values in the Content Type drop-down list, the MD_CoverageDescriptionBase.xaml page must be modified. 
 
-1. In your Visual Studio project's Solution Explorer window, open the Pages folder.
+1. Open the Visual Studio project created . In the Solution Explorer window, open the Pages folder.
 2. Double-click the MD_CoverageDescriptionBase.xaml page. 
 _NOTE: The file name is spelled incorrectly in the Visual Studio project as MD_ConverageDescriptionBase.xaml_
 
@@ -168,12 +168,12 @@ In this example, a new value “101” with the text "Predicted Surface" is adde
                  IsAsynchronous= "False"
                  IsInitialLoadEnabled= "True">
   <x:XData>
-    <codelist id="MD_CoverageContentTypeCode" xmlns="">
-      <code value="">Empty</code>
-      <code value="001">Image</code>
-      <code value="002">Thematic Classification</code>
-      <code value="003">Physical Measurement</code>
-      <code value="101">Predicted Surface</code>
+    <codelist id="MD_CoverageContentTypeCode" source="ISO19115" xmlns="">
+      <code value="" source="ArcGIS">Empty</code>
+      <code value="001" source="ISO19115" stdvalue="image">Image</code>
+      <code value="002" source="ISO19115" stdvalue="thematicClassification">Thematic Classification</code>
+      <code value="003" source="ISO19115" stdvalue="physicalMeasurement">Physical Measurement</code>
+      <code value="101" source="Custom" stdvalue="predictedSurface">Predicted Surface</code>
     </codelist>
   </x:XData>
 </XmlDataProvider>
@@ -182,22 +182,14 @@ In this example, a new value “101” with the text "Predicted Surface" is adde
 The Empty option clearly indicates that a value has not been selected in the list when you are looking at a page in the metadata editor. However, it also provides flexibility when editing metadata. The content stored in the metadata is the text in the value attribute; the Empty option has no text string to store in the item’s metadata. When the ArcGIS metadata editor saves changes to an item’s metadata, if there is no value to store, that element or attribute won’t be included in the item’s metadata. When the Empty option is selected in a drop-down list, the element associated with the ComboBox control will not be included in the item’s metadata. If the metadata previously included a value from this list, you can remove it later by selecting the Empty option and saving that change.
 
 11. Save the changes that have been made to the MD_CoverageDescriptionBase.xaml page.
-12. Build the CustomMetadataEditor project. This creates a bin folder containing the new CustomMetadataEditor.dll. Make sure there are no errors that prevent the project from building successfully. 
-16. Copy the CustomMetadataEditor.dll to the <ArcGIS Installation Location>\bin folder.
-17. Create a custom metadata style. In the <ArcGIS Installation Location>\Metadata\Config folder, make a copy of the configuration file for the metadata style you would normally use. For example, copy the ISO 19139 Metadata Implementation Specification.cfg file, and give the copied file an appropriate name such as ISO 19139 Metadata Implementation Specification Custom Codelist; this is how the metadata style will appear in the Metadata Style drop-down list in the Options dialog box. 
-18. Edit the custom metadata style configuration file to replace Content page provided with ArcGIS for Desktop with the custom version of the Content page included in the CustomMetadataEditor.dll. Search for the text Pages.ContentInformation. You will find the following line in the file:
+12. Open the Config.daml page. By default, as described in ..., all pages will be included in the metadata editor to satisfy requirements for the ISO 19115/19139 metadata standards. All pages that appear in the editor will be derived from the custom metadata editor add-in, including the Content page that has been customized as described above.
 
 ```xml
 <page class="ESRI.ArcGIS.Metadata.Editor.Pages.ContentInformation">
 ```
 
-Change the class attribute’s text from ESRI.ArcGIS.Metadata.Editor to CustomMetadataEditor. You do not need to provide the assembly name that provides this custom page at the end of the class name.
+13. Build the CustomMetadataEditor project. Make sure there are no errors that prevent the project from building successfully. An .esriAddinX file is created and automatically added to ArcGIS Pro.  
 
-```xml
-<page class="CustomMetadataEditor.Pages.ContentInformation,CustomMetadataEditor">
-```
-
-With this change, all pages in the metadata editor are derived from the ESRI.ArcGIS.MetadataEditor.dll that is provided with ArcGIS for Desktop, except the custom Content page. 
 
 19. Save the changes that have been made to the ISO 19139 Metadata Implementation Specification Custom Codelist.cfg file and close the file. 
 20. Start an ArcGIS for Desktop application such as ArcCatalog.
