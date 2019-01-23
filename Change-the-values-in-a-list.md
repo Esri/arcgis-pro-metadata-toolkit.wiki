@@ -200,16 +200,16 @@ The Empty option clearly indicates that a value has not been selected in the lis
 20. Click New Coverage Description.
 21. Click the Content Type drop-down list. Select the custom value in this list. 
 
-_IMAGE_
+![Custom Value In List](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/gh-pages/images/change_values_custom.png "Custom Value In List")
 
-22. On the Metadata tab on the ribbon, in the Manage Metadata group, click Save. 
+22. On the Metadata tab on the ribbon, in the Manage Metadata group, click Save. Close the Metadata view.
+23. The Contents view will be active again. Click Project in the Contents pane to see the project's metadata. Scroll down to find the custom Content Type value that was entered.  
+
+![Custom Value In Display](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/gh-pages/images/change_values_custom_displayed.png "Custom Value In Display") 
+
+The custom value stored in the metadata, "101", is displayed in the item's metadata as-is. The XSLT that is used to display metadata uses different resources than the metadata editor. It must be customized separately to display a phrase like the one shown in the metadata editor in place of the coded value.
 
 
-31. Locate the content information section in the metadata display. For example, click in the metadata display, and press Ctrl+F. The Find dialog box for the browser control appears. Start typing either coverage description or image description; the display will immediately change so you can see the text you have typed in to the Find dialog box. The custom code that was stored in the metadata is displayed as is.
-
-_IMAGE_
-
-The metadata display shows the actual code stored in the metadata because the display hasn’t been updated to display an appropriate phrase when the new code occurs in the metadata. You can customize the metadata display to show the same phrase for the custom code that you see in the metadata editor’s drop-down list. 
 
 32. Customize the appropriate metadata display stylesheet to recognize the custom code. In the <ArcGIS Installation Location>\Metadata\Stylesheets\ArcGIS_Imports folder, make a copy of the codelists.xslt file. Rename the copied file codelists_installed.xslt, for example; this preserves the original file installed by ArcGIS for Desktop in case it is needed at a later time. 
 33. Open the codelist.xslt file in Visual Studio. 
