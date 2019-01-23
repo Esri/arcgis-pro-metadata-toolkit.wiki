@@ -1,80 +1,70 @@
 The following instructions outline how you would create a custom metadata editor page from scratch.
-1. Start Visual Studio.
-2. Create a new project.
-3. Choose to create a new Visual C# WPF Application project. Set the Target framework to .NET Framework 4.5. At the bottom of the New Project dialog box, provide a name for the project such as CustomPages. 
 
-_IMAGE_
+1. Open the Visual Studio project created when you [built your first metadata editor add-in](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in). 
+2. In the Solution Explorer window, open the Pages folder and double-click the CustomPage.xaml page to open it.
+3. Open the .xaml.cs file containing the C# code associated with the new page as well. 
 
-4. Click OK.
-5. Open the project’s Properties and provide appropriate names for your assembly and its default namespace. For example, use the assembly name CustomPages and the namespace CustomPageNS. Set the application’s output type to Class library. The Target Framework should be .NET Framework 4.5.
-
-_IMAGE_
-
-6. Delete the automatically generated XAML pages that are added to the new project, for example, App.xaml and MainWindow.xaml.
-
-_IMAGE_
-
-7. Add a reference to ESRI.ArcGIS.MetadataEditor.dll, which is installed with ArcGIS for Desktop at <ArcGIS Installation Location>\bin, by browsing to that location. 
-
-_IMAGE_
-
-8. Add a new User Control to the project. 
-
-_IMAGE_
-
-9. Provide an appropriate name for this new WPF User Control such as MyPage1.xaml.
-
-_IMAGE_
-
-10. Open the .xaml.cs file containing the C# code associated with the new page.
-
-_IMAGE_
-
-11. To the bottom of the list of declarations, add a line referencing the ESRI.ArcGIS.Metadata.Editor.Pages namespace.
-using ESRI.ArcGIS.Metadata.Editor.Pages;
-12. Indicate that the new page will inherit from the EditorPage class in the ArcGIS MetadataEditor assembly by changing the public partial class declaration from UserControl to EditorPage. 
+    At the bottom of the list of declarations, a line is already present referencing the ArcGIS Pro metadata editor's namespaces, using ArcGIS.Desktop.Metadata and using ArcGIS.Desktop.Metadata.Editor.Pages.
 
 ```csharp
-namespace CustomPageNS
+using ArcGIS.Desktop.Metadata;
+using ArcGIS.Desktop.Metadata.Editor.Pages;
+```
+
+4. The page is already set up to inherit from the EditorPage class in the ArcGIS Pro Metadata.Editor assembly by using the public partial class declaration of EditorPage. 
+
+```csharp
+namespace CustomMetadataEditor1
 {
   /// <summary>
-  /// Interaction logic for MyPage1.xaml
+  /// Interaction logic for CustomPage.xaml
   /// </summary>
-  public partial class MyPage1 : EditorPage
+  public partial class CustomPage : EditorPage
   {
       InitializeComponent();
   }
 }
 ```
 
-13. Open the CustomPages project’s properties and click the Resources tab. 
-    In the toolbar at the top of the Resource Designer, make sure the resource view is set to Strings, which is the default setting. Also, set the Access Modifier for these resources to Public.
-14. Add some string resources to the project. The text that appears in the ArcGIS metadata editor in connection with the custom page will be derived from this string resources table. Strings are needed for the page entry in the editor’s table of contents and for the page title. The table of contents string should be short to help minimize the default width of the table of contents.  The string that appears at the top of the page as its title can be longer and more complete.
+5. Open the CustomMetadataEditor1 project’s properties and click the Resources tab. 
+    In the toolbar at the top of the Resource Designer, see that the resource view is set to Strings and that the Access Modifier for these resources is already set to Public. All labels that appear on all pages in the metadata editor are already available as resources in this project. Various string resources are required for the custom page, and will be referenced from this string resources table. 
 
-    To add a string resource, click the Name column of the row marked with an asterisk (*) and replace the default string, String1, with an appropriate identifier for the string resource. Then, in the Value column, type the phrase that will appear in the metadata editor. For this example, the LABEL_SIDEBAR string will be used for the page’s entry in the table of contents: Tracking Info. The LABLE_TITLE string will be used as the title that appears on the page itself: Internal Tracking Information. 
+6. A string resource is needed to provide a name for the custom page that appears in the metadata editor's Contents pane. These strings should be short to minimize the default width needed for the Contents pane when it is used with the Metadata editor view. Scroll to the bottom of the string resources table. In the last row of the table, marked with an asterisk (*), click in the Name column. Replace the default text "String1" with "CUSTOM_PAGE_NAME". Click in the Value column, and type the phrase "Process Tracking", then press Enter.
 
-_IMAGE_
+7. A metadata editor page also needs a title that appears at the top of the Metadata editor view. This string can be longer and more descriptive. Repeat the process above to add another string resource named "CUSTOM_PAGE_TITLE" with the value "Internal Process Tracking Information".
 
-15. In the .xaml.cs file, define the page’s SidebarLabel property; it will return the string for the page’s entry in the editor’s table of contents to the ArcGIS metadata editor application. For example, this property can return the LABEL_SIDEBAR string resource by specifying Properties.Resources.LABEL_SIDEBAR. 
+![Custom String Resources](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/gh-pages/images/custom_page_string_resources.png "Custom String Resources")
+
+8. In the CustomPage.xaml.cs file, define the page’s SidebarLabel property; it will return the string for the page’s entry in the Metadata editor view’s Contents pane. This property will reference the CUSTOM_PANE_NAME string resource that was just added to the project by specifying Properties.Resources.CUSTOM_PANE_NAME. 
 
 ```csharp
-namespace CustomPageNS
+namespace CustomMetadataEditor1
 {
-  /// <summary>
-  /// Interaction logic for MyPage1.xaml
-  /// </summary>
-  public partial class MyPage1 : EditorPage
+  internal class CustomPageLabel : ISidebarLabel
   {
-    public MyPage1()
+      string ISidebarLabel.SidebarLabel
+      {
+          get { return CustomPageLabel.SidebarLabel; }
+      }
+
+      public static string SidebarLabel
+      {
+          get { return "Custom Page"; }
+      }
+  }
+
+  /// <summary>
+  /// Interaction logic for CustomPage.xaml
+  /// </summary>
+  public partial class CustomPage : EditorPage
+  {
+    public CustomPage()
     {
       InitializeComponent();
     }
     public override string SidebarLabel
     {
-      get
-      {
-        return Properties.Resources.LABEL_SIDEBAR;
-      }
+      get { return Properties.Resources.CUSTOM_PAGE_NAME; }
     }
   }
 }
