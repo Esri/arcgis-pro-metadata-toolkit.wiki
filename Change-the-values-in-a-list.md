@@ -209,7 +209,7 @@ The Empty option clearly indicates that a value has not been selected in the lis
 
 The custom value stored in the metadata, "101", is displayed in the item's metadata as-is. The XSLT that is used to display metadata uses different resources than the metadata editor. It must be customized separately to display a phrase like the one shown in the metadata editor in place of the coded value.
 
-
+Learn how to [Customize the metadata display](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Customize-the-metadata-display)
 
 32. Customize the appropriate metadata display stylesheet to recognize the custom code. In the <ArcGIS Installation Location>\Metadata\Stylesheets\ArcGIS_Imports folder, make a copy of the codelists.xslt file. Rename the copied file codelists_installed.xslt, for example; this preserves the original file installed by ArcGIS for Desktop in case it is needed at a later time. 
 33. Open the codelist.xslt file in Visual Studio. 
@@ -257,6 +257,8 @@ If someone else has determined what the codelist customizations should be and th
 39. In Visual Studio, right-click the CustomMetadataEditor project, point to Add, then click New Folder. Give the new folder an appropriate name, such as Codelists.
 
 _IMAGE_
+
+## Reference an external XML file that defines codelist value
 
 40. In Windows Explorer, browse to the Toolkit’s Examples\custom metadata editor codelists folder. Copy the Codelists_ArcGIS.xml file. Paste it into the CustomMetadataEditor project’s Codelists folder.
 41. In Visual Studio, right-click the Codelists folder, point to Add, then click Existing Item. The Add Existing Item dialog box appears.
