@@ -1,17 +1,17 @@
 The following instructions outline how you would create a custom metadata editor page from scratch.
 
 1. Open the Visual Studio project created when you [built your first metadata editor add-in](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in). 
-2. In the Solution Explorer window, open the Pages folder and double-click the CustomPage.xaml page to open it.
-3. Open the .xaml.cs file containing the C# code associated with the new page as well. 
+2. In the Solution Explorer window, open the Pages folder and double-click CustomPage.xaml page to open it.
+3. Expand the CustomPage in the Solution Explorer window, then open the CustomPage.xaml.cs file containing the C# code associated with the new page as well. 
 
-    At the bottom of the list of declarations, a line is already present referencing the ArcGIS Pro metadata editor's namespaces, using ArcGIS.Desktop.Metadata and using ArcGIS.Desktop.Metadata.Editor.Pages.
+    At the bottom of the list of declarations, lines are already present referencing the ArcGIS Pro metadata editor's namespaces, using ArcGIS.Desktop.Metadata and using ArcGIS.Desktop.Metadata.Editor.Pages.
 
 ```csharp
 using ArcGIS.Desktop.Metadata;
 using ArcGIS.Desktop.Metadata.Editor.Pages;
 ```
 
-4. The page is already set up to inherit from the EditorPage class in the ArcGIS Pro Metadata.Editor assembly by using the public partial class declaration of EditorPage. 
+4. The custom page is already set up to inherit from the EditorPage class in the ArcGIS Pro Metadata.Editor assembly by using the public partial class declaration of EditorPage. 
 
 ```csharp
 namespace CustomMetadataEditor1
@@ -31,7 +31,7 @@ namespace CustomMetadataEditor1
 
 6. A string resource is needed to provide a name for the custom page that appears in the metadata editor's Contents pane. These strings should be short to minimize the default width needed for the Contents pane when it is used with the Metadata editor view. Scroll to the bottom of the string resources table. In the last row of the table, marked with an asterisk (*), click in the Name column. Replace the default text "String1" with "CUSTOM_PAGE_NAME". Click in the Value column, and type the phrase "Process Tracking", then press Enter.
 
-7. A metadata editor page also needs a title that appears at the top of the Metadata editor view. This string can be longer and more descriptive. Repeat the process above to add another string resource named "CUSTOM_PAGE_TITLE" with the value "Internal Process Tracking Information".
+7. A metadata editor page also needs a title that appears at the top of the Metadata editor view. This string can be longer and more descriptive. Repeat the process above to add another string resource named "CUSTOM_PAGE_TITLE" with the value "Internal Process Tracking Information". Save your changes.
 
 ![Custom String Resources](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/gh-pages/images/custom_page_string_resources.png "Custom String Resources")
 
@@ -70,16 +70,16 @@ namespace CustomMetadataEditor1
 }
 ```
 
-16. Save your changes, and close the .xaml.cs file.
-17. Open the .xaml file for the new page. 
-18. Maximize the XAML pane associated with this page.
-19. Delete all the content that was added to this file by default.
-20. Add a root element that declares the control to be an EditorPage, with the appropriate namespaces and event handlers as illustrated below. Any ArcGIS metadata editor namespaces must include its assembly. If a control provided by the WPF Toolkit is used on a page, the appropriate namespace must also be provided. All contents in this file are case-sensitive. When declaring the page’s class and its properties, make sure the namespace matches the assembly namespace and the class name matches the class name as declared in the .xaml.cs file.
+9. Save your changes, and close the CustomPage.xaml.cs file.
+10. In the open CustomPage.xaml file, maximize the XAML pane associated with this page.
+    This custom page has a root element that declares the control to be an EditorPage, with the appropriate namespaces and event handlers as illustrated below. Any ArcGIS Pro metadata editor namespaces must include its assembly. If a control provided by the WPF Toolkit is used on a page, the appropriate namespace must also be provided. All contents in this file are case-sensitive. When declaring the page’s class and its properties, make sure the namespace matches the assembly namespace and the class name matches the class name as declared in the CustomPage.xaml.cs file.
 
 ```xml
-<pages:EditorPage x:Class="CustomPageNS.MyPage1"
+<p:EditorPage x:Class="CustomMetadataEditor1.Pages.CustomPage"
      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
      xmlns:r="clr-namespace:CustomPageNS.Properties" 
      xmlns:pages="clr-namespace:ESRI.ArcGIS.Metadata.Editor.Pages;assembly=ESRI.ArcGIS.MetadataEditor" 
      Loaded="FillXml"> 
