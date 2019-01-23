@@ -20,9 +20,9 @@ In turn, the ContentInformation.xaml page references the controls defined by the
 
 To change the values in the Content Type drop-down list, the MD_CoverageDescriptionBase.xaml page must be modified. 
 
-1. Open the Visual Studio project created . In the Solution Explorer window, open the Pages folder.
+1. Open the Visual Studio project created when you [built your first metadata editor add-in](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in). In the Solution Explorer window, open the Pages folder.
 2. Double-click the MD_CoverageDescriptionBase.xaml page. 
-_NOTE: The file name is spelled incorrectly in the Visual Studio project as MD_ConverageDescriptionBase.xaml_
+_NOTE: The file name is spelled incorrectly in the Visual Studio project as MD_ConverageDescriptionBase.xaml, but will be referred to by the correct name throughout this topic._
 
 ![Open Page](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/gh-pages/images/change_values_open_page.png "Open Page")
 
