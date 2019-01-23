@@ -22,6 +22,7 @@ To change the values in the Content Type drop-down list, the MD_CoverageDescript
 
 1. In your Visual Studio project's Solution Explorer window, open the Pages folder.
 2. Double-click the MD_CoverageDescriptionBase.xaml page. 
+_NOTE: The file name is spelled incorrectly in the Visual Studio project as MD_ConverageDescriptionBase.xaml_
 
 ![Open Page](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/gh-pages/images/change_values_open_page.png "Open Page")
 
