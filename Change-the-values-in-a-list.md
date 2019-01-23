@@ -182,35 +182,29 @@ In this example, a new value “101” with the text "Predicted Surface" is adde
 The Empty option clearly indicates that a value has not been selected in the list when you are looking at a page in the metadata editor. However, it also provides flexibility when editing metadata. The content stored in the metadata is the text in the value attribute; the Empty option has no text string to store in the item’s metadata. When the ArcGIS metadata editor saves changes to an item’s metadata, if there is no value to store, that element or attribute won’t be included in the item’s metadata. When the Empty option is selected in a drop-down list, the element associated with the ComboBox control will not be included in the item’s metadata. If the metadata previously included a value from this list, you can remove it later by selecting the Empty option and saving that change.
 
 11. Save the changes that have been made to the MD_CoverageDescriptionBase.xaml page.
-12. Open the Config.daml page. By default, as described in ..., all pages will be included in the metadata editor to satisfy requirements for the ISO 19115/19139 metadata standards. All pages that appear in the editor will be derived from the custom metadata editor add-in, including the Content page that has been customized as described above.
+12. Open the Config.daml page. By default, as described in [Build your first ArcGIS Pro metadata editor](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in), the custom metadata editor will include all pages required to create metadata that complies with the ISO 19115/19139 metadata standards. All pages in the custom editor will be derived from the custom metadata editor add-in. Make sure the Content page that was modified above is included in the editor so you can see your customizations:
 
 ```xml
-<page class="ESRI.ArcGIS.Metadata.Editor.Pages.ContentInformation">
+<page class="CustomMetadataEditor1.Pages.MTK_ContentInformation">
 ```
 
 13. As described in [Build your first ArcGIS Pro metadata editor](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in), build the CustomMetadataEditor project. Make sure there are no errors that prevent the project from building successfully. An .esriAddinX file is created and automatically added to ArcGIS Pro.  
 
+14. Start ArcGIS Pro, and click Settings on the Start Page.
+15. Click Options, and click the Metadata tab in the Options dialog box. Click the custom metadata style in the drop-down list, for example, CustomMetadataEditor1 Metadata Toolkit, then click OK
 
-19. Save the changes that have been made to the ISO 19139 Metadata Implementation Specification Custom Codelist.cfg file and close the file. 
-20. Start an ArcGIS for Desktop application such as ArcCatalog.
-21. Open the application’s Options dialog box, for example, by clicking Customize > ArcCatalog Options.
-22. Click the Metadata tab.
-23. Choose the custom metadata style in the drop-down list, for example, ISO 19139 Metadata Implementation Specification Custom Codelist.
-
-_IMAGE_
-
-24. Click OK.
-25. View an item’s metadata in the Description Tab. 
-    If the ArcGIS for Desktop application was already running and the Description tab was active, click another tab and click the Description tab again to reload the ArcGIS metadata editor based on the new metadata style’s configuration.
-26. Click Edit. 
-    All pages typically associated with the base metadata style are present in the editor.
-27. Click the Resource > Content page. 
-28. If the item’s metadata already includes a Coverage Description or an Image Description section, click that section’s heading to expand it; otherwise, click to add a New Coverage Description or a New Image Description section.
-29. Click the Content Type drop-down list. Select the custom value in this list. 
+16. Click New, and click Catalog in the Blank Templates list. 
+17. Make sure the Details panel is open in the active Catalog view, then click Project in the Catalog view's Contents pane.
+18. On the Catalog tab on the ribbon, in the Metadata group, click Edit. The Metadata view opens. All pages typically associated with the ISO 19139 metadata style are present in the editor.
+19. In the Resource section, click the Content page. 
+20. Click New Coverage Description.
+21. Click the Content Type drop-down list. Select the custom value in this list. 
 
 _IMAGE_
 
-30. Click Save. 
+22. On the Metadata tab on the ribbon, in the Manage Metadata group, click Save. 
+
+
 31. Locate the content information section in the metadata display. For example, click in the metadata display, and press Ctrl+F. The Find dialog box for the browser control appears. Start typing either coverage description or image description; the display will immediately change so you can see the text you have typed in to the Find dialog box. The custom code that was stored in the metadata is displayed as is.
 
 _IMAGE_
