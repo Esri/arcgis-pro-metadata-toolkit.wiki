@@ -49,7 +49,7 @@ namespace CustomMetadataEditor1
 
       public static string SidebarLabel
       {
-          get { return "Custom Page"; }
+          get { return Properties.Resources.CUSTOM_PAGE_NAME; }
       }
   }
 
@@ -64,7 +64,7 @@ namespace CustomMetadataEditor1
     }
     public override string SidebarLabel
     {
-      get { return Properties.Resources.CUSTOM_PAGE_NAME; }
+      get { return CustomPageLabel.SidebarLabel; }
     }
   }
 }
@@ -96,12 +96,17 @@ namespace CustomMetadataEditor1
 
     The way XAML forms typically work, if content isn’t provided when the page is used or if the content provided isn’t saved, the XML elements that were added by the XML fragment will remain saved in the document without any content. This is a problem for metadata documents, which have strict validation rules. The presence of an optional element can trigger validation rules that require additional information. Also, empty elements are considered errors when metadata is validated with an XML schema. A metadata XML document can’t include empty XML elements. Therefore, the ArcGIS Pro metadata editor always ensures that any empty XML elements are removed before the metadata is saved. 
 
-The XmlDataProvider resource illustrated below provides the XML fragment that will be added to the item's metadata to support the controls that will be added to the page. This XmlDataProvider must be added to the existing UserControl.Resources section for the custom page. The XmlDataProvider has the unique Key "XmlRecord". 
+The XmlDataProvider resource illustrated below provides the XML fragment that will be added to the item's metadata to support the controls that will be added to the page. This XmlDataProvider must be added to the existing UserControl.Resources section for the custom page within the ResourceDictionary. The XmlDataProvider has the unique Key "CustomXmlRecord1". 
 
 ```xml
 <p:EditorPage … >
   <UserControl.Resources>
-    <XmlDataProvider x:Key="XmlRecord" XPath="/"
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <extensions:DesignOnlyResourceDictionary Source="pack://application:,,,/ArcGIS.Desktop.Framework;component\Themes\Default.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+
+    <XmlDataProvider x:Key="CustomXmlRecord1" XPath="/"
                      IsAsynchronous= "False"
                      IsInitialLoadEnabled= "True">
       <x:XData>
@@ -123,12 +128,12 @@ In this example, the custom metadata elements trackingPosition and trackingStatu
 
 Learn how to [customize the metadata display](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Customize-the-metadata-display)
 
-22. If any additional resources are required, add them to the page. Each resource must have a unique Key. This example provides a set of values for a custom drop-down list as XML data with the Key OrgStatusCodes. 
+12. If any additional resources are required, add them to the page within the ResourceDictionary. Each resource must have a unique Key. This example provides another XmlDataProvider with a set of values that will appear in a custom drop-down list. The values are specified as XML data with the Key OrgStatusCodes. 
 
 ```xml
 <pages:EditorPage … >
   <UserControl.Resources>
-    <XmlDataProvider x:Key="XmlRecord" XPath="/"
+    <XmlDataProvider x:Key="CustomXmlRecord1" XPath="/"
                      IsAsynchronous= "False"
                      IsInitialLoadEnabled= "True">
       …
@@ -152,7 +157,7 @@ Learn how to [customize the metadata display](https://github.com/ArcGIS/arcgis-p
 </pages:EditorPage>
 ```
 
-12. Controls on the page are positioned using a stack panel within a top-level grid. Place these on the page following its resources. A page that has an entry in the table of contents should use the style "EditorFrontPageStyle". 
+13. Controls on the page are positioned using a stack panel within a top-level grid. Place these on the page following its resources. A page that has an entry in the table of contents should use the style "EditorFrontPageStyle". 
 
 ```xml
 <p:EditorPage>
