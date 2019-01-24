@@ -8,6 +8,99 @@ If ArcGIS Pro determines that an item's metadata document is not in the ArcGIS m
 
 If custom metadata content is added to the item's metadata using a custom metadata editor, the metadata display will also have to be customized to display this content.
 
+**In this topic:**
+- [Author minimum mandatory FGDC CSDGM metadata content](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Change-the-pages-used-in-the-metadata-editor#Author-minimum-mandatory-FGDC-CSDGM-metadata-content)
+- [Author ISO 19115 content using core metadata concepts](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Change-the-pages-used-in-the-metadata-editor#Author-ISO-19115-content-using-core-metadata-concepts)
+
+## Update the metadata display
+
+To include only metadata editor pages that let you provide core metadata content as specified above, update the the Config.daml in the metadata toolkit by referencing only the installed metadata editor pages that are included in the above list, as illustrated below.
+
+```xml
+<categories>
+  <insertCategory id="esri_metadata_metadataEditors">
+    <insertComponent id="CustomMetadataEditor1_metadataEditor_toolkit" className="ToolkitMetadataEditor">
+      <content type="ToolkitEditor" displayName="CustomMetadataEditor1 Metadata Toolkit Editor" id="...">
+        <metadataConfig ArcGISProfile="ISO19139" ValidatePages="True">
+          <validationNamespaceURI>http://www.isotc211.org/2005/gmd</validationNamespaceURI>
+          <validationSchemaURL>http://www.isotc211.org/schemas/2005/gmd/metadataEntity.xsd</validationSchemaURL>
+          <tranformStyle>ISO19139</tranformStyle>
+          <viewerXslt>Metadata\Stylesheets\ArcGISProFull.xsl</viewerXslt>
+          <editor>
+            <forms>
+              <section class="ESRI.ArcGIS.Metadata.Editor.Sections.Overview">		
+                <page class="ESRI.ArcGIS.Metadata.Editor.Pages.ItemInfo"></page>		
+                <page class="ESRI.ArcGIS.Metadata.Editor.Pages.Keywords"></page>
+                <page class="ESRI.ArcGIS.Metadata.Editor.Pages.DatasetCitation"></page>
+              </section>
+              <section class="ESRI.ArcGIS.Metadata.Editor.Sections.Metadata">
+                <page class="ESRI.ArcGIS.Metadata.Editor.Pages.MetadataDetails"></page>
+                <page class="ESRI.ArcGIS.Metadata.Editor.Pages.MetadataContacts"></page>
+              </section>
+              <section class="ESRI.ArcGIS.Metadata.Editor.Sections.Resource">		
+                <page class="ESRI.ArcGIS.Metadata.Editor.Pages.ResourceDetails"></page>
+                <page class="ESRI.ArcGIS.Metadata.Editor.Pages.Services"></page>
+                <page class="ESRI.ArcGIS.Metadata.Editor.Pages.ResourceExtent"></page>
+                <page class="ESRI.ArcGIS.Metadata.Editor.Pages.ResourcePoc"></page>
+                <page class="ESRI.ArcGIS.Metadata.Editor.Pages.ReferenceSystem"></page>
+                <page class="ESRI.ArcGIS.Metadata.Editor.Pages.LI_Lineage"></page>
+                <page class="ESRI.ArcGIS.Metadata.Editor.Pages.DistributionInfo"></page>		
+                <page class="ESRI.ArcGIS.Metadata.Editor.Pages.GeoprocessingHistory"></page>
+              </section>			
+            </forms>
+          </editor>
+        </metadataConfig>
+      </content>
+    </insertComponent>
+  </insertCategory>
+</categories>
+```
+
+In this case, the Config.daml file defines a custom metadata editor add-in, but it references the sections and pages in the metadata editor that are included with ArcGIS Pro instead of the equivalent sections and pages that are included in the metadata toolkit.
+
+
+## Update a stylesheet to display custom values
+
+32. Customize the appropriate metadata display stylesheet to recognize the custom code. In the <ArcGIS Installation Location>\Metadata\Stylesheets\ArcGIS_Imports folder, make a copy of the codelists.xslt file. Rename the copied file codelists_installed.xslt, for example; this preserves the original file installed by ArcGIS for Desktop in case it is needed at a later time. 
+33. Open the codelist.xslt file in Visual Studio. 
+34. In the codelist.xslt file, locate the XSLT template that determines how the codes associated with the MD_CoverageContentTypeCode are displayed. 
+
+```xml
+<xsl:template name="MD_CoverageContentTypeCode">
+  <xsl:param name="code" />
+  <xsl:choose>
+    <xsl:when test="$code = '001'"><res:idImg/></xsl:when>
+    <xsl:when test="$code = '002'"><res:idThematicClass/></xsl:when>
+    <xsl:when test="$code = '003'"><res:idPhysMeas/></xsl:when>
+    <xsl:otherwise><xsl:value-of select="$code"/></xsl:otherwise>
+  </xsl:choose>
+</xsl:template>
+```
+
+The code stored in the metadata is passed to the template using the code parameter. The xsl:choose statement determines which phrase will be displayed for each code that it knows about. If another code is stored in the metadata, the code itself is displayed. Another option must be added to display an appropriate phrase when the custom code occurs in the metadata. 
+
+35. Add another xsl:when statement to the template that associates the custom code with the phrase that appears in the metadata editor’s drop-down list.
+
+```xml
+<xsl:template name="MD_CoverageContentTypeCode">
+  <xsl:param name="code" />
+  <xsl:choose>
+    <xsl:when test="$code = '001'"><res:idImg/></xsl:when>
+    <xsl:when test="$code = '002'"><res:idThematicClass/></xsl:when>
+    <xsl:when test="$code = '003'"><res:idPhysMeas/></xsl:when>
+    <xsl:when test="$code = '101'">Predicted Surface</xsl:when>
+    <xsl:otherwise><xsl:value-of select="$code"/></xsl:otherwise>
+  </xsl:choose>
+</xsl:template>
+```
+
+36. Save the changes that have been made to the codelist.xslt file.
+37. In the ArcGIS for Desktop application you are using, click another tab and click the Description tab again. The updated XSLT stylesheet will now be used to display the custom codelist value.
+
+_IMAGE_
+
+This above set of customizations can be shared with other people by providing them with the CustomMetadataEditor.dll, the custom metadata style configuration file, and the custom codelist.xslt file, which must be installed correctly within the <ArcGIS Installation Location> folder. This is an appropriate solution if the codelist is fairly small, the drop-down list must only be modified once, and it is unlikely that the values will change again. 
+
 ## Requirements for custom XSLT stylesheets
 
 The ArcGIS metadata editor and the ArcGIS Pro metadata display are based on Microsoft .NET Framework, which only supports XSLT 1.0. Only XSLT 1.0 stylesheets can be used to display and transform an item's metadata. 
@@ -18,7 +111,7 @@ The capabilities of XSLT 1.0 are unable to address all requirements for displayi
 
 For example, HTML-style descriptions must be supported for publication to ArcGIS Online and ArcGIS Enterprise portals. When you provide an abstract for an item using the Item Description page’s Description element you can mark up your text using different font faces, add links, bullets, and so on. This content is stored in ArcGIS metadata as escaped HTML. Custom XSLT functions are used to decode the escaped HTML for display, and also to strip out the HTML markup before exporting the content to a standard metadata format. These custom functions are not available outside the ArcGIS Pro metadata editor and the ArcGIS Pro .NET SDK.
 
-## Components of ArcGIS Pro's XSLT stylesheets
+## Understanding ArcGIS Pro's XSLT stylesheets
 
 If you look at the ArcGISPro.xsl stylesheet in an XML editing application, you can see it imports several auxiliary XSLT stylesheets provided in the ProInstallLocation\Resources\Metadata\Stylesheets\ArcGIS_Imports folder. These stylesheets perform a variety of operations as described in the table below, including setting HTML styles for display, interpreting codelist values, and handling different sets of metadata elements. 
 
