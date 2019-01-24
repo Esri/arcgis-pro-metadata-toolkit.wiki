@@ -96,7 +96,7 @@ namespace CustomMetadataEditor1.Pages
 
     The way XAML forms typically work, if content isn’t provided when the page is used or if the content provided isn’t saved, the XML elements that were added by the XML fragment will remain saved in the document without any content. This is a problem for metadata documents, which have strict validation rules. The presence of an optional element can trigger validation rules that require additional information. Also, empty elements are considered errors when metadata is validated with an XML schema. A metadata XML document can’t include empty XML elements. Therefore, the ArcGIS Pro metadata editor always ensures that any empty XML elements are removed before the metadata is saved. 
 
-The XmlDataProvider resource illustrated below provides the XML fragment that will be added to the item's metadata to support the controls that will be added to the page. This XmlDataProvider must be added to the existing UserControl.Resources section for the custom page within the ResourceDictionary. The XmlDataProvider has the unique Key "CustomXmlRecord1". 
+    The XmlDataProvider resource illustrated below provides the XML fragment that will be added to the item's metadata to support the controls that will be added to the page. This XmlDataProvider must be added to the existing UserControl.Resources section for the custom page within the ResourceDictionary. The XmlDataProvider has the unique Key "CustomXmlRecord1". 
 
 ```xml
 <p:EditorPage … >
@@ -128,7 +128,7 @@ In this example, the custom metadata elements trackingPosition and trackingStatu
 
 Learn how to [customize the metadata display](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Customize-the-metadata-display)
 
-12. If any additional resources are required, add them to the page within the ResourceDictionary as well. Each resource must have a unique Key. This example provides another XmlDataProvider with a set of values that will appear in a custom drop-down list. The values are specified as XML data with the unique Key OrgStatusCodes. 
+12. Add any additional required resources within the ResourceDictionary. Each resource must have a unique Key. This example provides another XmlDataProvider with a set of values that will appear in a custom drop-down list. The values are specified as XML data with the unique Key OrgStatusCodes. 
 
 ```xml
 <p:EditorPage … >
@@ -187,9 +187,9 @@ Learn how to [customize the metadata display](https://github.com/ArcGIS/arcgis-p
 </Grid>
 ```
 
-15. Add string resources for the two controls that will be added to the custom page to edit the trackingPosition and trackingStatus metadata elements. On the Resources tab in the project’s properties, provide strings to label these controls with resource identifiers such as CUSTOM_TRK_POSITION and CUSTOM_TRK_STATUS. Use text such as "Tracking Position" and "Tracking Status", respectively.
+15. Add string resources for the two controls that will be added to the custom page to edit the trackingPosition and trackingStatus metadata elements. On the Resources tab in the Visual Studio project’s properties, provide strings to label these controls with identifiers such as CUSTOM_TRK_POSITION and CUSTOM_TRK_STATUS. Use text such as "Tracking Position" and "Tracking Status", respectively.
 
-_NOTE: At the present time, there is no way to display a ToolTip associated with a specific control in a central place like the ArcMap metadata editor did to provide help in providing the control's content._
+    _NOTE: At the present time, the ArcGIS Pro metadata editor does not have a central location to display ToolTip properties that provide guidance about the content to enter for a metadata element. Therefore, ToolTip properties will not be added in the following steps, and the associated string resources are not provided here._
 
 16. On the XAML page, controls that allow you to manipulate the metadata content will be added to the stack panel below the Label that provides the page title. 
 
@@ -219,7 +219,9 @@ _NOTE: At the present time, there is no way to display a ToolTip associated with
 
 17. Add a control that edits the trackingPosition element. A Label must be provided to identify the metadata element, along with a TextBox control that allows you to edit its content. These controls are grouped together using a dock panel, which is placed within the list box’s stack panel. 
 
-    Set the Label control’s Content attribute to use the CUSTOM_TRK_POSITION string resource. Set the controls to use the same style as other controls in the editor. Complete the binding to the metadata XML document by specifying the remainder of the XPath for the metadata element associated with the TextBox control. Set the TextBox control’s XPath to trackingPosition. Any text provided with this control will be stored in the metadata XML document in the following location: /metadata/myData/trackingPosition. 
+    Set the Label control’s Content attribute to use the CUSTOM_TRK_POSITION string resource. Set the controls to use the same style as other controls in the editor. 
+
+    Complete the binding to the metadata XML document by specifying the remainder of the XPath for the metadata element associated with the TextBox control. Set the TextBox control’s XPath to trackingPosition. Any text provided with this control will be stored in the metadata XML document in the following location: /metadata/myData/trackingPosition. 
 
 ```xml
 <StackPanel>
@@ -251,13 +253,13 @@ _NOTE: At the present time, there is no way to display a ToolTip associated with
 </StackPanel>
 ```
 
-18. Add controls to the list box’s stack panel to edit the trackingStatus element. A Label must be provided to identify the metadata element, along with a ComboBox control to edit its content. These controls are grouped together using a second dock panel.
+18. Add controls to the list box’s stack panel to edit the trackingStatus element. A Label must be provided to identify the metadata element, along with a ComboBox control to edit its content. These controls are grouped together using the same method described above.
 
     Set the Label control’s Content attribute to use the CUSTOM_TRK_STATUS string resource. Set the controls to use the same style as other controls in the editor.
 
     The values that will appear in the drop-down list were defined as a resource for this page in the XmlDataProvider with the Key OrgStatusCodes. To display these values in the list, set the ComboBox control’s ItemsSource property to use the resource with the OrgStatusCodes Key, and use its XPath property to select data from the status elements in that resource. The values in the XmlDataProvider's status elements will appear in the list.
 
-    Meanwhile, the ComboBox.SelectedValue binding determines where the selected value will be stored in the item’s metadata. Its XPath property specifies the remainder of the XPath that was started by the ListBox; when set to trackingStatus, the value selected in the ComboBox will be stored in the metadata XML document in the following location: /metadata/myData/trackingStatus. 
+    Meanwhile, the ComboBox.SelectedValue binding determines where the selected value will be stored in the item’s metadata. Its XPath property specifies the remainder of the XPath that was started by the ListBox; when set to trackingStatus, the value selected in the ComboBox will be stored in the metadata XML document in the following location: /metadata/myData/trackingStatus. Both the trackingPosition and trackingStatus elements will reside within the same myData element.
 
 ```xml
 <ListBox Style="{DynamicResource EditorNoScrollListBoxStyle}"
@@ -313,7 +315,8 @@ _NOTE: At the present time, there is no way to display a ToolTip associated with
 ```
 
 13. As described in [Build your first ArcGIS Pro metadata editor](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in), build the CustomMetadataEditor project. Make sure there are no errors that prevent the project from building successfully. An .esriAddinX file is created and automatically added to ArcGIS Pro. 
-    If you haven't selected the custom metadata editor's metadata style yet in ArcGIS Pro, click Settings on the Start Page. Click Options, and click the Metadata tab in the Options dialog box. Click the custom metadata style in the drop-down list, for example, CustomMetadataEditor1 Metadata Toolkit, then click OK
+
+    If you haven't selected the custom metadata editor's metadata style yet in ArcGIS Pro, start the application and click Settings on the Start Page. Click Options, and click the Metadata tab in the Options dialog box. Click the custom metadata style in the drop-down list, for example, CustomMetadataEditor1 Metadata Toolkit, then click OK
 
 14. Open a project, and open a Catalog view. Make sure the Details panel is open in the active Catalog view.
 15. Click Project in the Catalog view's Contents pane to see its metadata in the Details panel in the Catalog view.
