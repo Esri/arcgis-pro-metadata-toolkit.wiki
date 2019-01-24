@@ -16,7 +16,9 @@ If custom metadata content is added to the item's metadata using a custom metada
 
 ## Change the stylesheet used to display metadata
 
-To include only metadata editor pages that let you provide core metadata content as specified above, update the the Config.daml in the metadata toolkit by referencing only the installed metadata editor pages that are included in the above list, as illustrated below.
+As discussed in [Configuring a metadata style](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in#Configuring-a-metadata-style), you can change the XSLT stylesheet that is used to display metadata by updating the viewerXslt property in the Config.daml file. 
+
+For example, open the Visual Studio project created when you [built your first metadata editor add-in](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in). Update the Config.daml file to reference the XML.XSL stylesheet that is provided with ArcGIS Pro. This change is illustrated in the example below. 
 
 ```xml
 <categories>
@@ -27,29 +29,9 @@ To include only metadata editor pages that let you provide core metadata content
           <validationNamespaceURI>http://www.isotc211.org/2005/gmd</validationNamespaceURI>
           <validationSchemaURL>http://www.isotc211.org/schemas/2005/gmd/metadataEntity.xsd</validationSchemaURL>
           <tranformStyle>ISO19139</tranformStyle>
-          <viewerXslt>Metadata\Stylesheets\ArcGISProFull.xsl</viewerXslt>
+          <viewerXslt>Metadata\Stylesheets\XML.XSL</viewerXslt>
           <editor>
-            <forms>
-              <section class="ESRI.ArcGIS.Metadata.Editor.Sections.Overview">		
-                <page class="ESRI.ArcGIS.Metadata.Editor.Pages.ItemInfo"></page>		
-                <page class="ESRI.ArcGIS.Metadata.Editor.Pages.Keywords"></page>
-                <page class="ESRI.ArcGIS.Metadata.Editor.Pages.DatasetCitation"></page>
-              </section>
-              <section class="ESRI.ArcGIS.Metadata.Editor.Sections.Metadata">
-                <page class="ESRI.ArcGIS.Metadata.Editor.Pages.MetadataDetails"></page>
-                <page class="ESRI.ArcGIS.Metadata.Editor.Pages.MetadataContacts"></page>
-              </section>
-              <section class="ESRI.ArcGIS.Metadata.Editor.Sections.Resource">		
-                <page class="ESRI.ArcGIS.Metadata.Editor.Pages.ResourceDetails"></page>
-                <page class="ESRI.ArcGIS.Metadata.Editor.Pages.Services"></page>
-                <page class="ESRI.ArcGIS.Metadata.Editor.Pages.ResourceExtent"></page>
-                <page class="ESRI.ArcGIS.Metadata.Editor.Pages.ResourcePoc"></page>
-                <page class="ESRI.ArcGIS.Metadata.Editor.Pages.ReferenceSystem"></page>
-                <page class="ESRI.ArcGIS.Metadata.Editor.Pages.LI_Lineage"></page>
-                <page class="ESRI.ArcGIS.Metadata.Editor.Pages.DistributionInfo"></page>		
-                <page class="ESRI.ArcGIS.Metadata.Editor.Pages.GeoprocessingHistory"></page>
-              </section>			
-            </forms>
+            ...
           </editor>
         </metadataConfig>
       </content>
@@ -58,8 +40,11 @@ To include only metadata editor pages that let you provide core metadata content
 </categories>
 ```
 
-In this case, the Config.daml file defines a custom metadata editor add-in, but it references the sections and pages in the metadata editor that are included with ArcGIS Pro instead of the equivalent sections and pages that are included in the metadata toolkit.
+Build the CustomMetadataEditor project as described in [Build your first ArcGIS metadata editor add in](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in). An .esriAddinX file is created and automatically added to ArcGIS Pro.
 
+If you haven't selected the custom metadata editor's metadata style yet in ArcGIS Pro, start the application and click Settings on the Start Page. Click Options, and click the Metadata tab in the Options dialog box. Click the custom metadata style in the drop-down list, for example, CustomMetadataEditor1 Metadata Toolkit Editor, then click OK.
+
+![Display metadata as an XML document](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/gh-pages/images/custom_metadata_display_xml.png "Display metadata as an XML document")
 
 ## Update a stylesheet to display custom values
 
@@ -132,12 +117,18 @@ If you look at the ArcGISPro.xsl stylesheet in an XML editing application, you c
 | ArcGIS_Imports/ItemDescriptionPro.xslt | Places ArcGIS metadata elements associated with an item's concise description on the page in a specific order. Used by the ArcGISPro.xsl and ArcGISProFull.xsl stylesheets. |
 | ArcGIS_Imports/XML.XSLT | Provides templates that display the structure of an XML file as an HTML document. Includes CSS styles that are used only when displaying this content, and javascript that is used to expand and collapse sections of the XML document tree. Used by the XML.XSL stylesheet. | 
 
-## ArcGIS metadata stylesheets support localization
+### ArcGIS Pro metadata stylesheets support localization
 
-The stylesheets provided with ArcGIS for Desktop also support localization using standard software methods. To accomplish this, all headings and other default strings are derived from resource files. 
+The stylesheets provided with ArcGIS Pro support localization using standard software methods. To accomplish this, all headings and other default strings are derived from resource files. The resource strings are translated, and the translated resources are provided using language packs. 
+
+The stylesheets used to display metadata in ArcGIS Pro identify the resource string to use by specifying a resource string identifier using one of two methods:
+- &lt;res:idTags /&gt; - the ArcGIS Pro metadata editor substitutes the idTags resource string for the XSLT element.
+- &lt;xsl:value-of select="res:str('idCitation')"/&gt; - the ArcGIS Pro metadata editor returns the value of the idCitation resource string.
+
+In both cases the res namespace indicates the presence of a resource string identifier. The resource string is returned in the appropriate language for ArcGIS Pro, and the resource string is added to the HTML page. When the language of ArcGIS Pro is changed, these headings and default strings appear in the appropriate language, as pictured below. 
 
 _IMAGE_
 
-In the ItemDescription.xslt stylesheet, the Tags heading pictured in the above illustration is identified by the following resource string identifier: &lt;res:idTags /&gt;. The ArcGIS metadata editor substitutes the idTags resource string for this element in the metadata display. When the language of ArcGIS for Desktop is changed using the ArcGIS Administrator, these headings and default strings are displayed in the specified language. This capability is only available in ArcGIS software and not if the stylesheet is used in an external application.
+This capability is only available in ArcGIS Pro. It is not available if the stylesheet is used in an external application.
 
-These string resources can be translated using the same ArcGIS for Desktop localization mechanisms used in other parts of the software. An Esri distributor who wants to localize the text for this heading would translate the idTags string in the ArcGIS metadata editor’s XsltResources library. Localization resources are only available to Esri distributors; if they aren’t available to you, change this text in your custom metadata editor by replacing the resource string identifier in the XSLT stylesheet with the text you prefer to use instead. 
+If you customize the ArcGIS Pro stylesheets that are used to display metadata, any text that you add will remain in its original language even if other values in the metadata display change to another language. Keep this in mind when you decide how you customize the metadata display. 
