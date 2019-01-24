@@ -1,5 +1,11 @@
 One of the most common customizations that requires you to change a metadata editor page involves changing the values included in a drop-down list. The following steps walk you through the process of changing a drop-down list’s values on an existing page in the ArcGIS metadata editor. 
 
+**In this topic:**
+- [Understanding what page to change](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Change-the-values-in-a-list#Understanding-what-page-to-change)
+- [Update the metadata editor page](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Change-the-values-in-a-list#Update-the-metadata-editor-page)
+
+## Understanding what page to change
+
 In this example, the ArcGIS metadata editor’s Content page will be modified to add custom values to the Content Type drop-down list. The values that are currently included in the Content Type drop-down list are defined by ISO 19115 and are illustrated below. 
 
 !["Content Type dropdown list"](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/gh-pages/images/change_values_installed.png "Content Type dropdown list")
@@ -19,6 +25,8 @@ In turn, the ContentInformation.xaml page references the controls defined by the
 ![CoverageDescriptionBase Referenced](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/gh-pages/images/change_values_installed_referenced.png "CoverageDescriptionBase Referenced")
 
 To change the values in the Content Type drop-down list, the MD_CoverageDescriptionBase.xaml page must be modified. 
+
+## Update the metadata editor page
 
 1. Open the Visual Studio project created when you [built your first metadata editor add-in](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in). 
 2. In the Solution Explorer window, open the Pages folder and double-click the MD_CoverageDescriptionBase.xaml page to open it. 
