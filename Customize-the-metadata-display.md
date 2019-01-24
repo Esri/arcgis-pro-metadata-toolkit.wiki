@@ -2,11 +2,11 @@ The ArcGIS Pro metadata editor displays an item’s metadata using an XSLT 1.0 s
 
 The ArcGISProFull.xsl stylesheet is used by all other metadata styles provided with ArcGIS Pro, which are associated with different metadata standards. It displays the item description and complete ArcGIS metadata. Any other content that may be present in the item's metadata will not be displayed, including any custom metadata content and any FGDC CSDGM-formatted metadata content that remains after being upgraded to the ArcGIS format. 
 
-If ArcGIS Pro determines that an item's metadata document is not in the ArcGIS metadata format, the metadata content is contains will not be displayed. A message will appear identifying the format of metadata that it believes it found along with a link that will let you open the metadata document in a Web browser window. If the item is being accessed from an archive and it contains metadata created with an unsupported version of ArcGIS for Desktop or another application, a message will indicate if it is possible to upgrade the metadata content to the ArcGIS metadata format.
-
 A third XSLT stylesheet, XML.XSL, is also available, and is used only in specific circumstances. This stylesheet provides a representation of the metadata XML document in an HTML page.
 
-If you look at the ArcGIS Pro stylesheets in an XML editing application, you can see that they imports several auxiliary XSLT stylesheets stored in the <ArcGIS Pro Installation Location>\Resources\Metadata\Stylesheets\ArcGIS_Imports folder. These stylesheets perform a variety of operations as described in the table below, including setting HTML styles for display, interpreting codelist values, and handling different sets of metadata elements. The XSLT templates used for display are determined based on tests that assess the type of XML that is present. 
+If ArcGIS Pro determines that an item's metadata document is not in the ArcGIS metadata format, the metadata content is contains will not be displayed. A message will appear identifying the format of metadata that it believes it found along with a link that will let you open the metadata document in a Web browser window. If the item is being accessed from an archive and it contains metadata created with an unsupported version of ArcGIS for Desktop or another application, a message will indicate if it is possible to upgrade the metadata content to the ArcGIS metadata format.
+
+If custom metadata content is added to the item's metadata using a custom metadata editor, the metadata display will also have to be customized to display this content.
 
 ## Creating a custom XSLT stylesheet
 
@@ -20,7 +20,10 @@ For example, HTML-style descriptions must be supported for publication to ArcGIS
 
 An example of a custom metadata stylesheet is provided with this toolkit, XML.xsl. This stylesheet was created by copying ArcGIS.xsl. Instead of importing all of the auxiliary XSLT stylesheets, it only imports XML.xslt, which handles all aspects of displaying an XML document’s format. All the logic for determining the type of metadata display is removed. The XML structure in which metadata is made available to the ArcGIS metadata editor is always displayed. This view of metadata can be very useful, particularly when developing customizations. To use this stylesheet, store a copy of the XML.xsl file in the <ArcGIS Installation Location>\Metadata\Stylesheets folder. Then create a custom metadata style that uses this stylesheet for display. 
 
+If you look at the ArcGIS Pro stylesheets in an XML editing application, you can see that they imports several auxiliary XSLT stylesheets stored in the <ArcGIS Pro Installation Location>\Resources\Metadata\Stylesheets\ArcGIS_Imports folder. These stylesheets perform a variety of operations as described in the table below, including setting HTML styles for display, interpreting codelist values, and handling different sets of metadata elements. The XSLT templates used for display are determined based on tests that assess the type of XML that is present. 
+
 A list of all the XSLT 1.0 stylesheets provided with ArcGIS for Desktop and used to display metadata content is provided below.
+
 
 | XSLT File | Explanation |
 | ---- | ---- |
