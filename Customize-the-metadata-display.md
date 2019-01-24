@@ -9,10 +9,12 @@ If ArcGIS Pro determines that an item's metadata document is not in the ArcGIS m
 If custom metadata content is added to the item's metadata using a custom metadata editor, the metadata display will also have to be customized to display this content.
 
 **In this topic:**
-- [Author minimum mandatory FGDC CSDGM metadata content](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Change-the-pages-used-in-the-metadata-editor#Author-minimum-mandatory-FGDC-CSDGM-metadata-content)
-- [Author ISO 19115 content using core metadata concepts](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Change-the-pages-used-in-the-metadata-editor#Author-ISO-19115-content-using-core-metadata-concepts)
+- [Change the stylesheet used to display metadata](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Customize-the-metadata-display#Change-the-stylesheet-used-to-display-metadata)
+- [Update a stylesheet to display custom values](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Customize-the-metadata-display#Update-a-stylesheet-to-display-custom-values)
+- [Requirements for custom XSLT stylesheets](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Customize-the-metadata-display#Requirements-for-custom-XSLT-stylesheets)
+- [Understanding the XSLT stylesheets in ArcGIS Pro](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Customize-the-metadata-display#Understanding-the-XSLT-stylesheets-in-ArcGIS-Pro)
 
-## Update the metadata display
+## Change the stylesheet used to display metadata
 
 To include only metadata editor pages that let you provide core metadata content as specified above, update the the Config.daml in the metadata toolkit by referencing only the installed metadata editor pages that are included in the above list, as illustrated below.
 
@@ -111,7 +113,9 @@ The capabilities of XSLT 1.0 are unable to address all requirements for displayi
 
 For example, HTML-style descriptions must be supported for publication to ArcGIS Online and ArcGIS Enterprise portals. When you provide an abstract for an item using the Item Description page’s Description element you can mark up your text using different font faces, add links, bullets, and so on. This content is stored in ArcGIS metadata as escaped HTML. Custom XSLT functions are used to decode the escaped HTML for display, and also to strip out the HTML markup before exporting the content to a standard metadata format. These custom functions are not available outside the ArcGIS Pro metadata editor and the ArcGIS Pro .NET SDK.
 
-## Understanding ArcGIS Pro's XSLT stylesheets
+The stylesheets that were provided with ArcGIS Desktop 9.x for displaying metadata do not use W3C-compliant technology. They do not work in Microsoft .NET Framework; therefore, they do not work in ArcGIS Pro. They also do not work in current web browsers to display the contents of XML files. Also, the HTML pages produced by some of the stylesheets do not work in current web browsers. If you created a custom stylesheet to display metadata in an unsupported version of ArcGIS for Desktop, you must upgrade the format of that stylesheet to XSLT 1.0 before it can be used in ArcGIS Pro.
+
+## Understanding the XSLT stylesheets in ArcGIS Pro
 
 If you look at the ArcGISPro.xsl stylesheet in an XML editing application, you can see it imports several auxiliary XSLT stylesheets provided in the ProInstallLocation\Resources\Metadata\Stylesheets\ArcGIS_Imports folder. These stylesheets perform a variety of operations as described in the table below, including setting HTML styles for display, interpreting codelist values, and handling different sets of metadata elements. 
 
@@ -137,7 +141,3 @@ _IMAGE_
 In the ItemDescription.xslt stylesheet, the Tags heading pictured in the above illustration is identified by the following resource string identifier: &lt;res:idTags /&gt;. The ArcGIS metadata editor substitutes the idTags resource string for this element in the metadata display. When the language of ArcGIS for Desktop is changed using the ArcGIS Administrator, these headings and default strings are displayed in the specified language. This capability is only available in ArcGIS software and not if the stylesheet is used in an external application.
 
 These string resources can be translated using the same ArcGIS for Desktop localization mechanisms used in other parts of the software. An Esri distributor who wants to localize the text for this heading would translate the idTags string in the ArcGIS metadata editor’s XsltResources library. Localization resources are only available to Esri distributors; if they aren’t available to you, change this text in your custom metadata editor by replacing the resource string identifier in the XSLT stylesheet with the text you prefer to use instead. 
-
-## Stylesheets created for ArcGIS Desktop 9.x
-
-The stylesheets that were provided with ArcGIS Desktop 9.3.1 for displaying metadata do not use W3C-compliant technology. They do not work in Microsoft .NET Framework; therefore, they do not work in ArcGIS 10.x. The 9.3.1 stylesheets do not work in current web browsers to display the contents of XML files. Also, the HTML pages produced by some of the stylesheets do not work in current web browsers. If you created a custom stylesheet to display metadata in ArcGIS Desktop 9.3.1, you must upgrade the format of that stylesheet to XSLT 1.0 before it can be used in ArcGIS 10.x.
