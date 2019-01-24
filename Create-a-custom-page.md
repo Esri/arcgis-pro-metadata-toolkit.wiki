@@ -302,7 +302,7 @@ Learn how to [customize the metadata display](https://github.com/ArcGIS/arcgis-p
 </ListBox>
 ```
 
-12. Open the Config.daml page. By default, as described in [Build your first ArcGIS Pro metadata editor](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in), the custom metadata editor will include all pages required to create metadata that complies with the ISO 19115/19139 metadata standards. All pages in the custom editor will be derived from the custom metadata editor add-in. 
+19. Open the Config.daml page. By default, as described in [Build your first ArcGIS Pro metadata editor](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in), the custom metadata editor will include all pages required to create metadata that complies with the ISO 19115/19139 metadata standards. All pages in the custom editor will be derived from the custom metadata editor add-in. 
 
     An entry is already present in the custom metadata editor's configuration for the custom page. It is included at the bottom of the Overview section following the TODO comment:
 
@@ -314,21 +314,21 @@ Learn how to [customize the metadata display](https://github.com/ArcGIS/arcgis-p
 </page>
 ```
 
-13. As described in [Build your first ArcGIS Pro metadata editor](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in), build the CustomMetadataEditor project. Make sure there are no errors that prevent the project from building successfully. An .esriAddinX file is created and automatically added to ArcGIS Pro. 
+29. As described in [Build your first ArcGIS Pro metadata editor](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in), build the CustomMetadataEditor project. Make sure there are no errors that prevent the project from building successfully. An .esriAddinX file is created and automatically added to ArcGIS Pro. 
 
-    If you haven't selected the custom metadata editor's metadata style yet in ArcGIS Pro, start the application and click Settings on the Start Page. Click Options, and click the Metadata tab in the Options dialog box. Click the custom metadata style in the drop-down list, for example, CustomMetadataEditor1 Metadata Toolkit, then click OK
+    If you haven't selected the custom metadata editor's metadata style yet in ArcGIS Pro, start the application and click Settings on the Start Page. Click Options, and click the Metadata tab in the Options dialog box. Click the custom metadata style in the drop-down list, for example, CustomMetadataEditor1 Metadata Toolkit, then click OK.
 
-14. Open a project, and open a Catalog view. Make sure the Details panel is open in the active Catalog view.
-15. Click Project in the Catalog view's Contents pane to see its metadata in the Details panel in the Catalog view.
-16. On the Catalog tab on the ribbon, in the Metadata group, click Edit. The Metadata view opens. All pages typically associated with the ISO 19139 metadata style are present in the editor; however, these pages are all derived from the ArcGIS Pro metadata toolkit.
-17. In the Overview section, click the Process Tracking page. 
-18. Type a value into the Tracking Position text box.
-19. Click the Tracking Status drop-down list. Select a value in this list. 
+21. Open a project, and open a Catalog view. Make sure the Details panel is open in the active Catalog view.
+22. Click Project in the Catalog view's Contents pane to see its metadata in the Details panel in the Catalog view.
+23. On the Catalog tab on the ribbon, in the Metadata group, click Edit. The Metadata view opens. All pages typically associated with the ISO 19139 metadata style are present in the editor; however, these pages are all derived from the ArcGIS Pro metadata toolkit.
+24. In the Overview section, click the Process Tracking page. 
+25. Type a value into the Tracking Position text box.
+26. Click the Tracking Status drop-down list. Select a value in this list. 
 
 _IMAGE_
 
-20. On the Metadata tab on the ribbon, in the Manage Metadata group, click Save. Close the Metadata view.
-21. The Contents view will be active again. Click Project in the Contents pane to see the project's metadata. Scroll down to find the custom Content Type value that was entered.
+27. On the Metadata tab on the ribbon, in the Manage Metadata group, click Save. Close the Metadata view.
+28. The Contents view will be active again. Click Project in the Contents pane to see the project's metadata. Scroll down to find the custom Content Type value that was entered.
 
 If you examine the XML structure of the item’s metadata, you can see that the following custom content is now included in the document alongside the rest of the ArcGIS metadata content.
 
