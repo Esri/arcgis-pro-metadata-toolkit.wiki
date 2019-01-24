@@ -253,11 +253,11 @@ _NOTE: At the present time, there is no way to display a ToolTip associated with
 
 18. Add controls to the list box’s stack panel to edit the trackingStatus element. A Label must be provided to identify the metadata element, along with a ComboBox control to edit its content. These controls are grouped together using a second dock panel.
 
-Set the Label control’s Content attribute to use the CUSTOM_TRK_STATUS string resource. Set the controls to use the same style as other controls in the editor.
+    Set the Label control’s Content attribute to use the CUSTOM_TRK_STATUS string resource. Set the controls to use the same style as other controls in the editor.
 
-The values that will appear in the drop-down list were defined as a resource for this page in the XmlDataProvider with the Key OrgStatusCodes. To display these values in the list, set the ComboBox control’s ItemsSource property to use the resource with the OrgStatusCodes Key, and use its XPath property to select data from the status elements in that resource. The values in the XmlDataProvider's status elements will appear in the list.
+    The values that will appear in the drop-down list were defined as a resource for this page in the XmlDataProvider with the Key OrgStatusCodes. To display these values in the list, set the ComboBox control’s ItemsSource property to use the resource with the OrgStatusCodes Key, and use its XPath property to select data from the status elements in that resource. The values in the XmlDataProvider's status elements will appear in the list.
 
-Meanwhile, the ComboBox.SelectedValue binding determines where the selected value will be stored in the item’s metadata. Its XPath property specifies the remainder of the XPath that was started by the ListBox; when set to trackingStatus, the value selected in the ComboBox will be stored in the metadata XML document in the following location: /metadata/myData/trackingStatus. 
+    Meanwhile, the ComboBox.SelectedValue binding determines where the selected value will be stored in the item’s metadata. Its XPath property specifies the remainder of the XPath that was started by the ListBox; when set to trackingStatus, the value selected in the ComboBox will be stored in the metadata XML document in the following location: /metadata/myData/trackingStatus. 
 
 ```xml
 <ListBox Style="{DynamicResource EditorNoScrollListBoxStyle}"
