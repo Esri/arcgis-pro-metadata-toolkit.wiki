@@ -35,7 +35,7 @@ namespace CustomMetadataEditor1.Pages
 
 ![Custom String Resources](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/gh-pages/images/custom_page_string_resources.png "Custom String Resources")
 
-8. In the CustomPage.xaml.cs file, define the page’s SidebarLabel property; it will return the string for the page’s entry in the Metadata editor view’s Contents pane. This property will reference the CUSTOM_PANE_NAME string resource that was just added to the project by specifying Properties.Resources.CUSTOM_PANE_NAME. 
+8. In the CustomPage.xaml.cs file, define the page’s SidebarLabel property; it will return the string for the page’s entry in the Metadata editor view’s Contents pane. This property will reference the CUSTOM_PAGE_NAME string resource that was just added to the project by specifying Properties.Resources.CUSTOM_PAGE_NAME. 
 
 ```csharp
 namespace CustomMetadataEditor1.Pages
