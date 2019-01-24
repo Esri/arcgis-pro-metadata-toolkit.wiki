@@ -1,4 +1,4 @@
-The following instructions outline how you would create a custom metadata editor page from scratch.
+The following instructions outline how you would create a custom metadata editor page that begins mostly blank.
 
 1. Open the Visual Studio project created when you [built your first metadata editor add-in](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in). 
 2. In the Solution Explorer window, open the Pages folder and double-click CustomPage.xaml page to open it.
@@ -128,36 +128,38 @@ In this example, the custom metadata elements trackingPosition and trackingStatu
 
 Learn how to [customize the metadata display](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Customize-the-metadata-display)
 
-12. If any additional resources are required, add them to the page within the ResourceDictionary. Each resource must have a unique Key. This example provides another XmlDataProvider with a set of values that will appear in a custom drop-down list. The values are specified as XML data with the Key OrgStatusCodes. 
+12. If any additional resources are required, add them to the page within the ResourceDictionary as well. Each resource must have a unique Key. This example provides another XmlDataProvider with a set of values that will appear in a custom drop-down list. The values are specified as XML data with the unique Key OrgStatusCodes. 
 
 ```xml
 <p:EditorPage … >
   <UserControl.Resources>
-    <XmlDataProvider x:Key="CustomXmlRecord1" XPath="/"
-                     IsAsynchronous= "False"
-                     IsInitialLoadEnabled= "True">
-      …
-    </XmlDataProvider>
-    <XmlDataProvider x:Key="OrgStatusCodes" XPath="/"
-                     IsAsynchronous= "False"
-                     IsInitialLoadEnabled= "True">
-      <x:XData>
-        <ANY xmlns="">
-          <statuscodes>
-            <status>editing</status>
-            <status>complete</status>
-            <status>reviewed</status>
-            <status>published</status>
-            <status>rejected</status>
-          </statuscodes>
-        </ANY>
-      </x:XData>
-    </XmlDataProvider>
+    <ResourceDictionary>
+      <XmlDataProvider x:Key="CustomXmlRecord1" XPath="/"
+                       IsAsynchronous= "False"
+                       IsInitialLoadEnabled= "True">
+        …
+      </XmlDataProvider>
+      <XmlDataProvider x:Key="OrgStatusCodes" XPath="/"
+                       IsAsynchronous= "False"
+                       IsInitialLoadEnabled= "True">
+        <x:XData>
+          <ANY xmlns="">
+            <statuscodes>
+              <status>editing</status>
+              <status>complete</status>
+              <status>reviewed</status>
+              <status>published</status>
+              <status>rejected</status>
+            </statuscodes>
+          </ANY>
+        </x:XData>
+      </XmlDataProvider>
+    </ResourceDictionary>
   </UserControl.Resources>
 </p:EditorPage>
 ```
 
-13. Controls on the page are positioned using a stack panel within a top-level grid. Place these on the page following its resources. A page that has an entry in the table of contents should use the style "EditorFrontPageStyle". 
+13. Controls on the page are positioned using a stack panel within a top-level grid. Place these on the page following its resources. A page that has an entry in the table of contents should use the Grid style "EditorFrontPageStyle". 
 
 ```xml
 <p:EditorPage>
@@ -172,7 +174,7 @@ Learn how to [customize the metadata display](https://github.com/ArcGIS/arcgis-p
 </p:EditorPage>
 ```
 
-24. The first control on the page is always the page title, which is the first child of the stack panel. The page title is displayed using a Label control that has the style EditorPageTitle. The Label control’s Content attribute specifies its text; identify the LABEL_TITLE string resource by typing r:Resources.LABEL_TITLE. When the namespaces were defined for this XAML page, xmlns:r was set appropriately to allow you to access the project’s properties.
+14. The first control on the page is always the page title, which is the first child of the stack panel. The page title is displayed using a Label control with the style EditorPageTitle. The Label control’s Content attribute specifies its text; identify the CUSTOM_PAGE_TITLE string resource provided in step 7 by typing r:Resources.CUSTOM_PAGE_TITLE. When the namespaces were defined for this XAML page, xmlns:r was set appropriately to allow you to access the project’s properties.
 
 ```xml
 <Grid Style="{DynamicResource EditorFrontPageStyle}">
@@ -185,39 +187,39 @@ Learn how to [customize the metadata display](https://github.com/ArcGIS/arcgis-p
 </Grid>
 ```
 
-25. Add string resources for the two controls that will be added to the custom page to edit the trackingPosition and trackingStatus metadata elements. On the Resources tab in the project’s properties, provide strings to label these controls with resource identifiers such as LABEL_POSITION and LABEL_STATUS. ToolTip strings are also needed for these controls to describe the content that should be provided in each case. For example, add strings with the resource identifiers, LABEL_POSITION_TIP and LABEL_STATUS_TIP. Sample text for these strings is illustrated below.
+15. Add string resources for the two controls that will be added to the custom page to edit the trackingPosition and trackingStatus metadata elements. On the Resources tab in the project’s properties, provide strings to label these controls with resource identifiers such as CUSTOM_TRK_POSITION and CUSTOM_TRK_STATUS. Use text such as "Tracking Position" and "Tracking Status", respectively.
 
-_IMAGE_
+_NOTE: At the present time, there is no way to display a ToolTip associated with a specific control in a central place like the ArcMap metadata editor did to provide help in providing the control's content._
 
-26. On the XAML page, prepare to add controls that allow you to manipulate the metadata content. These will be added to the stack panel below the Label that provides the page title. 
+16. On the XAML page, controls that allow you to manipulate the metadata content will be added to the stack panel below the Label that provides the page title. 
 
-Because more than one control will be used to edit a set of metadata elements that begin with the same XPath, these controls should be organized and positioned on the page within a list box. The ListBox control identifies the base XPath from which its controls will operate: /metadata/myData. Because there are multiple controls in the group, add a stack panel inside the ListBox as illustrated below. 
+    Because more than one control will be used to edit a set of metadata elements that begin with the same XPath, and those values should be placed in the same group in the item's metadata, these controls should be organized and positioned on the page within a list box. The ListBox control identifies the base XPath from which its controls will operate: /metadata/myData. Because there are multiple controls in the group, add a stack panel inside the ListBox as illustrated below. 
 
 ```xml
-<StackPanel>
-  <!-- page title -->
-  <Label Style="{DynamicResource EditorPageTitle}"
-         Content="{x:Static r:Resources.LABEL_TITLE}"/>
+<Grid Style="{DynamicResource EditorFrontPageStyle}">
+  <StackPanel>
+    <!-- page title -->
+    <Label Style="{DynamicResource EditorPageTitle}"
+           Content="{x:Static r:Resources.LABEL_TITLE}"/>
 
-  <!-- custom metadata elements -->
-  <ListBox Style="{DynamicResource EditorNoScrollListBoxStyle}"
-           ItemsSource="{Binding XPath=/metadata/myData}">
-    <ListBox.ItemTemplate>
-      <DataTemplate>
-        <StackPanel>
+    <!-- custom metadata elements -->
+    <ListBox Style="{DynamicResource EditorNoScrollListBoxStyle}"
+             ItemsSource="{Binding XPath=/metadata/myData}">
+      <ListBox.ItemTemplate>
+        <DataTemplate>
+          <StackPanel>
           
-        </StackPanel>
-      </DataTemplate>
-    </ListBox.ItemTemplate >
-  </ListBox>
-</StackPanel>
+          </StackPanel>
+        </DataTemplate>
+      </ListBox.ItemTemplate >
+    </ListBox>
+  </StackPanel>
+</Grid>
 ```
 
-27. Add a control that edits the trackingPosition element. A Label must be provided to identify the metadata element, along with a TextBox control that allows you to edit its content. These controls are grouped together using a dock panel, which is placed within the list box’s stack panel. 
+17. Add a control that edits the trackingPosition element. A Label must be provided to identify the metadata element, along with a TextBox control that allows you to edit its content. These controls are grouped together using a dock panel, which is placed within the list box’s stack panel. 
 
-Set the Label control’s Content attribute to use the LABEL_POSITION string resource. Set the TextBox control’s ToolTip attribute to use the LABEL_POSITION_TIP string resource. When using the ArcGIS metadata editor, if you hover over the text box, its ToolTip string will appear in the Help panel at the bottom of the editor. Set the controls to use the same style as other controls in the editor.
-
-Complete the binding to the metadata XML document by specifying the remainder of the XPath for the metadata element associated with the TextBox control. Set the TextBox control’s XPath to trackingPosition. Any text provided with this control will be stored in the metadata XML document in the following location: /metadata/myData/trackingPosition. 
+    Set the Label control’s Content attribute to use the CUSTOM_TRK_POSITION string resource. Set the controls to use the same style as other controls in the editor. Complete the binding to the metadata XML document by specifying the remainder of the XPath for the metadata element associated with the TextBox control. Set the TextBox control’s XPath to trackingPosition. Any text provided with this control will be stored in the metadata XML document in the following location: /metadata/myData/trackingPosition. 
 
 ```xml
 <StackPanel>
@@ -249,11 +251,11 @@ Complete the binding to the metadata XML document by specifying the remainder of
 </StackPanel>
 ```
 
-28. Add controls to the list box’s stack panel to edit the trackingStatus element. A Label must be provided to identify the metadata element, along with a ComboBox control to edit its content. These controls are grouped together using a second dock panel.
+18. Add controls to the list box’s stack panel to edit the trackingStatus element. A Label must be provided to identify the metadata element, along with a ComboBox control to edit its content. These controls are grouped together using a second dock panel.
 
-Set the Label control’s Content attribute to use the LABEL_STATUS string resource. Set the ComboBox control’s ToolTip attribute to use the LABEL_STATUS_TIP string resource. Set the controls to use the same style as other controls in the editor.
+Set the Label control’s Content attribute to use the CUSTOM_TRK_STATUS string resource. Set the controls to use the same style as other controls in the editor.
 
-The values that will appear in the drop-down list were defined as a resource for this page in the XmlDataProvider with the Key OrgStatusCodes. To display these values in the list, set the ComboBox control’s ItemsSource property to use the resource with the OrgStatusCodes Key, and use its XPath property to select data from the status elements in that resource. The values that will appear in the list are the values stored in the status XML elements.
+The values that will appear in the drop-down list were defined as a resource for this page in the XmlDataProvider with the Key OrgStatusCodes. To display these values in the list, set the ComboBox control’s ItemsSource property to use the resource with the OrgStatusCodes Key, and use its XPath property to select data from the status elements in that resource. The values in the XmlDataProvider's status elements will appear in the list.
 
 Meanwhile, the ComboBox.SelectedValue binding determines where the selected value will be stored in the item’s metadata. Its XPath property specifies the remainder of the XPath that was started by the ListBox; when set to trackingStatus, the value selected in the ComboBox will be stored in the metadata XML document in the following location: /metadata/myData/trackingStatus. 
 
