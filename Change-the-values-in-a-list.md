@@ -211,54 +211,13 @@ The custom value stored in the metadata, "101", is displayed in the item's metad
 
 Learn how to [Customize the metadata display](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Customize-the-metadata-display)
 
-32. Customize the appropriate metadata display stylesheet to recognize the custom code. In the <ArcGIS Installation Location>\Metadata\Stylesheets\ArcGIS_Imports folder, make a copy of the codelists.xslt file. Rename the copied file codelists_installed.xslt, for example; this preserves the original file installed by ArcGIS for Desktop in case it is needed at a later time. 
-33. Open the codelist.xslt file in Visual Studio. 
-34. In the codelist.xslt file, locate the XSLT template that determines how the codes associated with the MD_CoverageContentTypeCode are displayed. 
-
-```xml
-<xsl:template name="MD_CoverageContentTypeCode">
-  <xsl:param name="code" />
-  <xsl:choose>
-    <xsl:when test="$code = '001'"><res:idImg/></xsl:when>
-    <xsl:when test="$code = '002'"><res:idThematicClass/></xsl:when>
-    <xsl:when test="$code = '003'"><res:idPhysMeas/></xsl:when>
-    <xsl:otherwise><xsl:value-of select="$code"/></xsl:otherwise>
-  </xsl:choose>
-</xsl:template>
-```
-
-The code stored in the metadata is passed to the template using the code parameter. The xsl:choose statement determines which phrase will be displayed for each code that it knows about. If another code is stored in the metadata, the code itself is displayed. Another option must be added to display an appropriate phrase when the custom code occurs in the metadata. 
-
-35. Add another xsl:when statement to the template that associates the custom code with the phrase that appears in the metadata editor’s drop-down list.
-
-```xml
-<xsl:template name="MD_CoverageContentTypeCode">
-  <xsl:param name="code" />
-  <xsl:choose>
-    <xsl:when test="$code = '001'"><res:idImg/></xsl:when>
-    <xsl:when test="$code = '002'"><res:idThematicClass/></xsl:when>
-    <xsl:when test="$code = '003'"><res:idPhysMeas/></xsl:when>
-    <xsl:when test="$code = '101'">Predicted Surface</xsl:when>
-    <xsl:otherwise><xsl:value-of select="$code"/></xsl:otherwise>
-  </xsl:choose>
-</xsl:template>
-```
-
-36. Save the changes that have been made to the codelist.xslt file.
-37. In the ArcGIS for Desktop application you are using, click another tab and click the Description tab again. The updated XSLT stylesheet will now be used to display the custom codelist value.
-
-_IMAGE_
-
-This above set of customizations can be shared with other people by providing them with the CustomMetadataEditor.dll, the custom metadata style configuration file, and the custom codelist.xslt file, which must be installed correctly within the <ArcGIS Installation Location> folder. This is an appropriate solution if the codelist is fairly small, the drop-down list must only be modified once, and it is unlikely that the values will change again. 
+## Reference an external XML file that defines codelist values
 
 If someone else has determined what the codelist customizations should be and the changes are more extensive than those described in this example, you can configure the XmlDataProvider to reference an external XML file that defines the codelist values without having to copy the entire codelist into the XAML page. This helps the programmer focus on changes to the page without being inundated by XML data. The next set of steps will illustrate how to make this change. 
 
-38. Stop any ArcGIS for Desktop applications that are running.
 39. In Visual Studio, right-click the CustomMetadataEditor project, point to Add, then click New Folder. Give the new folder an appropriate name, such as Codelists.
 
 _IMAGE_
-
-## Reference an external XML file that defines codelist value
 
 40. In Windows Explorer, browse to the Toolkit’s Examples\custom metadata editor codelists folder. Copy the Codelists_ArcGIS.xml file. Paste it into the CustomMetadataEditor project’s Codelists folder.
 41. In Visual Studio, right-click the Codelists folder, point to Add, then click Existing Item. The Add Existing Item dialog box appears.
