@@ -200,7 +200,7 @@ Learn how to [customize the metadata display](https://github.com/ArcGIS/arcgis-p
   <StackPanel>
     <!-- page title -->
     <Label Style="{DynamicResource EditorPageTitle}"
-           Content="{x:Static r:Resources.LABEL_TITLE}"/>
+           Content="{x:Static r:Resources.CUSTOM_PAGE_TITLE}"/>
 
     <!-- custom metadata elements -->
     <ListBox Style="{DynamicResource EditorNoScrollListBoxStyle}"
@@ -227,7 +227,7 @@ Learn how to [customize the metadata display](https://github.com/ArcGIS/arcgis-p
 <StackPanel>
   <!-- page title -->
   <Label Style="{DynamicResource EditorPageTitle}"
-         Content="{x:Static r:Resources.LABEL_TITLE}"/>
+         Content="{x:Static r:Resources.CUSTOM_PAGE_TITLE}"/>
 
   <!-- custom metadata elements -->
   <ListBox Style="{DynamicResource EditorNoScrollListBoxStyle}"
