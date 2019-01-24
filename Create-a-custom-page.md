@@ -2,9 +2,9 @@ The following instructions outline how you would create a custom metadata editor
 
 1. Open the Visual Studio project created when you [built your first metadata editor add-in](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in). 
 2. In the Solution Explorer window, open the Pages folder and double-click CustomPage.xaml page to open it.
-3. Expand the CustomPage in the Solution Explorer window, then open the CustomPage.xaml.cs file containing the C# code associated with the new page as well. 
+3. Expand the CustomPage.xaml entry in the Solution Explorer window, then double-click CustomPage.xaml.cs to open the file containing the C# code associated with the custom page as well. 
 
-    At the bottom of the list of declarations, lines are already present referencing the ArcGIS Pro metadata editor's namespaces, using ArcGIS.Desktop.Metadata and using ArcGIS.Desktop.Metadata.Editor.Pages.
+    At the bottom of the list of declarations, lines are already present referencing the ArcGIS Pro metadata editor's namespaces:
 
 ```csharp
 using ArcGIS.Desktop.Metadata;
@@ -14,7 +14,7 @@ using ArcGIS.Desktop.Metadata.Editor.Pages;
 4. The custom page is already set up to inherit from the EditorPage class in the ArcGIS Pro Metadata.Editor assembly by using the public partial class declaration of EditorPage. 
 
 ```csharp
-namespace CustomMetadataEditor1
+namespace CustomMetadataEditor1.Pages
 {
   /// <summary>
   /// Interaction logic for CustomPage.xaml
@@ -38,7 +38,7 @@ namespace CustomMetadataEditor1
 8. In the CustomPage.xaml.cs file, define the page’s SidebarLabel property; it will return the string for the page’s entry in the Metadata editor view’s Contents pane. This property will reference the CUSTOM_PANE_NAME string resource that was just added to the project by specifying Properties.Resources.CUSTOM_PANE_NAME. 
 
 ```csharp
-namespace CustomMetadataEditor1
+namespace CustomMetadataEditor1.Pages
 {
   internal class CustomPageLabel : ISidebarLabel
   {
@@ -72,7 +72,7 @@ namespace CustomMetadataEditor1
 
 9. Save your changes, and close the CustomPage.xaml.cs file.
 10. In the open CustomPage.xaml file, maximize the XAML pane associated with this page.
-    This custom page has a root element that declares the control to be an EditorPage, with the appropriate namespaces and event handlers as illustrated below. Any ArcGIS Pro metadata editor namespaces must include its assembly. If a control provided by the WPF Toolkit is used on a page, the appropriate namespace must also be provided. All contents in this file are case-sensitive. When declaring the page’s class and its properties, make sure the namespace matches the assembly namespace and the class name matches the class name as declared in the CustomPage.xaml.cs file.
+    This custom page has a root element that declares the control to be an EditorPage, with the appropriate namespaces and event handlers as illustrated below. Any ArcGIS Pro namespaces must include their assembly. If a control provided by the WPF Toolkit is used on a page, the appropriate namespace for that control must also be provided. All contents in this file are case-sensitive. When declaring the page’s class and its properties, make sure the namespace matches the assembly namespace and the class name matches the class name as declared in the CustomPage.xaml.cs file.
     To the end of the declarations, add the following: Loaded="FillXml". The final declarations are illustrated below.
 
 ```xml
@@ -82,7 +82,7 @@ namespace CustomMetadataEditor1
      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
      xmlns:local="clr-namespace:CustomMetadataEditor1.Pages"
-     xmlns:r="clr-namespace:CustomPageNS.Properties" 
+     xmlns:r="clr-namespace:CustomMetadataEditor1.Properties" 
      xmlns:p="clr-namespace:ArcGIS.Desktop.Metadata.Editor.Pages;assembly=ArcGIS.Desktop.Metadata"
      xmlns:extensions="clr-namespace:ArcGIS.Desktop.Extensions;assembly=ArcGIS.Desktop.Extensions"
      mc:Ignorable="d"
@@ -131,7 +131,7 @@ Learn how to [customize the metadata display](https://github.com/ArcGIS/arcgis-p
 12. If any additional resources are required, add them to the page within the ResourceDictionary. Each resource must have a unique Key. This example provides another XmlDataProvider with a set of values that will appear in a custom drop-down list. The values are specified as XML data with the Key OrgStatusCodes. 
 
 ```xml
-<pages:EditorPage … >
+<p:EditorPage … >
   <UserControl.Resources>
     <XmlDataProvider x:Key="CustomXmlRecord1" XPath="/"
                      IsAsynchronous= "False"
@@ -154,7 +154,7 @@ Learn how to [customize the metadata display](https://github.com/ArcGIS/arcgis-p
       </x:XData>
     </XmlDataProvider>
   </UserControl.Resources>
-</pages:EditorPage>
+</p:EditorPage>
 ```
 
 13. Controls on the page are positioned using a stack panel within a top-level grid. Place these on the page following its resources. A page that has an entry in the table of contents should use the style "EditorFrontPageStyle". 
@@ -179,7 +179,7 @@ Learn how to [customize the metadata display](https://github.com/ArcGIS/arcgis-p
   <StackPanel>
     <!-- page title -->
     <Label Style="{DynamicResource EditorPageTitle}"
-            Content="{x:Static r:Resources.LABEL_TITLE}"/>
+            Content="{x:Static r:Resources.CUSTOM_PAGE_TITLE}"/>
     …
   </StackPanel>
 </Grid>
@@ -201,7 +201,7 @@ Because more than one control will be used to edit a set of metadata elements th
 
   <!-- custom metadata elements -->
   <ListBox Style="{DynamicResource EditorNoScrollListBoxStyle}"
-            ItemsSource="{Binding XPath=/metadata/myData}">
+           ItemsSource="{Binding XPath=/metadata/myData}">
     <ListBox.ItemTemplate>
       <DataTemplate>
         <StackPanel>
@@ -234,13 +234,12 @@ Complete the binding to the metadata XML document by specifying the remainder of
           
           <!-- tracking position -->
           <DockPanel LastChildFill="True"
-                      HorizontalAlignment="Stretch">
+                     HorizontalAlignment="Stretch">
             <Label DockPanel.Dock="Left"
-                    Style="{DynamicResource EditorHLabelNoIdentStyle}"
-                    Content="{x:Static r:Resources.LABEL_POSITION}"/>
-            <TextBox ToolTip="{x:Static r:Resources.LABEL_POSITION_TIP}"
-                    Style="{DynamicResource EditorTextBoxStyle}"
-                    Text="{Binding XPath=trackingPosition, Mode=TwoWay}"/>
+                   Style="{DynamicResource EditorHLabelNoIdentStyle}"
+                   Content="{x:Static r:Resources.CUSTOM_TRK_POSITION}"/>
+            <TextBox Style="{DynamicResource EditorTextBoxStyle}"
+                     Text="{Binding XPath=trackingPosition, Mode=TwoWay}"/>
           </DockPanel>
 
         </StackPanel>
@@ -267,26 +266,24 @@ Meanwhile, the ComboBox.SelectedValue binding determines where the selected valu
           
         <!-- tracking position -->
         <DockPanel LastChildFill="True"
-                    HorizontalAlignment="Stretch">
+                   HorizontalAlignment="Stretch">
           …
         </DockPanel>
 
         <!-- tracking status -->
         <DockPanel LastChildFill="True"
-                    HorizontalAlignment="Stretch">
+                   HorizontalAlignment="Stretch">
           <Label DockPanel.Dock="Left"
                   Style="{DynamicResource EditorHLabelNoIdentStyle}"
-                  	 Content="{x:Static r:Resources.LABEL_STATUS}"/>
+                  Content="{x:Static r:Resources.CUSTOM_TRK_STATUS}"/>
 
-          <ComboBox ToolTip="{x:Static r:Resources.LABEL_STATUS_TIP}"
-                     Loaded="PostProcessComboBoxValues" 
-                     SelectionChanged="ComboBoxSyncSelectionChanged" 
-                     Style="{DynamicResource EditorHComboBoxStyle}" 
-                     IsEditable="False" 
-                     ItemsSource="{Binding Source={StaticResource 
-                            OrgStatusCodes}, XPath=//status}" 
-                     DisplayMemberPath="." 
-                     SelectedValuePath=".">
+          <ComboBox Loaded="PostProcessComboBoxValues" 
+                    SelectionChanged="ComboBoxSyncSelectionChanged" 
+                    Style="{DynamicResource EditorHComboBoxStyle}" 
+                    IsEditable="False" 
+                    ItemsSource="{Binding Source={StaticResource OrgStatusCodes}, XPath=//status}" 
+                    DisplayMemberPath="." 
+                    SelectedValuePath=".">
 
             <ComboBox.SelectedValue>
               <Binding XPath="trackingStatus" Mode="TwoWay"/>
@@ -303,7 +300,7 @@ Meanwhile, the ComboBox.SelectedValue binding determines where the selected valu
 
 12. Open the Config.daml page. By default, as described in [Build your first ArcGIS Pro metadata editor](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in), the custom metadata editor will include all pages required to create metadata that complies with the ISO 19115/19139 metadata standards. All pages in the custom editor will be derived from the custom metadata editor add-in. 
 
-    An entry is already present in the custom metadata editor's configuration for the custom page. It is included at the bottom of the Overview section following the comment:
+    An entry is already present in the custom metadata editor's configuration for the custom page. It is included at the bottom of the Overview section following the TODO comment:
 
 ```xml
 <!-- TODO add your custom pages for Overview here -->
@@ -313,65 +310,21 @@ Meanwhile, the ComboBox.SelectedValue binding determines where the selected valu
 </page>
 ```
 
-13. As described in [Build your first ArcGIS Pro metadata editor](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in), build the CustomMetadataEditor project. Make sure there are no errors that prevent the project from building successfully. An .esriAddinX file is created and automatically added to ArcGIS Pro.  
+13. As described in [Build your first ArcGIS Pro metadata editor](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in), build the CustomMetadataEditor project. Make sure there are no errors that prevent the project from building successfully. An .esriAddinX file is created and automatically added to ArcGIS Pro. 
+    If you haven't selected the custom metadata editor's metadata style yet in ArcGIS Pro, click Settings on the Start Page. Click Options, and click the Metadata tab in the Options dialog box. Click the custom metadata style in the drop-down list, for example, CustomMetadataEditor1 Metadata Toolkit, then click OK
 
-14. Start ArcGIS Pro, and click Settings on the Start Page.
-15. Click Options, and click the Metadata tab in the Options dialog box. Click the custom metadata style in the drop-down list, for example, CustomMetadataEditor1 Metadata Toolkit, then click OK
-
-16. Click New, and click Catalog in the Blank Templates list. 
-17. Make sure the Details panel is open in the active Catalog view, then click Project in the Catalog view's Contents pane.
-18. On the Catalog tab on the ribbon, in the Metadata group, click Edit. The Metadata view opens. All pages typically associated with the ISO 19139 metadata style are present in the editor.
-19. In the Resource section, click the Content page. 
-
-
-29. Close any XAML pages that are open in Visual Studio.
-30. Build the Visual Studio project to create a Release DLL for Any CPU. This creates a .dll in the project’s bin folder. Make sure there are no errors that prevent the project from building successfully.
-31. Copy the resulting .dll file, such as CustomPages.dll, to the <ArcGIS Installation Location>\bin folder.
-32. Create a custom metadata style that will load the custom page into the ArcGIS metadata editor. In the <ArcGIS Installation Location>\Metadata\Config folder, make a copy of the configuration file for the metadata style you would normally use. For example, if you would normally use the FGDC CSDGM Metadata style, copy the FGDC CSDGM Metadata.cfg file. Give the copied file an appropriate name such as My FGDC CSDGM Metadata; this is how the metadata style will appear in the Metadata Style drop-down list in the Options dialog box. 
-33. Open the new metadata style configuration file in an XML editor such as Visual Studio.
-34. Edit the custom metadata style configuration file to include the custom page in the ArcGIS metadata editor for this metadata style. 
-
-Add a new page element to the configuration file in the appropriate location. For example, if you add it after the closing tag for the ItemInfo page, the custom page will appear in the Overview section after the Item Description page.
-
-Add a class attribute to the page element using the following format: 
-
-```xml
-<page class="[Namespace].[Page class name],[Assembly name]"></page>
-```
-
-For this example, the project’s namespace is CustomPageNS, the page’s class name is MyPage1, and the project’s assembly name is CustomPages. The assembly, namespace, and class names are all case-sensitive. This page’s entry in the metadata style configuration file would look like the example below.
-
-```xml
-<section class="ESRI.ArcGIS.Metadata.Editor.Sections.Overview">
-  <page class="ESRI.ArcGIS.Metadata.Editor.Pages.ItemInfo">
-    <validation>
-      …
-    </validation>
-  </page>
-  <page class="CustomPageNS.MyPage1,CustomPages"/>
-  …
-</section>
-```
-
-When this custom metadata style is used in ArcGIS, all pages in the metadata editor are derived from the ESRI.ArcGIS.MetadataEditor.dll that is provided with ArcGIS for Desktop, except the custom Tracking Info page. The MyPage1 page will be loaded into the ArcGIS metadata editor from the CustomPages.dll.
-
-35. Save the changes that have been made to the My FGDC CSDGM Metadata.cfg file and close the file.
-36. Start an ArcGIS for Desktop application such as ArcCatalog.
-37. Open the application’s Options dialog box, for example, by clicking Customize > ArcCatalog Options.
-38. Click the Metadata tab.
-39. Choose the custom metadata style in the drop-down list, for example, My FGDC CSDGM Metadata.
+14. Open a project, and open a Catalog view. Make sure the Details panel is open in the active Catalog view.
+15. Click Project in the Catalog view's Contents pane to see its metadata in the Details panel in the Catalog view.
+16. On the Catalog tab on the ribbon, in the Metadata group, click Edit. The Metadata view opens. All pages typically associated with the ISO 19139 metadata style are present in the editor; however, these pages are all derived from the ArcGIS Pro metadata toolkit.
+17. In the Overview section, click the Process Tracking page. 
+18. Type a value into the Tracking Position text box.
+19. Click the Tracking Status drop-down list. Select a value in this list. 
 
 _IMAGE_
 
-40. Click OK.
-41. View an item’s metadata in the Description Tab. 
-If the ArcGIS for Desktop application was already running and the Description tab was active, click another tab and click the Description tab again to reload the ArcGIS metadata editor based on the new metadata style’s configuration.
-42. Click Edit. 
-43. The custom page appears in the appropriate place in the ArcGIS metadata editor’s table of contents alongside the standard metadata editor pages provided with ArcGIS. Click the Tracking Status drop-down list. Select a value in this list. 
+20. On the Metadata tab on the ribbon, in the Manage Metadata group, click Save. Close the Metadata view.
+21. The Contents view will be active again. Click Project in the Contents pane to see the project's metadata. Scroll down to find the custom Content Type value that was entered.
 
-_IMAGE_
-
-44. Click Save. 
 If you examine the XML structure of the item’s metadata, you can see that the following custom content is now included in the document alongside the rest of the ArcGIS metadata content.
 
 ```xml
@@ -383,22 +336,6 @@ If you examine the XML structure of the item’s metadata, you can see that the 
 </metadata>
 ```
 
-If you were to provide this custom page to someone else, it should be accompanied by a custom metadata stylesheet that is able to display the content that may be provided in the custom metadata elements. The custom metadata style that includes the custom page in the metadata editor must also reference the custom stylesheet that should be used for the metadata display.
+If you were to provide this custom page to someone else, it should be accompanied by a custom metadata stylesheet that is able to display the content that may be provided in the custom metadata elements. The metadata display that is used by this custom metadata style doesn't know how to display the custom values that have been added to the metadata. 
 
-## Including custom pages
-
-If you create a custom page for the ArcGIS metadata editor, you must also create a custom metadata style that loads the custom page into the editor. Any libraries containing custom pages should be distributed along with a custom metadata style so a person can immediately use the custom pages. Copy the appropriate metadata style and add your custom page to it.
-
-If your custom page does not have any validation rules, it can be added to the appropriate section using the following format. A metadata style may include pages from several different custom libraries.
-
-```xml
-<page class="[Namespace].[Page class name],[Assembly name]"></page>
-```
-
-The namespace, page class name, and assembly name are all case-sensitive. Examples of building custom pages and adding them to a custom metadata style are provided later in this document.
-
-If you don’t want to build the samples from scratch, some example Visual Studio projects and custom metadata styles are provided. Open and build the Custom Pages project and copy the resulting CustomPages.dll to the <ArcGIS Installation Location>\bin folder. Copy the custom CustomPages.cfg metadata style to the <ArcGIS Installation Location>\Metadata\Config folder. Copy the custom XML.xsl stylesheet to the <ArcGIS Installation Location>\Metadata\Stylesheets folder. 
-
-After adding a custom metadata style to the <ArcGIS Installation Location>\Metadata\Config folder, the next time the Options dialog box is opened for an ArcGIS for Desktop application, the new style will appear in the Metadata Style list. When you click Apply or OK, the Windows registry is updated to reference the appropriate metadata style configuration file at HKEY_CURRENT_USER\Software\ESRI\Desktop10.6\Metadata\Config. The CurrConfig value is set to the name of the configuration file without the .cfg file extension. The metadata style identified in the registry will be consulted when any ArcGIS for Desktop application accesses and manages an item’s metadata to determine which settings to use. 
-
-If you select the Custom Pages metadata style, the metadata display shows the metadata’s XML structure. If you edit an item’s metadata, a custom Tracking Info page appears in the ArcGIS metadata editor’s table of contents following the Item Description page. After saving your changes, you can see the custom metadata elements added by the custom page in the item’s metadata content.
+Learn how to [Customize the metadata display](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Customize-the-metadata-display)
