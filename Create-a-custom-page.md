@@ -98,7 +98,7 @@ namespace CustomMetadataEditor1.Pages
 
 The XmlDataProvider resource illustrated below provides the XML fragment that will be added to the item's metadata to support the controls that will be added to the page. This XmlDataProvider must be added to the existing UserControl.Resources section for the custom page within the ResourceDictionary. The XmlDataProvider has the unique Key "CustomXmlRecord1". 
 
-```xaml
+```xml
 <p:EditorPage … >
   <UserControl.Resources>
     <ResourceDictionary>
