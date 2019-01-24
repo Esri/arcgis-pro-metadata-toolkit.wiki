@@ -3,6 +3,7 @@ One of the most common customizations that requires you to change a metadata edi
 **In this topic:**
 - [Understanding what page to change](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Change-the-values-in-a-list#Understanding-what-page-to-change)
 - [Update the metadata editor page](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Change-the-values-in-a-list#Update-the-metadata-editor-page)
+- [Reference an external file that defines codelist values](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Reference-an-external-file-that-defines-codelist-values)
 
 ## Understanding what page to change
 
@@ -198,28 +199,27 @@ The Empty option clearly indicates that a value has not been selected in the lis
 
 13. As described in [Build your first ArcGIS Pro metadata editor](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in), build the CustomMetadataEditor project. Make sure there are no errors that prevent the project from building successfully. An .esriAddinX file is created and automatically added to ArcGIS Pro.  
 
-14. Start ArcGIS Pro, and click Settings on the Start Page.
-15. Click Options, and click the Metadata tab in the Options dialog box. Click the custom metadata style in the drop-down list, for example, CustomMetadataEditor1 Metadata Toolkit, then click OK
+14. Start ArcGIS Pro and set the application to use the custom metadata style provided by the add-in you just built. Click Settings on the Start Page and click Options. In the Options dialog box, click the Metadata tab. Click the custom metadata style in the drop-down list, for example, "CustomMetadataEditor1 Metadata Toolkit Editor", then click OK.
 
-16. Click New, and click Catalog in the Blank Templates list. 
-17. Make sure the Details panel is open in the active Catalog view, then click Project in the Catalog view's Contents pane.
-18. On the Catalog tab on the ribbon, in the Metadata group, click Edit. The Metadata view opens. All pages typically associated with the ISO 19139 metadata style are present in the editor.
-19. In the Resource section, click the Content page. 
-20. Click New Coverage Description.
-21. Click the Content Type drop-down list. Select the custom value in this list. 
+15. Open a project and open a Catalog view. Or, create a new Catalog project using the option in the Blank Templates list. Make sure the Details panel is open in the active Catalog view so you can see an item's metadata.
+16. Click Project in the Catalog view's Contents pane to edit the project's metadata. Or, browse to and select another item in the Catalog view to edit its metadata instead. On the Catalog tab on the ribbon, in the Metadata group, click Edit. The Metadata view opens. All pages typically associated with the ISO 19139 metadata style are present in the editor.
+17. In the Metadata view's Contents pane, under the Resource section heading, click the Content page. 
+18. Click New Coverage Description. Click the Content Type drop-down list. You can see the custom entry added to the drop-down list. Select the custom value in this list.
 
 ![Custom Value In List](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/gh-pages/images/change_values_custom.png "Custom Value In List")
 
-22. On the Metadata tab on the ribbon, in the Manage Metadata group, click Save. Close the Metadata view.
-23. The Contents view will be active again. Click Project in the Contents pane to see the project's metadata. Scroll down to find the custom Content Type value that was entered.  
+19. Close the Coverage Description section that was added to the page. Click New Image Description, then examine its Content Type drop-down list. The custom entry appears in this drop-down list as well.
+
+20. On the Metadata tab on the ribbon, in the Manage Metadata group, click Save. Close the Metadata view. The Contents view will be active again. 
+21. Click Project in the Contents pane to see the project's metadata, or browse to and select the item whose metadata was edited if it is no longer selected in the Catalog view. In the item's metadata display, scroll down to find the custom Content Type value that was entered. Or, press Ctrl-F and type the phrase "type of information" to locate the custom value in the metadata display. The custom value stored in the metadata, "101", is displayed in the item's metadata as-is. 
 
 ![Custom Value In Display](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/gh-pages/images/change_values_custom_displayed.png "Custom Value In Display") 
 
-The custom value stored in the metadata, "101", is displayed in the item's metadata as-is. The XSLT that is used to display metadata uses different resources than the metadata editor. It must be customized separately to display a phrase like the one shown in the metadata editor in place of the coded value.
+The XSLT that is used to display metadata uses different resources than the metadata editor. It must be customized separately to display a phrase like the one shown in the metadata editor in place of the coded value.
 
 Learn how to [Customize the metadata display](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Customize-the-metadata-display)
 
-## Reference an external XML file that defines codelist values
+## Reference an external file that defines codelist values
 
 If someone else has determined what the codelist customizations should be and the changes are more extensive than those described in this example, you can configure the XmlDataProvider to reference an external XML file that defines the codelist values without having to copy the entire codelist into the XAML page. This helps the programmer focus on changes to the page without being inundated by XML data. The next set of steps will illustrate how to make this change. 
 
