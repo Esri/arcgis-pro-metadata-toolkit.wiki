@@ -23,7 +23,7 @@ If you look at the ArcGISPro.xsl stylesheet in an XML editing application, you c
 | XSLT File | Explanation |
 | ---- | ---- |
 | ArcGIS_Imports/ArcGISmetadataPro.xslt | Places metadata content stored in the ArcGIS metadata format on the page in a specific order. Used by the ArcGISProFull.xsl stylesheet. |
-| ArcGIS_Imports/auxLangCountryPro.xslt | Provides templates that evaluate two-letter and three-letter country codes and language codes derived from the ISO 3166 and ISO 632 standards, and return the appropriate country or language name in place of the code. Used by the generalPro.xslt stylesheet. |
+| ArcGIS_Imports/auxLangCountryPro.xslt | Provides templates that evaluate two-letter and three-letter country codes and language codes defined in the ISO 3166 and ISO 632 standards, and return the appropriate country or language name in place of the code. Used by the generalPro.xslt stylesheet. |
 | ArcGIS_Imports/auxUCUMPro.xslt | Provides templates that evaluate unit-of-measure codes that follow the Unified Code for Units of Measure convention, and return the appropriate unit name in place of the code. Used by the generalPro.xslt stylesheet. |
 | ArcGIS_Imports/codelistsPro.xslt | Provides templates that handle elements that store coded values. They evaluate the code stored in the element and display the appropriate text in its place. Used by the generalPro.xslt stylesheet. |
 | ArcGIS_Imports/elementHeadingsPro.xslt | Associates ArcGIS metadata elements with resource strings compiled into ArcGIS Pro and provided with language packs. The appropriate text for each element is returned in the appropriate language so it can be placed on the HTML page. Used by the ArcGISPro.xsl and ArcGISProFull.xsl stylesheets. |
