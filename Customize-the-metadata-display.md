@@ -42,7 +42,7 @@ For example, open the Visual Studio project created when you [built your first m
 
 Build the CustomMetadataEditor project as described in [Build your first ArcGIS metadata editor add in](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in). An .esriAddinX file is created and automatically added to ArcGIS Pro.
 
-If you haven't selected the custom metadata editor's metadata style yet in ArcGIS Pro, start the application and click Settings on the Start Page. Click Options, and click the Metadata tab in the Options dialog box. Click the custom metadata style in the drop-down list, for example, CustomMetadataEditor1 Metadata Toolkit Editor, then click OK.
+If you haven't selected the custom metadata editor's metadata style yet in ArcGIS Pro, start the application and click Settings on the Start Page. Click Options, and click the Metadata tab in the Options dialog box. Click the custom metadata style in the drop-down list, for example, CustomMetadataEditor1 Metadata Toolkit Editor, then click OK. When you display an item's metadata in the Catalog view's Details panel, you will see it represented as an XML document instead of as an HTML page.
 
 ![Display metadata as an XML document](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/gh-pages/images/custom_metadata_display_xml.png "Display metadata as an XML document")
 
