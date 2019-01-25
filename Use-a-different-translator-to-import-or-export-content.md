@@ -1,3 +1,5 @@
+**Note:** These customizations have not addressed customizing the exporter used to transform the item’s ArcGIS metadata into a standard metadata XML format to recognize and handle the custom codelist values appropriately. If the exporter is not customized to recognize the new values and the item’s metadata is exported to a standard format, any elements that contain custom values will not be included in the standard-format XML document that is produced.
+
 Use the Export Metadata geoprocessing tool to export an item’s ArcGIS metadata to the appropriate standard metadata XML format. When you run this tool, the Translator parameter doesn’t directly reference the XSLT that performs the transformation. Instead, it references an XML configuration file—a Translator—that identifies what operations to perform. The Translator files used by the current version of ArcGIS for Desktop to export metadata only perform one operation; they call an XSLT 1.0 stylesheet to perform the transformation. 
 
 ## XSLT-based translators provided with ArcGIS for Desktop
