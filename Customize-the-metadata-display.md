@@ -87,9 +87,13 @@ The stylesheets used to display metadata in ArcGIS Pro identify the resource str
 - &lt;res:idTags /&gt; - the ArcGIS Pro metadata editor substitutes the idTags resource string for the XSLT element.
 - &lt;xsl:value-of select="res:str('idCitation')"/&gt; - the ArcGIS Pro metadata editor returns the value of the idCitation resource string.
 
-In both cases the res namespace indicates the presence of a resource string identifier. The resource string is returned in the appropriate language for ArcGIS Pro, and the resource string is added to the HTML page. When the language of ArcGIS Pro is changed, these headings and default strings appear in the appropriate language, as pictured below. 
+In both cases the res namespace indicates the presence of a resource string identifier. The resource string is returned in the appropriate language for ArcGIS Pro, and the resource string is added to the HTML page. When the language of ArcGIS Pro is changed, these headings and default strings appear in the appropriate language. The screenshot below shows several headings and default strings indicating no metadata is available in that element.
 
-_IMAGE_
+![English default text](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/gh-pages/images/metadata_display_english_strings.png "English default text")
+
+When the Japanese language pack is installed and the language of ArcGIS Pro is changed to Japanese, the ArcGIS Pro metadata editor retrieves the Japanese string resources and returns those to the XSLT stylesheets for displaying metadata. Because the returned strings are different the HTML page that is generated shows Japanese text instead of the English text even though the same XSLT stylesheet is used.
+
+![Japanese default text](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/gh-pages/images/metadata_display_japanese_strings.png "Japanese default text")
 
 This capability is only available in ArcGIS Pro. It is not available if the stylesheet is used in an external application.
 
