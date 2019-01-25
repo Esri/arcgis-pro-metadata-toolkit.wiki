@@ -339,26 +339,20 @@ As described in [Use a different stylesheet to display metadata](https://github.
 22. Click Project in the Catalog view's Contents pane to see its metadata in the Details panel in the Catalog view.
 23. On the Catalog tab on the ribbon, in the Metadata group, click Edit. The Metadata view opens. All pages typically associated with the ISO 19139 metadata style are present in the editor; however, these pages are all derived from the ArcGIS Pro metadata toolkit.
 24. In the Overview section, click the Process Tracking page. 
+
+![Custom Controls Loaded](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/gh-pages/images/custom_page_initial_state.png "Custom Controls Loaded")
+
 25. Type a value into the Tracking Position text box.
 26. Click the Tracking Status drop-down list. Select a value in this list. 
 
-_IMAGE_
+![Custom Controls Edited](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/gh-pages/images/custom_page_edited.png "Custom Controls Edited")
 
 27. On the Metadata tab on the ribbon, in the Manage Metadata group, click Save. Close the Metadata view.
 28. The Contents view will be active again. Click Project in the Contents pane to see the project's metadata. Scroll down to find the custom metadata elements that were entered.
 
 If you examine the XML structure of the item’s metadata, you can see that the following custom content is now included in the document alongside the rest of the ArcGIS metadata content.
 
-```xml
-<metadata>
-  ...
-  <myData>
-    <trackingPosition>quality assurance</trackingPosition>
-    <trackingStatus>reviewed</trackingStatus>
-  </myData>
-  ...
-</metadata>
-```
+![Custom Values Saved](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/gh-pages/images/custom_page_saved_values.png "Custom Values Saved")
 
 If you were to provide this custom page to someone else, it should be accompanied by a custom metadata stylesheet that is able to display the content that may be provided in the custom metadata elements. The metadata display that is used by this custom metadata style doesn't know how to display the custom values that have been added to the metadata. 
 
