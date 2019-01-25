@@ -3,7 +3,7 @@ One of the most common customizations that requires you to change a metadata edi
 **In this topic:**
 - [Understanding what page to change](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Change-the-values-in-a-list#Understanding-what-page-to-change)
 - [Update the metadata editor page](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Change-the-values-in-a-list#Update-the-metadata-editor-page)
-- [Reference an external file that defines codelist values](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Change-the-values-in-a-list#Reference-an-external-file-that-defines-codelist-values)
+- [Reference a file that defines codelist values](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Change-the-values-in-a-list#Reference-a-file-that-defines-codelist-values)
 
 ## Understanding what page to change
 
@@ -145,23 +145,20 @@ Remove the text “, Path=List” that follows the Source declaration in the Bin
 
 ```xml
 <Grid Style="{DynamicResource EditorFrontPageStyle}">
- <StackPanel>
-   …
-   <ComboBox …
-     v:Nav.AnchorName="ContentTypCd,contentTyp/ContentTypCd"
-     ToolTip="{x:Static 
-               r:Definitions.MD_CoverageDescription_contentType}"
-     ItemsSource="{Binding Source={StaticResource 
-                           MD_CoverageContentTypeCode}}"
-     DisplayMemberPath="."
-     SelectedValuePath="@value">
+  <StackPanel>
+    …
+    <ComboBox …
+      v:Nav.AnchorName="ContentTypCd,contentTyp/ContentTypCd"
+      ItemsSource="{Binding Source={StaticResource MD_CoverageContentTypeCode}}"
+      DisplayMemberPath="."
+      SelectedValuePath="@value">
 
-       <ComboBox.SelectedValue>
-         <e:MetadataBinding XPath="contentTyp/ContentTypCd/@value"/>
-       </ComboBox.SelectedValue>
+      ComboBox.SelectedValue>
+        <e:MetadataBinding XPath="contentTyp/ContentTypCd/@value"/>
+      </ComboBox.SelectedValue>
 
-   </ComboBox> 
- </StackPanel>
+    </ComboBox> 
+  </StackPanel>
 </Grid>
 ```
 
@@ -219,7 +216,7 @@ The XSLT that is used to display metadata uses different resources than the meta
 
 Learn how to [Customize the metadata display](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Customize-the-metadata-display)
 
-## Reference an external file that defines codelist values
+## Reference a file that defines codelist values
 
 If someone has determined what metadata codelists should have what values and the changes are more extensive than those described in the above example, you can configure an XmlDataProvider on your metadata editor page to reference an external XML file that defines the codelist values.  
 
@@ -266,7 +263,7 @@ If someone has determined what metadata codelists should have what values and th
 
 ```xml
 <XmlDataProvider x:Key="MD_CoverageContentTypeCode" 
-                 Source="..\Codelists\Codelists_ArcGIS.xml"
+                 Source="C:\test\custom_codelist.xml"
                  XPath=".//codelist[@id='MD_CoverageContentTypeCode']/code"
                  IsAsynchronous= "False"
                  IsInitialLoadEnabled= "True">
@@ -275,7 +272,6 @@ If someone has determined what metadata codelists should have what values and th
 
 8. Save the changes that have been made to the MD_CoverageDescriptionBase.xaml page.
 9. Build the CustomMetadataEditor project. Make sure there are no errors that prevent the project from building successfully. 
-
 10. Start ArcGIS Pro and set the application to use the custom metadata style provided by the add-in you just built. 
 11. Open a project and open a Catalog view. Make sure the Details panel is open.
 12. Click Project in the Catalog view's Contents pane to edit the project's metadata. 
@@ -298,26 +294,28 @@ To include the codelist XML file in the add-in, follow the steps below.
 18. Browse to the new Codelists folder in the Visual Studio project's directory, and paste the file.
 19. In Visual Studio, right-click the Codelists folder, point to Add, then click Existing Item. The Add Existing Item dialog box appears.
 20. Browse to the project’s Codelists folder. Change the filter to show all files in the folder and double-click the custom_codelists.xml file.
-21. Update the XmlDataProvider's a Source attribute to use a relative path from the MD_CoverageDescriptionBase.xaml page to the custom_codelists.xml file within the Visual Studio project, as illustrated below.
+21. Right-click the custom_codelist.xml file and click Properties.
+22. In the Properties window, change the Build Action property for this file from Content to Resource.
+23. Update the XmlDataProvider's Source attribute to use a relative path from the MD_CoverageDescriptionBase.xaml page to the custom_codelists.xml file within the Visual Studio project, as illustrated below.
 
 ```xml
 <XmlDataProvider x:Key="MD_CoverageContentTypeCode" 
-                 Source="..\Codelists\custom_codelists.xml"
+                 Source="..\Codelists\custom_codelist.xml"
                  XPath=".//codelist[@id='MD_CoverageContentTypeCode']/code"
                  IsAsynchronous= "False"
                  IsInitialLoadEnabled= "True">
 </XmlDataProvider>
 ```
 
-22. Delete or rename your local copy of the codelists file, then build and test the add-in again to see there are no changes in how the metadata editor presents it custom values.
+24. Delete or rename your local copy of the codelists file, then build and test the add-in again to see there are no changes in how the metadata editor presents it custom values.
 
-If you pursue this method of customizing a codelist’s values, consider changing the metadata style to refer to a set of metadata display stylesheets that are also available from the same central location. This way, if changes are made to the central codelist definition XML file, you can immediately update the central codelist.xslt file to recognize the new codelist values. No new DLLs or resource files must be distributed to the people with whom you have shared your customizations. However, as with the metadata editor, if network or server problems arise, the metadata display will either appear blank in ArcGIS for Desktop, or you will see an error message. 
+### Considerations for referencing an external file
 
-Some caution is required when referencing external XML files that define codelist values. Any namespaces used in the external XML file must also be referenced in the XAML page before the XML data can be queried successfully. Also, any XML Schema files referenced within the XML file must be accessed and used successfully by Microsoft .NET Framework before the ArcGIS metadata editor can query the XML data it defines. Even though a file and the XML Schemas it references operate successfully in another XML software package, there is no guarantee they will also operate successfully in .NET Framework. Each XML parser has different tolerances for warnings and errors that may be encountered. 
+If you decide to reference an external file defining codelist values, consider referencing the stylesheets that are used to display metadata from the same central location. The stylesheets could also reference the same XML file. This way, the changes will be immediately updated in both locations. However, as with the metadata editor, if network or server problems arise, the metadata display will either appear blank or you will see an error message. 
 
-For example, attempts to use some online XML files associated with the ANZLIC profile of ISO 19115 that define custom codelists will be unsuccessful. These files explicitly reference a collection of online XML Schemas that define the format of the codelist file itself. When the CustomMetadataEditor project is compiled, these XML Schemas are accessed to validate the custom codelist file. .NET Framework detects various problems with those XML Schemas reported in the build’s list of warnings. As a result, the custom codelist XML file’s contents can’t be queried, and the drop-down list can’t be populated with any values. When these codelist definition files are saved locally and the XML Schema references are removed, the files can be used successfully. 
+If the external codelist XML file references an XML Schema, the schema must work successfully with the Microsoft .NET Framework for the ArcGIS Pro metadata editor to be able to can query the XML data it defines. Each XML parser has different tolerances for warnings and errors produced by the schema. When the Visual Studio project is compiled, XML Schemas referenced by the XML file are accessed to validate the file. If problems are encountered, the codelist XML file’s data can't be accessed and the drop-down list won’t be populated with values. Save the codelist XML file locally and remove the XML Schema references so the file can be used successfully. 
 
-If an external XML file incorporates namespaces, an XmlNamespaceMappingCollection must be added to the XAML page’s resources to declare the external XML file’s namespaces. Also, the collection’s Key must be referenced by the XmlDataProvider. Once this has been accomplished, the XmlDataProvider’s XPath attribute can include namespaces that are used in the external XML file. 
+If the external codelist XML file includes any namespace references, those namespaces must also be referenced in the XAML page before the XML data can be queried successfully. To accomplish this, an XmlNamespaceMappingCollection must be added to the XAML page’s resources to declare the external XML file’s namespaces. Also, the collection’s Key must be referenced by the XmlDataProvider. Once this has been accomplished, the XmlDataProvider’s XPath attribute can include namespaces that are used in the external XML file. In the example below, two namespaces are added to a XAML page's collection. The XmlDataProvider's XPath property is then able to query the contents of the XML file using the namespaces identified in the collection.
 
 ```xml
 <XmlNamespaceMappingCollection x:Key="nsMapping"> 
@@ -333,9 +331,19 @@ If an external XML file incorporates namespaces, an XmlNamespaceMappingCollectio
                  IsInitialLoadEnabled= "True"/>
 ```
 
-ISO 19139-format codelist definition files would not typically include a value that corresponds to the Empty option provided in the ArcGIS metadata editor’s drop-down lists. If a control references a file like this as its source, once a value has been selected from the list, you can only change that value to another value in the list—you may never be able to remove the element or its value from an item’s metadata. 
+Another consideration concerns the Emtpy value included in ArcGIS metadata codelists. External codelist files are unlikely to include these values. If a control references a file defining codelists without an Empty value, once you have selected a value from the list you will only be able to change the metadata element to contain a different value instead. You may never be able to remove the element or its value from an item’s metadata. 
 
-These types of codelists generally provide codes such as thematicClassification, instead of a numeric-based code such as 002, and do not provide a separate phrase that would be more suitable for display. The ComboBox control should be set to store the same value in the item’s metadata as it displays in the drop-down list. Set the SelectedValuePath parameter to reference the same values as the XmlDataProvider’s list by providing the value “.” (highlighted in yellow below). 
+A final consideration concerns the structure of the XML data defining the codelists. The codelists used by the ArcGIS metadata editor have one value to show in the drop-down list, and a separate language-neutral code to record in the item's metadata. If an external codelist provides a single set of values, the ComboBox control should be set to show the same value in the drop-down list as it stores in the item's metadata. In the original example, the XmlDataProvider's XPath property selected the code elements from the XML file, and these values were displayed in the drop-down list. However, the text stored in the code element's value attribute was stored in the item's metadata because the ComboBox SelectedValuePath attribute is set to reference the value attribute as illustrated below.
+
+```xml
+<ComboBox …
+  ItemsSource="{Binding Source={StaticResource 
+                        MD_CoverageContentTypeCode}}"
+  DisplayMemberPath="."
+  SelectedValuePath="@value">
+```
+
+Changing the SelectedValuePath parameter to “.” instructs the selected value to be the same value displayed in the codelist, the value in the code element, and store it in the item's metadata instead.
 
 ```xml
 <ComboBox …
@@ -343,7 +351,3 @@ These types of codelists generally provide codes such as thematicClassification,
      DisplayMemberPath="."
      SelectedValuePath=".">
 ```
-
-Overall, the easiest approach may be to produce a version of the codelist definition XML file that follows the internal codelist format used by ArcGIS that includes the Empty codelist value.
-
-**Note:** These customizations have not addressed customizing the exporter used to transform the item’s ArcGIS metadata into a standard metadata XML format to recognize and handle the custom codelist values appropriately. If the exporter is not customized to recognize the new values and the item’s metadata is exported to a standard format, any elements that contain custom values will not be included in the standard-format XML document that is produced.
