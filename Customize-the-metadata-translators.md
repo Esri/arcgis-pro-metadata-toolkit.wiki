@@ -3,8 +3,8 @@ Adding custom values to metadata for items used within your organization is suff
 When your metadata contains custom elements or values, you must update the metadata display because the XSLT stylesheets used by ArcGIS Pro to display metadata don't know about the custom elements or values. Similarly, the XSLT stylesheets used by ArcGIS Pro to import and export metadata don't know about the custom elements or values and must also be updated. Otherwise, the custom content will not be included in the metadata you share with your community.
 
 **In this topic:**
-- [Understanding the ArcGIS Pro XSLT translators](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Use-a-different-translator-to-import-or-export-content#Understanding-the-ArcGIS-Pro-XSLT-translators)
-- [Customize the metadata translators](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Use-a-different-translator-to-import-or-export-content#Customize-the-metadata-translators)
+- [Understanding the ArcGIS Pro XSLT translators](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Customize-the-metadata-translators#Understanding-the-ArcGIS-Pro-XSLT-translators)
+- [Customize the metadata translators](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Customize-the-metadata-translators#Customize-the-metadata-translators)
 
 ## Understanding the ArcGIS Pro XSLT translators 
 
