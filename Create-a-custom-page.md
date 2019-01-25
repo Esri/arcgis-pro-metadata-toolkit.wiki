@@ -320,6 +320,17 @@ Learn how to [customize the metadata display](https://github.com/ArcGIS/arcgis-p
 </page>
 ```
 
+As described in [Use a different stylesheet to display metadata](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Customize-the-metadata-display#Use-a-different-stylesheet-to-display-metadata), update the viewerXSLT property to display the item's metadata as an XML document so you will be able to see the custom metadata elements added by your custom metadata editor page.
+
+```xml
+<metadataConfig ArcGISProfile="ISO19139" ValidatePages="True">
+  <validationNamespaceURI>http://www.isotc211.org/2005/gmd</validationNamespaceURI>
+  <validationSchemaURL>http://www.isotc211.org/schemas/2005/gmd/metadataEntity.xsd</validationSchemaURL>
+  <tranformStyle>ISO19139</tranformStyle>
+  <viewerXslt>Metadata\Stylesheets\XML.XSL</viewerXslt>
+  <editor>
+```
+
 20. As described in [Build your first ArcGIS Pro metadata editor](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in), build the CustomMetadataEditor1 project. Make sure there are no errors that prevent the project from building successfully. An .esriAddinX file is created and automatically added to ArcGIS Pro. 
 
     If you haven't selected the custom metadata editor's metadata style yet in ArcGIS Pro, start the application and click Settings on the Start Page. Click Options, and click the Metadata tab in the Options dialog box. Click the custom metadata style in the drop-down list, for example, CustomMetadataEditor1 Metadata Toolkit Editor, then click OK.
@@ -334,16 +345,18 @@ Learn how to [customize the metadata display](https://github.com/ArcGIS/arcgis-p
 _IMAGE_
 
 27. On the Metadata tab on the ribbon, in the Manage Metadata group, click Save. Close the Metadata view.
-28. The Contents view will be active again. Click Project in the Contents pane to see the project's metadata. Scroll down to find the custom Content Type value that was entered.
+28. The Contents view will be active again. Click Project in the Contents pane to see the project's metadata. Scroll down to find the custom metadata elements that were entered.
 
 If you examine the XML structure of the item’s metadata, you can see that the following custom content is now included in the document alongside the rest of the ArcGIS metadata content.
 
 ```xml
 <metadata>
+  ...
   <myData>
     <trackingPosition>quality assurance</trackingPosition>
     <trackingStatus>reviewed</trackingStatus>
   </myData>
+  ...
 </metadata>
 ```
 
