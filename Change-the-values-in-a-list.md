@@ -221,30 +221,48 @@ Learn how to [Customize the metadata display](https://github.com/ArcGIS/arcgis-p
 
 ## Reference an external file that defines codelist values
 
-If someone else has determined what the codelist customizations should be and the changes are more extensive than those described in this example, you can configure the XmlDataProvider to reference an external XML file that defines the codelist values without having to copy the entire codelist into the XAML page. This helps the programmer focus on changes to the page without being inundated by XML data. The next set of steps will illustrate how to make this change. 
+If someone has determined what metadata codelists should have what values and the changes are more extensive than those described in the above example, you can configure an XmlDataProvider on your metadata editor page to reference an external XML file that defines the codelist values.  
 
-39. In Visual Studio, right-click the CustomMetadataEditor project, point to Add, then click New Folder. Give the new folder an appropriate name, such as Codelists.
+1. Create a new file such as custom_codelist.xml on a local disk such as C:\test. 
+2. Open the file in Visual Studio or an XML editing application and copy the content below into the file. Save the changes and close the file.
 
-_IMAGE_
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<codelists>
+  <codelist id="MD_CoverageContentTypeCode" source="ISO19115" xmlns="">
+    <code value="" source="ArcGIS">Empty</code>
+    <code value="001" source="ISO19115" stdvalue="image">Image</code>
+    <code value="002" source="ISO19115" stdvalue="thematicClassification">Thematic Classification</code>
+    <code value="003" source="ISO19115" stdvalue="physicalMeasurement">Physical Measurement</code>
+    <code value="101" source="ISO19115" stdvalue="predictedSurface">Predicted Surface</code>
+    <code value="102" source="ISO19115" stdvalue="heatMap">Heat Map</code>
+  </codelist>
+</codelists>
+```
 
-40. In Windows Explorer, browse to the Toolkit’s Examples\custom metadata editor codelists folder. Copy the Codelists_ArcGIS.xml file. Paste it into the CustomMetadataEditor project’s Codelists folder.
-41. In Visual Studio, right-click the Codelists folder, point to Add, then click Existing Item. The Add Existing Item dialog box appears.
-42. Browse to the project’s Codelists folder. Change the filter to show all the XML files in the folder and double-click the Codelists_ArcGIS.xml file. 
-
-_IMAGE_
-
-43. On the MD_CoverageDescriptionBase.xaml page, locate the XmlDataProvider with the Key MD_CoverageContentTypeCode that was created and modified in the steps above. 
-44. Add a Source attribute to the XmlDataProvider element. Its value should provide a relative path from the MD_CoverageDescriptionBase.xaml page to the Codelists_ArcGIS.xml file, as illustrated below. 
+3. Open the MD_CoverageDescriptionBase.xaml file in your CustomMetadataEditor Visual Studio project.
+4. In the UserControl.Resources section of the page, locate the XmlDataProvider with the Key MD_CoverageContentTypeCode that was created and modified in the steps above. 
+5. Add a Source attribute to the XmlDataProvider element. Its value should provide the path to the file, as illustrated below. 
 
 ```xml
 <XmlDataProvider x:Key="MD_CoverageContentTypeCode" 
-                 Source="..\Codelists\Codelists_ArcGIS.xml"
+                 Source="C:\test\custom_codelist.xml"
                  XPath="codelist/code"
                  IsAsynchronous= "False"
                  IsInitialLoadEnabled= "True">
 ```
 
-45. Modify the XmlDataProvider element’s XPath attribute value to locate and use the appropriate codelist in the Codelists_ArcGIS.xml file. Since many codelists are defined in the file, the XPath must identify the correct codelist using its ID attribute, as illustrated below.
+6. Modify the XmlDataProvider element’s XPath attribute value to locate and use the appropriate codelist in the custom_codelist.xml file. Since many codelists could be defined in the same file, an XPath will be used that identifies the correct codelist using its ID attribute, as illustrated below.
+
+```xml
+<XmlDataProvider x:Key="MD_CoverageContentTypeCode" 
+                 Source="C:\test\custom_codelist.xml"
+                 XPath=".//codelist[@id='MD_CoverageContentTypeCode']/code"
+                 IsAsynchronous= "False"
+                 IsInitialLoadEnabled= "True">
+```
+
+7. In the MD_CoverageDescriptionBase.xaml page, delete the x:XData element and all of its content from the XmlDataProvider. 
 
 ```xml
 <XmlDataProvider x:Key="MD_CoverageContentTypeCode" 
@@ -252,66 +270,46 @@ _IMAGE_
                  XPath=".//codelist[@id='MD_CoverageContentTypeCode']/code"
                  IsAsynchronous= "False"
                  IsInitialLoadEnabled= "True">
+</XmlDataProvider>
 ```
 
-46. Open the Codelists_ArcGIS.xml file in Visual Studio.
-47. Copy the custom codelist value from the MD_CoverageDescriptionBase.xaml page to the MD_CoverageContentTypeCode codelist in the Codelists_ArcGIS.xml file included in the Visual Studio project. Below is an abbreviated version of the resulting codelist content.
+8. Save the changes that have been made to the MD_CoverageDescriptionBase.xaml page.
+9. Build the CustomMetadataEditor project. Make sure there are no errors that prevent the project from building successfully. 
 
-```xml
-<codelist id="MD_CoverageContentTypeCode">
-  <code value="">Empty</code>
-  <code value="001">Image</code>
-  <code value="002">Thematic Classification</code>
-  <code value="003">Physical Measurement</code>
-  <code value="101">Predicted Surface</code>
-</codelist>
-```
+10. Start ArcGIS Pro and set the application to use the custom metadata style provided by the add-in you just built. 
+11. Open a project and open a Catalog view. Make sure the Details panel is open.
+12. Click Project in the Catalog view's Contents pane to edit the project's metadata. 
+13. In the Metadata view's Contents pane, under the Resource section heading, click the Content page. 
+14. Expand an existing Coverage Description or Image Description section that has already been added to the page. Or, click New Coverage Description or New Image Description.
+15. Click the Content Type drop-down list. You can see both custom entries that have been added to the drop-down list in addition to the original four values. They appear in both the Coverage Description and Image Description sections.
 
-48. Save the changes that have been made to the Codelists_ArcGIS.xml file and close the file.
-49. In the MD_CoverageDescriptionBase.xaml page, delete the x:XData element and all of its content from the XmlDataProvider. You can optionally leave the closing XmlDataProvider tag in place, or remove it and close the opening XmlDataProvider tag as illustrated below (highlighted in yellow).
+![Custom Values From File](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/gh-pages/images/change_values_custom2.png "Custom Values From File")
 
-```xml
-<XmlDataProvider x:Key="MD_CoverageContentTypeCode" 
-                 Source="..\Codelists\Codelists_ArcGIS.xml"
-                 XPath=".//codelist[@id='MD_CoverageContentTypeCode']/code"
-                 IsAsynchronous= "False"
-                 IsInitialLoadEnabled= "True"/>
-```
+The custom codelist XML file can be stored in a shared folder on the network and referenced using a UNC path, using a mounted drive that is consistently available across the organization. If the file can be made available from an internal Web server, the file can also be accessed from a URL. 
 
-50. Save the changes that have been made to the MD_CoverageDescriptionBase.xaml page.
-51. Build the CustomMetadataEditor project. Make sure there are no errors that prevent the project from building successfully. 
-52. Copy the CustomMetadataEditor.dll to the <ArcGIS Installation Location>\bin folder.
-53. Start an ArcGIS for Desktop application such as ArcCatalog.
-54. View an item’s metadata in the Description Tab.
-55. Click Edit. 
-56. Click the Resource > Content page. 
-57. If the item’s metadata already includes a Coverage Description or an Image Description section, click that section’s heading to expand it; otherwise, click to add a New Coverage Description or a New Image Description section.
-58. Click the Content Type drop-down list. The same values are available in the drop-down list now as when the custom codelist was directly included in the XAML page. 
-59. Click Exit. 
+Accessing an external file is a very flexible option. Changes that are made to the codelist XML file are immediately available to the ArcGIS metadata editor. You don’t have to rebuild and redistribute the custom metadata toolkit add-in when you need to change a codelist value. However, network or server problems could cause the XML file to be unavailable; if this happens, the drop-down list will appear empty in the metadata editor. Also, each time someone uses the customized drop-down list in the metadata editor, the XML file must be queried for the appropriate values. If many people are editing metadata at the same time, this could be problematic. Also, the file would not be accessible for people working in a disconnected environment.
 
-With this method of referencing an XML file, the contents of the Codelists_ArcGIS.xml file are compiled into the CustomMetadataEditor.dll. Sharing your changes with others continues to require distributing the CustomMetadataEditor.dll, the custom metadata style configuration file, and the custom codelist.xslt file. If you must change the values included in the drop-down list at a later time, the CustomMetadataEditor.dll must be recompiled to include the changes, then the new DLL and an updated codelist.xslt file must be provided to the people with whom you shared your customizations. 
+Alternatively, you can compile the custom codelist XML file into the custom metadata editor add-in. When it is included the custom metadata toolkit add-in, you must rebuild the add-in to change the values in a drop-down list, and redistribute the add-in to your organization. It depends how frequently the codelist values and the add-in are expected to change, and how easy it is to distribute updates which solution might be better for your organization. 
 
-If more flexibility is needed, you can set the XmlDataProvider to reference an external XML file. Instead of providing a relative path to a file included in the Visual Studio project, provide an absolute location that can be used to locate the codelist definition file from anywhere in your organization at any time. For example, the following path could be used to access the XML file in a shared folder on the network. 
+To include the codelist XML file in the add-in, follow the steps below.
+
+16. Right-click the CustomMetadataEditor project, point to Add, then click New Folder. Give the new folder an appropriate name, such as Codelists.
+17. In Windows Explorer, browse to the location where you stored the file created in step 1 such as C:\test, and copy the custom_codelist.xml file.
+18. Browse to the new Codelists folder in the Visual Studio project's directory, and paste the file.
+19. In Visual Studio, right-click the Codelists folder, point to Add, then click Existing Item. The Add Existing Item dialog box appears.
+20. Browse to the project’s Codelists folder. Change the filter to show all files in the folder and double-click the custom_codelists.xml file.
+21. Update the XmlDataProvider's a Source attribute to use a relative path from the MD_CoverageDescriptionBase.xaml page to the custom_codelists.xml file within the Visual Studio project, as illustrated below.
 
 ```xml
 <XmlDataProvider x:Key="MD_CoverageContentTypeCode" 
-                 Source="\\networkServer\metadataEditor\Codelists_ArcGIS.xml"
+                 Source="..\Codelists\custom_codelists.xml"
                  XPath=".//codelist[@id='MD_CoverageContentTypeCode']/code"
                  IsAsynchronous= "False"
-                 IsInitialLoadEnabled= "True"/>
+                 IsInitialLoadEnabled= "True">
+</XmlDataProvider>
 ```
 
-Or, a URL can be used to access the XML file from a Web server. 
-
-```xml
-<XmlDataProvider x:Key="MD_CoverageContentTypeCode" 
-                 Source="http://server/metadataEditor/Codelists_ArcGIS.xml"
-                 XPath=".//codelist[@id='MD_CoverageContentTypeCode']/code"
-                 IsAsynchronous= "False"
-                 IsInitialLoadEnabled= "True"/>
-```
-
-Because the XML file is external to the CustomMetadataEditor.dll, each time someone uses the customized drop-down list in the metadata editor, the XML file must be queried for the appropriate values. Changes that are made to the codelist XML file are immediately available to the ArcGIS metadata editor. You don’t have to rebuild and redistribute the CustomMetadataEditor.dll each time a codelist value changes. However, be aware that network or server problems could cause the XML file to be unavailable; if this happens, the drop-down list will appear empty in the metadata editor. 
+22. Delete or rename your local copy of the codelists file, then build and test the add-in again to see there are no changes in how the metadata editor presents it custom values.
 
 If you pursue this method of customizing a codelist’s values, consider changing the metadata style to refer to a set of metadata display stylesheets that are also available from the same central location. This way, if changes are made to the central codelist definition XML file, you can immediately update the central codelist.xslt file to recognize the new codelist values. No new DLLs or resource files must be distributed to the people with whom you have shared your customizations. However, as with the metadata editor, if network or server problems arise, the metadata display will either appear blank in ArcGIS for Desktop, or you will see an error message. 
 
