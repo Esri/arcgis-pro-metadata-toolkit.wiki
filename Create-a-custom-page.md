@@ -1,3 +1,10 @@
+In some cases you might not want to customize the existing metadata editor pages. For example, if you would like to include information in item metadata that is specific to your organization's data management workflow, it might be best to keep all of that information on a separate page and leave the pages provided in the ArcGIS Pro metadata editor alone.
+
+**In this topic**
+* [Add a page that edits custom metadata elements](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Create-a-custom-page#Add-a-page-that-edits-custom-metadata-elements)
+
+## Add a page that edits custom metadata elements
+
 The following instructions outline how you would create a custom metadata editor page that begins mostly blank.
 
 1. Open the Visual Studio project created when you [built your first metadata editor add-in](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in). 
