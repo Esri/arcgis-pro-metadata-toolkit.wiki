@@ -3,7 +3,7 @@ One of the most common customizations that requires you to change a metadata edi
 **In this topic:**
 - [Understanding what page to change](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Change-the-values-in-a-list#Understanding-what-page-to-change)
 - [Update the metadata editor page](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Change-the-values-in-a-list#Update-the-metadata-editor-page)
-- [Reference an external file that defines codelist values](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Reference-an-external-file-that-defines-codelist-values)
+- [Reference an external file that defines codelist values](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki#Reference-an-external-file-that-defines-codelist-values)
 
 ## Understanding what page to change
 
