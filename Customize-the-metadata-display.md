@@ -42,7 +42,7 @@ For example, open the Visual Studio project created when you [built your first m
 
 XSLT stylesheets can also be referenced using a fully-qualified path to a mapped network drive that provides metadata or other organizational resources. They can also be referenced as a UNC path. While they can reference an XSLT that is available from a URL, accessing this resource via the Internet may cause a problem with performance and would not be able to be used when the Internet or Intranet is not available. 
 
-Build the CustomMetadataEditor project as described in [Build your first ArcGIS metadata editor add in](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in). An .esriAddinX file is created and automatically added to ArcGIS Pro.
+Build the CustomMetadataEditor1 project as described in [Build your first ArcGIS metadata editor add in](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in). An .esriAddinX file is created and automatically added to ArcGIS Pro.
 
 If you haven't selected the custom metadata editor's metadata style yet in ArcGIS Pro, start the application and click Settings on the Start Page. Click Options, and click the Metadata tab in the Options dialog box. Click the custom metadata style in the drop-down list, for example, CustomMetadataEditor1 Metadata Toolkit Editor, then click OK. 
 
@@ -137,7 +137,7 @@ The code stored in the metadata is passed to the template using the code paramet
 ```
 
 5. Save the changes to the codelist.xslt file and close it.
-6. Update the Config.daml file in your CustomMetadataEditor11 Visual Studio project to reference your local copy of the ArcGISProFull.xsl stylesheet in your C:\test folder. This change is illustrated in the example below. 
+6. Update the Config.daml file in your CustomMetadataEditor1 Visual Studio project to reference your local copy of the ArcGISProFull.xsl stylesheet in your C:\test folder. This change is illustrated in the example below. 
 
 ```xml
 <categories>
