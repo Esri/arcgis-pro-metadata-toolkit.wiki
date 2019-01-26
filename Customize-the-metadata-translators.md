@@ -324,131 +324,106 @@ The process of updating the XSLT stylesheets to import metadata is essentially t
 The steps below will walk you through both types of changes.
 
 1. Open the ISO19139_2ArcGIS.xslt file from your C:\test folder in Visual Studio or another application that can be used to edit XML documents.
-2. Locate the template that associates the Content Type codes stored in the metadata with a substitute value that is included in the exported metadata document to represent this value.
+2. Locate the template that associates the MD_CoverageContentTypeCode codes stored in the metadata with a substitute value that is included in the imported ArcGIS metadata document to represent this value.
 
 ```xml
-<xsl:template name="contentTypCode">
+<xsl:template name="MD_CoverageContentTypeCode">
+  <xsl:param name="source" />
   <xsl:choose>
-    <xsl:when test=". = '001'">
-      <xsl:text>image</xsl:text>
+    <xsl:when test="$source = 'image'">
+      <xsl:text>001</xsl:text>
     </xsl:when>
-    <xsl:when test=". = '002'">
-      <xsl:text>thematicClassification</xsl:text>
+    <xsl:when test="$source = 'thematicClassification'">
+      <xsl:text>002</xsl:text>
     </xsl:when>
-    <xsl:when test=". = '003'">
-      <xsl:text>physicalMeasurement</xsl:text>
+    <xsl:when test="$source = 'physicalMeasurement'">
+      <xsl:text>003</xsl:text>
     </xsl:when>
+    <xsl:otherwise>
+      <xsl:value-of select="$source"/>
+    </xsl:otherwise>
   </xsl:choose>
 </xsl:template>
 ```
 
-3. Add two additional xsl:when statements to cover the additional custom values that may be added to an item's metadata. If the custom values aren't recognized by this template, the content type value will not be exported.
+3. Add two additional xsl:when statements to cover the additional custom values that may be present in the imported metadata document. If the custom values aren't recognized by this template, the content type value will be imported, but if the metadata editor doesn't recognize those values, they will be eliminated from the item's ArcGIS metadata when this content is edited.
 
 ```xml
-<xsl:template name="contentTypCode">
+<xsl:template name="MD_CoverageContentTypeCode">
+  <xsl:param name="source" />
   <xsl:choose>
-    <xsl:when test=". = '001'">
-      <xsl:text>image</xsl:text>
+    <xsl:when test="$source = 'image'">
+      <xsl:text>001</xsl:text>
     </xsl:when>
-    <xsl:when test=". = '002'">
-      <xsl:text>thematicClassification</xsl:text>
+    <xsl:when test="$source = 'thematicClassification'">
+      <xsl:text>002</xsl:text>
     </xsl:when>
-    <xsl:when test=". = '003'">
-      <xsl:text>physicalMeasurement</xsl:text>
+    <xsl:when test="$source = 'physicalMeasurement'">
+      <xsl:text>003</xsl:text>
     </xsl:when>
-    <xsl:when test=". = '101'">
-      <xsl:text>predictedSurface</xsl:text>
+    <xsl:when test="$source = 'predictedSurface'">
+      <xsl:text>101</xsl:text>
     </xsl:when>
-    <xsl:when test=". = '102'">
-      <xsl:text>heatMap</xsl:text>
+    <xsl:when test="$source = 'heatMap'">
+      <xsl:text>102</xsl:text>
     </xsl:when>
+    <xsl:otherwise>
+      <xsl:value-of select="$source"/>
+    </xsl:otherwise>
   </xsl:choose>
 </xsl:template>
 ```
 
-4. Locate the XSLT template that determines how the codes associated with the MD_CoverageContentTypeCode codelist are exported. The bulk of the work is accomplished with the following statement. The namespaces that are required on the output metadata elements are not shown here to improve readability.
+Additional changes should not be required to the XSLT template that handles the gmd:contentType element.
+
+4. Next, locate the end of the metadataContent template, and add an xsl:if statement to handle the certificationStatus and certificationGroup elements. If either of these elements are present and have content, add a myData section to the ArcGIS metadata document.
 
 ```xml
-<xsl:when test="count (contentTyp/ContentTypCd/@value[. != '']) &gt; 1">
-  <xsl:for-each select="(contentTyp/ContentTypCd/@value[. != ''])[1]">
-    <xsl:variable name="code">
-      <xsl:call-template name="contentTypCode"/>
-    </xsl:variable>
-    <xsl:variable name="codelistID">http://www.isotc211.org/2005/resources/Codelist/gmxCodelists.xml#MD_CoverageContentTypeCode</xsl:variable>
-    <xsl:variable name="codespace">ISOTC211/19115</xsl:variable>
-    <xsl:if test="($code != '')">
-      <contentType ...>
-        <MD_CoverageContentTypeCode codeList="{$codelistID}" codeListValue="{$code}" codeSpace="{$codespace}">
-          <xsl:value-of select="$code"/>
-        </MD_CoverageContentTypeCode>
-      </contentType>
-    </xsl:if>
+<!-- MD_Metadata -->
+<xsl:template name="metadataContent">
+  <xsl:for-each select="gmd:fileIdentifier/gco:CharacterString[(. != '')]">
+    <mdFileID><xsl:value-of select="." /></mdFileID>
   </xsl:for-each>
-</xsl:when>
+  ...
+  <xsl:for-each select="gmd:metadataMaintenance/gmd:MD_MaintenanceInformation">
+    <mdMaint>
+      <xsl:call-template name="MD_MaintenanceInformation" />
+    </mdMaint>
+  </xsl:for-each>
+  <xsl:if test="gmd:identificationInfo/gmd:MD_DataIdentification[(gmd:certificationStatus/gmd:COM_CertStatusCode/@codeListValue != '') or (gmd:certificationGroup != '')]">
+    <myData>
+    </myData>
+  </xsl:if>
+</xsl:template>
 ```
 
-This template assumes that each coded value associated with the Content Type element is derived from the ISO 19115 metadata standard. When the two additional custom values that are associated with various ArcGIS raster outputs are exported, they should instead be associated with Esri identifiers.
-
-The coded value stored in the metadata is placed into the code variable. The other variables are set to always represent specific values associated with the ISO 19115 metadata standard. 
-
-The xsl:if statement determines that if the metadata element isn't empty, the output will contain the coded value, and the specified identifiers associated with that value. Options must be added to set the identifier variables appropriately for the standard and custom coded values. 
-
-3. Add an xsl:choose statement within the codelistID xsl:variable declaration. Move the current URL that is always specified into the xsl:otherwise statement. Include a test for the xsl:when statement that checks to see if the code provided is greater than 100, and if so specify the URL http://arcgis.com instead.
+5. Within the myData ArcGIS metadata element, add a new xsl:for-each statement to handle the certificationStatus element. Select the value from the source metadata document's codeListValue attribute, and place it in the trackingStatus element in the item's ArcGIS metadata.
 
 ```xml
-<xsl:variable name="codelistID">
-  <xsl:choose>
-    <xsl:when test="(. &gt; 100)">http://arcgis.com</xsl:when>
-    <xsl:otherwise>http://www.isotc211.org/2005/resources/Codelist/gmxCodelists.xml#MD_CoverageContentTypeCode</xsl:otherwise>
-  </xsl:choose>
-</xsl:variable>
+<xsl:if test="gmd:identificationInfo/gmd:MD_DataIdentification[(gmd:certificationStatus/gmd:COM_CertStatusCode/@codeListValue != '') or (gmd:certificationGroup != '')]">
+  <myData>
+    <xsl:for-each select="gmd:certificationGroup/gco:CharacterString">
+      <trackingPosition>
+        <xsl:value-of select="." />
+      </trackingPosition>
+    </xsl:for-each>
+  </myData>
+</xsl:if>
 ```
 
-4. Repeat the above process for the codespace xsl:variable declaration. Add an xsl:choose statement within to assign the text "ArcGIS" as the codespace if the code provided is greater than 100, and move the current text that is always specified into the xsl:otherwise statement. 
+6. Within the myData ArcGIS metadata element, add a new xsl:for-each statement to handle the certificationStatus element. Select the value from the source metadata document's codeListValue attribute, and place it in the trackingStatus element in the item's ArcGIS metadata.
 
 ```xml
-<xsl:variable name="codelistID">
-  <xsl:choose>
-    <xsl:when test="(. &gt; 100)">ArcGIS</xsl:when>
-    <xsl:otherwise>ISOTC211/19115</xsl:otherwise>
-  </xsl:choose>
-</xsl:variable>
-```
-
-5. Next, locate the place in the exporter where any value the ArcGIS metadata element idStatus is handled during export. Following its xsl:for-each statement, add a new xsl:for-each statement that handles the custom tracking information content, if it is present. Within that, add a separate xsl:for-each statement that selects and handles each of the custom tracking elements, if they are present and have content.
-
-```xml
-<xsl:for-each select="/metadata/myData">
-  <xsl:for-each select="trackingStatus[. != '']">
-  </xsl:for-each>
-  <xsl:for-each select="trackingPosition[. != '']">
-  </xsl:for-each>
-</xsl:for-each>
-```
-
-6. For the trackingStatus element, place its value into a variable. Use an xsl:if statement to ensure a value is present. If so, add elements to the XML output that contain this value. 
-
-```xml
-<xsl:for-each select="/metadata/myData">
-  <xsl:for-each select="trackingStatus[. != '']">
-    <xsl:variable name="code"><xsl:value-of select="."/></xsl:variable>
-    <xsl:if test="($code != '')">
-      <certificationStatus>
-        <COM_CertStatusCode>
-          <xsl:value-of select="$code"/>
-        </COM_CertStatusCode>
-      </certificationStatus>
-    </xsl:if>
-  </xsl:for-each>
-  <xsl:for-each select="trackingPosition[. != '']">
-  </xsl:for-each>
-</xsl:for-each>
-```
-
-The output XML elements must be associated with all of the namespaces as determined by the ISO 19139 metadata implementation specification's requirements. These namespace declarations must be made on the certificationStatus element, but were omitted in the code shown above for readability. If the namespace declarations are omitted on output elements, the XSLT transformation will not complete successfully. They need to be specified as follows:
-
-```xml
-<certificationStatus xmlns="http://www.isotc211.org/2005/gmd" xmlns:gco="http://www.isotc211.org/2005/gco" xmlns:gts="http://www.isotc211.org/2005/gts" xmlns:srv="http://www.isotc211.org/2005/srv" xmlns:gml="http://www.opengis.net/gml" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<xsl:if test="gmd:identificationInfo/gmd:MD_DataIdentification[(gmd:certificationStatus/gmd:COM_CertStatusCode/@codeListValue != '') or (gmd:certificationGroup != '')]">
+  <myData>
+    <xsl:for-each select="gmd:certificationGroup/gco:CharacterString">
+      ...
+    </xsl:for-each>
+    <xsl:for-each select="gmd:identificationInfo/gmd:MD_DataIdentification/gmd:certificationStatus/gmd:COM_CertStatusCode">
+      <trackingStatus><xsl:value-of select="@codeListValue"/></trackingStatus>
+    </xsl:for-each>
+  </myData>
+</xsl:if>
 ```
 
 7. In ISO 19139 metadata, coded values are expected to have a codespace that indicates the origin of the coded value specification, as well as the codelist's identifier. These custom values represent a custom codelist that might be included in a community profile. Add codespace, codeList, and codeListValue attributes to the output elements. The codespace and codeList attributes should provide suitable references for the community profile that is being followed. 
