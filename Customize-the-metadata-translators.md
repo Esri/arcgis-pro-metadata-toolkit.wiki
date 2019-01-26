@@ -81,7 +81,49 @@ Also, suppose the values added on the [custom metadata editor page](https://gith
 The steps below will walk you through both types of changes.
 
 1. Open the ArcGIS_2ISO19139custom.xslt file from your C:\test folder in Visual Studio or another application that can be used to edit XML documents.
-2. Locate the XSLT template that determines how the codes associated with the MD_CoverageContentTypeCode codelist are exported. The bulk of the work is accomplished with the following statement. The namespaces that are required on the output metadata elements are not shown here to improve readability.
+2. Locate the template that associates the Content Type codes stored in the metadata with a substitute value that is included in the exported metadata document to represent this value.
+
+```xml
+<xsl:template name="contentTypCode">
+  <xsl:choose>
+    <xsl:when test=". = '001'">
+      <xsl:text>image</xsl:text>
+    </xsl:when>
+    <xsl:when test=". = '002'">
+      <xsl:text>thematicClassification</xsl:text>
+    </xsl:when>
+    <xsl:when test=". = '003'">
+      <xsl:text>physicalMeasurement</xsl:text>
+    </xsl:when>
+  </xsl:choose>
+</xsl:template>
+```
+
+3. Add two additional xsl:when statements to cover the additional custom values that may be added to an item's metadata. If the custom values aren't recognized by this template, the content type value will not be exported.
+
+```xml
+<xsl:template name="contentTypCode">
+  <xsl:choose>
+    <xsl:when test=". = '001'">
+      <xsl:text>image</xsl:text>
+    </xsl:when>
+    <xsl:when test=". = '002'">
+      <xsl:text>thematicClassification</xsl:text>
+    </xsl:when>
+    <xsl:when test=". = '003'">
+      <xsl:text>physicalMeasurement</xsl:text>
+    </xsl:when>
+    <xsl:when test=". = '101'">
+      <xsl:text>predictedSurface</xsl:text>
+    </xsl:when>
+    <xsl:when test=". = '102'">
+      <xsl:text>heatMap</xsl:text>
+    </xsl:when>
+  </xsl:choose>
+</xsl:template>
+```
+
+4. Locate the XSLT template that determines how the codes associated with the MD_CoverageContentTypeCode codelist are exported. The bulk of the work is accomplished with the following statement. The namespaces that are required on the output metadata elements are not shown here to improve readability.
 
 ```xml
 <xsl:when test="count (contentTyp/ContentTypCd/@value[. != '']) &gt; 1">
