@@ -66,11 +66,11 @@ If you haven't selected the custom metadata editor's metadata style yet in ArcGI
 
 After this change, when you click Import in the Metadata group on the Catalog tab on the ribbon, your custom metadata importer becomes available as an option in the "Type of metadata to import" drop-down list. 
 
-![Display metadata as an XML document](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/gh-pages/images/custom_metadata_display_xml.png "Display metadata as an XML document")
+![Custom importer](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/gh-pages/images/custom_translator_import.png "Custom importer")
 
 Also, when you click Export in the Metadata group on the Catalog tab on the ribbon, your custom metadata exporter becomes available as an option in the "Type of metadata to export" drop-down list. These changes take effect immediately.
 
-![Display metadata as an XML document](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/gh-pages/images/custom_metadata_display_xml.png "Display metadata as an XML document")
+![Custom exporter](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/gh-pages/images/custom_translator_export.png "Custom exporter")
 
 ## Customize a metadata exporter
 
@@ -150,21 +150,172 @@ The coded value stored in the metadata is placed into the code variable. The oth
 
 The xsl:if statement determines that if the metadata element isn't empty, the output will contain the coded value, and the specified identifiers associated with that value. Options must be added to set the identifier variables appropriately for the standard and custom coded values. 
 
-3. Add an xsl:choose statement within the codelistID xsl:variable declaration. Include a test for the xsl:when statement
+3. Add an xsl:choose statement within the codelistID xsl:variable declaration. Move the current URL that is always specified into the xsl:otherwise statement. Include a test for the xsl:when statement that checks to see if the code provided is greater than 100, and if so specify the URL http://arcgis.com instead.
 
 ```xml
-<xsl:variable name="codelistID">http://www.isotc211.org/2005/resources/Codelist/gmxCodelists.xml#MD_CoverageContentTypeCode
+<xsl:variable name="codelistID">
   <xsl:choose>
-    <xsl:when test=""></xsl:when>
-    <xsl:otherwise></xsl:otherwise>
+    <xsl:when test="(. &gt; 100)">http://arcgis.com</xsl:when>
+    <xsl:otherwise>http://www.isotc211.org/2005/resources/Codelist/gmxCodelists.xml#MD_CoverageContentTypeCode</xsl:otherwise>
   </xsl:choose>
 </xsl:variable>
 ```
 
-5. Save the changes to the codelist.xslt file and close it.
+4. Repeat the above process for the codespace xsl:variable declaration. Add an xsl:choose statement within to assign the text "ArcGIS" as the codespace if the code provided is greater than 100, and move the current text that is always specified into the xsl:otherwise statement. 
 
+```xml
+<xsl:variable name="codelistID">
+  <xsl:choose>
+    <xsl:when test="(. &gt; 100)">ArcGIS</xsl:when>
+    <xsl:otherwise>ISOTC211/19115</xsl:otherwise>
+  </xsl:choose>
+</xsl:variable>
+```
 
-An example of a custom metadata translator is provided with this toolkit. A custom Translator configuration file is provided, which references the custom XSLT transformation. The XSLT transformation that actually exports the metadata content was created by copying ArcGIS2FGDC.xsl and modifying the copied file. Handling for the Metadata Standard Name element, metstdn, and Metadata Standard Version element, metstdv, is changed to record a custom metadata profile name in those elements instead of the name and version of the base CSDGM metadata standard when metadata is exported. Elements are also added on export to identify the document that defines the custom CSDGM profile associated with the custom metadata style.
+5. Next, locate the place in the exporter where any value the ArcGIS metadata element idStatus is handled during export. Following its xsl:for-each statement, add a new xsl:for-each statement that handles the custom tracking information content, if it is present. Within that, add a separate xsl:for-each statement that selects and handles each of the custom tracking elements, if they are present and have content.
+
+```xml
+<xsl:for-each select="/metadata/myData">
+  <xsl:for-each select="trackingStatus[. != '']">
+  </xsl:for-each>
+  <xsl:for-each select="trackingPosition[. != '']">
+  </xsl:for-each>
+</xsl:for-each>
+```
+
+6. For the trackingStatus element, place its value into a variable. Use an xsl:if statement to ensure a value is present. If so, add elements to the XML output that contain this value. 
+
+```xml
+<xsl:for-each select="/metadata/myData">
+  <xsl:for-each select="trackingStatus[. != '']">
+    <xsl:variable name="code"><xsl:value-of select="."/></xsl:variable>
+    <xsl:if test="($code != '')">
+      <certificationStatus>
+        <COM_CertStatusCode>
+          <xsl:value-of select="$code"/>
+        </COM_CertStatusCode>
+      </certificationStatus>
+    </xsl:if>
+  </xsl:for-each>
+  <xsl:for-each select="trackingPosition[. != '']">
+  </xsl:for-each>
+</xsl:for-each>
+```
+
+The output XML elements must be associated with all of the namespaces as determined by the ISO 19139 metadata implementation specification's requirements. These namespace declarations must be made on the certificationStatus element, but were omitted in the code shown above for readability. If the namespace declarations are omitted on output elements, the XSLT transformation will not complete successfully. They need to be specified as follows:
+
+```xml
+<certificationStatus xmlns="http://www.isotc211.org/2005/gmd" xmlns:gco="http://www.isotc211.org/2005/gco" xmlns:gts="http://www.isotc211.org/2005/gts" xmlns:srv="http://www.isotc211.org/2005/srv" xmlns:gml="http://www.opengis.net/gml" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+```
+
+7. In ISO 19139 metadata, coded values are expected to have a codespace that indicates the origin of the coded value specification, as well as the codelist's identifier. These custom values represent a custom codelist that might be included in a community profile. Add codespace, codeList, and codeListValue attributes to the output elements. The codespace and codeList attributes should provide suitable references for the community profile that is being followed. 
+
+```xml
+<xsl:for-each select="/metadata/myData">
+  <xsl:for-each select="trackingStatus[. != '']">
+    <xsl:variable name="code"><xsl:value-of select="."/></xsl:variable>
+    <xsl:if test="($code != '')">
+      <certificationStatus>
+        <COM_CertStatusCode codeList="CommunityCertificationTracking" codeListValue="{$code}" codeSpace="CommunityStandard">
+          <xsl:value-of select="$code"/>
+        </COM_CertStatusCode>
+      </certificationStatus>
+    </xsl:if>
+  </xsl:for-each>
+  <xsl:for-each select="trackingPosition[. != '']">
+  </xsl:for-each>
+</xsl:for-each>
+```
+
+The final result for the trackingStatus element is represented below:
+
+```xml
+<xsl:for-each select="/metadata/myData">
+  <xsl:for-each select="trackingStatus[. != '']">
+    <xsl:variable name="code"><xsl:value-of select="."/></xsl:variable>
+    <xsl:if test="($code != '')">
+      <certificationStatus xmlns="http://www.isotc211.org/2005/gmd" xmlns:gco="http://www.isotc211.org/2005/gco" xmlns:gts="http://www.isotc211.org/2005/gts" xmlns:srv="http://www.isotc211.org/2005/srv" xmlns:gml="http://www.opengis.net/gml" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <COM_CertStatusCode codeList="CommunityCertificationTracking" codeListValue="{$code}" codeSpace="CommunityStandard">
+          <xsl:value-of select="$code"/>
+        </COM_CertStatusCode>
+      </certificationStatus>
+    </xsl:if>
+  </xsl:for-each>
+  <xsl:for-each select="trackingPosition[. != '']">
+  </xsl:for-each>
+</xsl:for-each>
+```
+
+8. Add similar handling for the trackingPosition element. Since this custom element is a text string, place its content into a gco:CharacterString element as specified by the ISO 19139 metadata implementation specification.  
+
+```xml
+<xsl:for-each select="/metadata/myData">
+  <xsl:for-each select="trackingStatus[. != '']">
+    ...
+  </xsl:for-each>
+  <xsl:for-each select="trackingPosition[. != '']">
+    <certificationGroup>
+      <gco:CharacterString>
+        <xsl:value-of select="."/>
+      </gco:CharacterString>
+    </certificationGroup>
+  </xsl:for-each>
+</xsl:for-each>
+```
+
+With the required output namespaces are added to the output elements, the final result for the trackingPosition element is represented below:
+
+```xml
+<xsl:for-each select="/metadata/myData">
+  <xsl:for-each select="trackingStatus[. != '']">
+    ...
+  </xsl:for-each>
+  <xsl:for-each select="trackingPosition[. != '']">
+        <certificationGroup xmlns="http://www.isotc211.org/2005/gmd" xmlns:gco="http://www.isotc211.org/2005/gco" xmlns:gts="http://www.isotc211.org/2005/gts" xmlns:srv="http://www.isotc211.org/2005/srv" xmlns:gml="http://www.opengis.net/gml" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+          <gco:CharacterString>
+            <xsl:value-of select="."/>
+          </gco:CharacterString>
+        </certificationGroup>
+  </xsl:for-each>
+</xsl:for-each>
+```
+
+9. Save the changes to the ArcGIS_2ISO19139custom.xslt file and close it.
+10. Open a project, and in the Catalog view, browse to and select an item with metadata content that was added by the custom metadata editor pages. 
+11. On the Catalog tab on the ribbon, in the Metadata group, click Export. Click the Type of metadata to export drop-down list and click CustomMetadataEditor1 Metadata Toolkit Editor.
+12. In the Export metadata to text box, type the path and file name of the output XML file that will be created, e.g. "C:\test\itemMetadata_export.xml", and click OK.
+13. In Windows Explorer, browse to the output location and open the output XML file in Visual Studio or another application that can be used to edit XML documents. The XML file includes the following content
+
+```xml
+<MD_Metadata xmlns="http://www.isotc211.org/2005/gmd" xmlns:gco="http://www.isotc211.org/2005/gco" xmlns:gts="http://www.isotc211.org/2005/gts" xmlns:srv="http://www.isotc211.org/2005/srv" xmlns:gml="http://www.opengis.net/gml" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  ...
+  <identificationInfo>
+    <MD_DataIdentification>
+      ...
+      <certificationStatus>
+        <COM_CertStatusCode codeList="CommunityCertificationTracking" codeListValue="reviewed" codeSpace="CommunityStandard">reviewed</COM_CertStatusCode>
+      </certificationStatus>
+      <certificationGroup>
+        <gco:CharacterString>Dept. 200</gco:CharacterString>
+      </certificationGroup>
+      ...
+    </MD_DataIdentification>
+  </identificationInfo>
+  <contentInfo>
+    <MD_CoverageDescription>
+      <attributeDescription>
+        <gco:RecordType>estimate</gco:RecordType>
+      </attributeDescription>
+      <contentType>
+        <MD_CoverageContentTypeCode codeList="http://arcgis.com" codeListValue="heatMap" codeSpace="ArcGIS">heatMap</MD_CoverageContentTypeCode>
+      </contentType>
+      ...
+    </MD_CoverageDescription>
+  </contentInfo>
+  ...
+</MD_Metadata>
+```
+
 
 To use this translator, store a copy of the XSLT file in the <ArcGIS Installation Location>\Metadata\Translator\Transforms folder, and store a copy of the translator XML file in the <ArcGIS Installation Location>\Metadata\Translator folder. Then create a custom metadata style that uses this translator to export metadata. 
 
