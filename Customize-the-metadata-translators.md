@@ -323,7 +323,7 @@ The process of updating the XSLT stylesheets to import metadata is essentially t
 
 The steps below will walk you through both types of changes.
 
-1. Open the ISO19139_2ArcGIS.xslt file from your C:\test folder in Visual Studio or another application that can be used to edit XML documents.
+1. Open the ISO19139_2ArcGIScustom.xslt file from your C:\test folder in Visual Studio or another application that can be used to edit XML documents.
 2. Locate the template that associates the MD_CoverageContentTypeCode codes stored in the metadata with a substitute value that is included in the imported ArcGIS metadata document to represent this value.
 
 ```xml
@@ -426,84 +426,12 @@ Additional changes should not be required to the XSLT template that handles the 
 </xsl:if>
 ```
 
-7. In ISO 19139 metadata, coded values are expected to have a codespace that indicates the origin of the coded value specification, as well as the codelist's identifier. These custom values represent a custom codelist that might be included in a community profile. Add codespace, codeList, and codeListValue attributes to the output elements. The codespace and codeList attributes should provide suitable references for the community profile that is being followed. 
-
-```xml
-<xsl:for-each select="/metadata/myData">
-  <xsl:for-each select="trackingStatus[. != '']">
-    <xsl:variable name="code"><xsl:value-of select="."/></xsl:variable>
-    <xsl:if test="($code != '')">
-      <certificationStatus>
-        <COM_CertStatusCode codeList="CommunityCertificationTracking" codeListValue="{$code}" codeSpace="CommunityStandard">
-          <xsl:value-of select="$code"/>
-        </COM_CertStatusCode>
-      </certificationStatus>
-    </xsl:if>
-  </xsl:for-each>
-  <xsl:for-each select="trackingPosition[. != '']">
-  </xsl:for-each>
-</xsl:for-each>
-```
-
-The final result for the trackingStatus element is represented below:
-
-```xml
-<xsl:for-each select="/metadata/myData">
-  <xsl:for-each select="trackingStatus[. != '']">
-    <xsl:variable name="code"><xsl:value-of select="."/></xsl:variable>
-    <xsl:if test="($code != '')">
-      <certificationStatus xmlns="http://www.isotc211.org/2005/gmd" xmlns:gco="http://www.isotc211.org/2005/gco" xmlns:gts="http://www.isotc211.org/2005/gts" xmlns:srv="http://www.isotc211.org/2005/srv" xmlns:gml="http://www.opengis.net/gml" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-        <COM_CertStatusCode codeList="CommunityCertificationTracking" codeListValue="{$code}" codeSpace="CommunityStandard">
-          <xsl:value-of select="$code"/>
-        </COM_CertStatusCode>
-      </certificationStatus>
-    </xsl:if>
-  </xsl:for-each>
-  <xsl:for-each select="trackingPosition[. != '']">
-  </xsl:for-each>
-</xsl:for-each>
-```
-
-8. Add similar handling for the trackingPosition element. Since this custom element is a text string, place its content into a gco:CharacterString element as specified by the ISO 19139 metadata implementation specification.  
-
-```xml
-<xsl:for-each select="/metadata/myData">
-  <xsl:for-each select="trackingStatus[. != '']">
-    ...
-  </xsl:for-each>
-  <xsl:for-each select="trackingPosition[. != '']">
-    <certificationGroup>
-      <gco:CharacterString>
-        <xsl:value-of select="."/>
-      </gco:CharacterString>
-    </certificationGroup>
-  </xsl:for-each>
-</xsl:for-each>
-```
-
-With the required output namespaces are added to the output elements, the final result for the trackingPosition element is represented below:
-
-```xml
-<xsl:for-each select="/metadata/myData">
-  <xsl:for-each select="trackingStatus[. != '']">
-    ...
-  </xsl:for-each>
-  <xsl:for-each select="trackingPosition[. != '']">
-        <certificationGroup xmlns="http://www.isotc211.org/2005/gmd" xmlns:gco="http://www.isotc211.org/2005/gco" xmlns:gts="http://www.isotc211.org/2005/gts" xmlns:srv="http://www.isotc211.org/2005/srv" xmlns:gml="http://www.opengis.net/gml" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-          <gco:CharacterString>
-            <xsl:value-of select="."/>
-          </gco:CharacterString>
-        </certificationGroup>
-  </xsl:for-each>
-</xsl:for-each>
-```
-
-9. Save the changes to the ArcGIS_2ISO19139custom.xslt file and close it.
-10. Ensure you are using the CustomMetadataEditor1 Metadata Toolkit Editor metadata style in ArcGIS Pro.
-11. Open a project, and in the Catalog view, browse to and select an item with metadata content that was added by the custom metadata editor pages. 
-12. On the Catalog tab on the ribbon, in the Metadata group, click Export. Click the Type of metadata to export drop-down list and click CustomMetadataEditor1 Metadata Toolkit Editor.
-13. In the Export metadata to text box, type the path and file name of the output XML file that will be created, e.g. "C:\test\itemMetadata_export.xml", and click OK.
-14. In Windows Explorer, browse to the output location and open the output XML file in Visual Studio or another application that can be used to edit XML documents. The XML file includes the following content
+7. Save the changes to the ISO19139_2ArcGIScustom.xslt file and close it.
+8. Ensure you are using the CustomMetadataEditor1 Metadata Toolkit Editor metadata style in ArcGIS Pro.
+9. Open a project, and in the Catalog view, browse to and select an item with metadata content that was added by the custom metadata editor pages. 
+10. On the Catalog tab on the ribbon, in the Metadata group, click Import. Click the Type of metadata to export drop-down list and click CustomMetadataEditor1 Metadata Toolkit Editor.
+11. In the Import metadata from text box, type the path and file name of the output XML file that was created by the custom metadata exporter, e.g. "C:\test\itemMetadata_export.xml", and click OK.
+12. In Windows Explorer, browse to the output location and open the output XML file in Visual Studio or another application that can be used to edit XML documents. The XML file includes the following content
 
 ```xml
 <MD_Metadata xmlns="http://www.isotc211.org/2005/gmd" xmlns:gco="http://www.isotc211.org/2005/gco" xmlns:gts="http://www.isotc211.org/2005/gts" xmlns:srv="http://www.isotc211.org/2005/srv" xmlns:gml="http://www.opengis.net/gml" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
@@ -534,4 +462,3 @@ With the required output namespaces are added to the output elements, the final 
   ...
 </MD_Metadata>
 ```
-
