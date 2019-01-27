@@ -37,7 +37,7 @@ _NOTE: The file name is spelled incorrectly in the Visual Studio project as MD_C
 
 3. By default, when an XAML page opens, its display is split. You see both the Design pane and the XAML pane associated with the page. Click the Swap Panes button to put the XAML pane on top, and click the Collapse Pane button to hide the Design pane.
 
-    If you are exploring the CustomMetadataEditor project’s pages, the Design pane can help you determine if you have found the XAML page you want to modify. However, all modifications to a page must be performed by directly editing its XAML definition. Edits should not be made using the Design pane. The custom controls built for the ArcGIS metadata editor are not created to work in the Design pane—warnings may appear only in the Design pane that do not appear elsewhere, and which don’t affect how the page operates once it has been compiled. When you know you have found the XAML page you want to edit, close the Design pane. You can optionally set Visual Studio to always open XAML pages as XML only; this way, you don’t have to hide the Design pane every time you open a page.
+    If you are exploring the CustomMetadataEditor1 project’s pages, the Design pane can help you determine if you have found the XAML page you want to modify. However, all modifications to a page must be performed by directly editing its XAML definition. Edits should not be made using the Design pane. The custom controls built for the ArcGIS metadata editor are not created to work in the Design pane—warnings may appear only in the Design pane that do not appear elsewhere, and which don’t affect how the page operates once it has been compiled. When you know you have found the XAML page you want to edit, close the Design pane. You can optionally set Visual Studio to always open XAML pages as XML only; this way, you don’t have to hide the Design pane every time you open a page.
 
 4. Comment out the existing codelist that is included in the list of resources available on the MD_CoverageDescriptionBase.xaml page. 
 
@@ -194,7 +194,7 @@ The Empty option clearly indicates that a value has not been selected in the lis
 <page class="CustomMetadataEditor1.Pages.MTK_ContentInformation">
 ```
 
-13. As described in [Build your first ArcGIS Pro metadata editor](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in), build the CustomMetadataEditor project. Make sure there are no errors that prevent the project from building successfully. An .esriAddinX file is created and automatically added to ArcGIS Pro.  
+13. As described in [Build your first ArcGIS Pro metadata editor](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in), build the CustomMetadataEditor1 project. Make sure there are no errors that prevent the project from building successfully. An .esriAddinX file is created and automatically added to ArcGIS Pro.  
 
 14. Start ArcGIS Pro and set the application to use the custom metadata style provided by the add-in you just built. Click Settings on the Start Page and click Options. In the Options dialog box, click the Metadata tab. Click the custom metadata style in the drop-down list, for example, "CustomMetadataEditor1 Metadata Toolkit Editor", then click OK.
 
@@ -237,7 +237,7 @@ If someone has determined what metadata codelists should have what values and th
 </codelists>
 ```
 
-3. Open the MD_CoverageDescriptionBase.xaml file in your CustomMetadataEditor Visual Studio project.
+3. Open the MD_CoverageDescriptionBase.xaml file in your CustomMetadataEditor1 Visual Studio project.
 4. In the UserControl.Resources section of the page, locate the XmlDataProvider with the Key MD_CoverageContentTypeCode that was created and modified in the steps above. 
 5. Add a Source attribute to the XmlDataProvider element. Its value should provide the path to the file, as illustrated below. 
 
@@ -271,7 +271,7 @@ If someone has determined what metadata codelists should have what values and th
 ```
 
 8. Save the changes that have been made to the MD_CoverageDescriptionBase.xaml page.
-9. Build the CustomMetadataEditor project. Make sure there are no errors that prevent the project from building successfully. 
+9. Build the CustomMetadataEditor1 project. Make sure there are no errors that prevent the project from building successfully. 
 10. Start ArcGIS Pro and set the application to use the custom metadata style provided by the add-in you just built. 
 11. Open a project and open a Catalog view. Make sure the Details panel is open.
 12. Click Project in the Catalog view's Contents pane to edit the project's metadata. 
@@ -289,7 +289,7 @@ Alternatively, you can compile the custom codelist XML file into the custom meta
 
 To include the codelist XML file in the add-in, follow the steps below.
 
-16. Right-click the CustomMetadataEditor project, point to Add, then click New Folder. Give the new folder an appropriate name, such as Codelists.
+16. Right-click the CustomMetadataEditor1 project, point to Add, then click New Folder. Give the new folder an appropriate name, such as Codelists.
 17. In Windows Explorer, browse to the location where you stored the file created in step 1 such as C:\test, and copy the custom_codelist.xml file.
 18. Browse to the new Codelists folder in the Visual Studio project's directory, and paste the file.
 19. In Visual Studio, right-click the Codelists folder, point to Add, then click Existing Item. The Add Existing Item dialog box appears.
