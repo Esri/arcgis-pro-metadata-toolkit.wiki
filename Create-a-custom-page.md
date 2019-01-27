@@ -201,7 +201,7 @@ Learn how to [customize the metadata display](https://github.com/ArcGIS/arcgis-p
 
 16. On the XAML page, controls that allow you to manipulate the metadata content will be added to the stack panel below the Label that provides the page title. 
 
-    Because more than one control will be used to edit a set of metadata elements that begin with the same XPath, and those values should be placed in the same group in the item's metadata, these controls should be organized and positioned on the page within a list box. The ListBox control identifies the base XPath from which its controls will operate: /metadata/myData. Because there are multiple controls in the group, add a stack panel inside the ListBox as illustrated below. 
+    Because more than one control will be used to edit a set of metadata elements that begin with the same XPath, and those values should be placed in the same group in the item's metadata, these controls should be organized and positioned on the page within a list box. The ListBox control identifies the base XPath from which its controls will operate: /metadata/custom/myData. Because there are multiple controls in the group, add a stack panel inside the ListBox as illustrated below. 
 
 ```xml
 <Grid Style="{DynamicResource EditorFrontPageStyle}">
