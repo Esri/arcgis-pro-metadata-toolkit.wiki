@@ -116,10 +116,12 @@ namespace CustomMetadataEditor1.Pages
         <x:XData>
           <ANY xmlns="">
             <metadata>
-              <myData>
-                <trackingPosition>0000</trackingPosition>
-                <trackingStatus>editing</trackingStatus>
-              </myData>
+              <custom>
+                <myData>
+                  <trackingPosition>0000</trackingPosition>
+                  <trackingStatus>editing</trackingStatus>
+                </myData>
+              </custom>
             </metadata>
           </ANY>
         </x:XData>
@@ -129,7 +131,7 @@ namespace CustomMetadataEditor1.Pages
 </p:EditorPage>
 ```
 
-In this example, the custom metadata elements trackingPosition and trackingStatus are added to a custom myData section in the item’s metadata and the elements include default values. Custom metadata elements are allowed in ArcGIS metadata. They must be added within a separate section of the ArcGIS metadata XML document that is unique for your organization. The XSLT stylesheet used to display metadata must be updated later to show any information the custom elements contain. 
+In this example, the custom metadata elements trackingPosition and trackingStatus are added to a custom myData section in the item’s metadata and the elements include default values. Custom metadata elements are allowed in ArcGIS metadata. They must be added within a separate section of the ArcGIS metadata XML document inside the "custom" metadata element. Within this section, your content should be provided within a root element that is unique for your organization; in this example it is "myData". The XSLT stylesheet used to display metadata must be updated later to show any information the custom elements contain. 
 
 Learn how to [customize the metadata display](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Customize-the-metadata-display)
 
@@ -210,7 +212,7 @@ Learn how to [customize the metadata display](https://github.com/ArcGIS/arcgis-p
 
     <!-- custom metadata elements -->
     <ListBox Style="{DynamicResource EditorNoScrollListBoxStyle}"
-             ItemsSource="{Binding XPath=/metadata/myData}">
+             ItemsSource="{Binding XPath=/metadata/custom/myData}">
       <ListBox.ItemTemplate>
         <DataTemplate>
           <StackPanel>
@@ -227,7 +229,7 @@ Learn how to [customize the metadata display](https://github.com/ArcGIS/arcgis-p
 
     Set the Label control’s Content attribute to use the CUSTOM_TRK_POSITION string resource. Set the controls to use the same style as other controls in the editor. 
 
-    Complete the binding to the metadata XML document by specifying the remainder of the XPath for the metadata element associated with the TextBox control. Set the TextBox control’s XPath to trackingPosition. Any text provided with this control will be stored in the metadata XML document in the following location: /metadata/myData/trackingPosition. 
+    Complete the binding to the metadata XML document by specifying the remainder of the XPath for the metadata element associated with the TextBox control. Set the TextBox control’s XPath to trackingPosition. Any text provided with this control will be stored in the metadata XML document in the following location: /metadata/custom/myData/trackingPosition. 
 
 ```xml
 <StackPanel>
@@ -237,7 +239,7 @@ Learn how to [customize the metadata display](https://github.com/ArcGIS/arcgis-p
 
   <!-- custom metadata elements -->
   <ListBox Style="{DynamicResource EditorNoScrollListBoxStyle}"
-            ItemsSource="{Binding XPath=/metadata/myData}">
+            ItemsSource="{Binding XPath=/metadata/custom/myData}">
     <ListBox.ItemTemplate>
       <DataTemplate>
         <StackPanel>
@@ -265,11 +267,11 @@ Learn how to [customize the metadata display](https://github.com/ArcGIS/arcgis-p
 
     The values that will appear in the drop-down list were defined as a resource for this page in the XmlDataProvider with the Key OrgStatusCodes. To display these values in the list, set the ComboBox control’s ItemsSource property to use the resource with the OrgStatusCodes Key, and use its XPath property to select data from the status elements in that resource. The values in the XmlDataProvider's status elements will appear in the list.
 
-    Meanwhile, the ComboBox.SelectedValue binding determines where the selected value will be stored in the item’s metadata. Its XPath property specifies the remainder of the XPath that was started by the ListBox; when set to trackingStatus, the value selected in the ComboBox will be stored in the metadata XML document in the following location: /metadata/myData/trackingStatus. Both the trackingPosition and trackingStatus elements will reside within the same myData element.
+    Meanwhile, the ComboBox.SelectedValue binding determines where the selected value will be stored in the item’s metadata. Its XPath property specifies the remainder of the XPath that was started by the ListBox; when set to trackingStatus, the value selected in the ComboBox will be stored in the metadata XML document in the following location: /metadata/custom/myData/trackingStatus. Both the trackingPosition and trackingStatus elements will reside within the same myData element.
 
 ```xml
 <ListBox Style="{DynamicResource EditorNoScrollListBoxStyle}"
-          ItemsSource="{Binding XPath=/metadata/myData}">
+          ItemsSource="{Binding XPath=/metadata/custom/myData}">
   <ListBox.ItemTemplate>
     <DataTemplate>
       <StackPanel>
