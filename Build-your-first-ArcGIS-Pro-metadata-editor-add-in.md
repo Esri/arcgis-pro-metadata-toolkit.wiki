@@ -19,7 +19,7 @@ The following steps are required to build and test the toolkit’s custom metada
 2. In the **New Project** dialog box, click **Installed > Visual C# > ArcGIS** on the left.
 3. Click ArcGIS Pro Metadata Toolkit in the list.
     - ![New Metadata Toolkit Project](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/raw/gh-pages/images/verify_toolkit_installed.png "New Metadata Toolkit Project")
-4. At the bottom of the New Project dialog box, provide a name for the project such as CustomMetadataEditor1, and a location such as C:\test\ProCustomMetadataEditor.
+4. At the bottom of the New Project dialog box, provide a name for the project such as CustomMetadataEditor1, and a location such as C:\test\ProCustomMetadataEditor1.
 5. Click OK.
     - A new project is created that contains all of the metadata editor pages included with the toolkit as well as a new blank custom page.
 6. Build this project.
