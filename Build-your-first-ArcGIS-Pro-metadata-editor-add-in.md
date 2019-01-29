@@ -1,9 +1,9 @@
 **In this topic**
-* [Overview](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in#overview)
-* [Compile and test the custom metadata editor](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in#Compile-and-test-the-custom-metadata-editor)
-* [ArcGIS Pro Metadata Toolkit project](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in#ArcGIS-Pro-Metadata-Toolkit-project)
-* [Configuring a metadata style](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in#Configuring-a-metadata-style)
-* [Customize the metadata editor](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in#Customize-the-metadata-editor)
+* [Overview](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in#overview)
+* [Compile and test the custom metadata editor](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in#Compile-and-test-the-custom-metadata-editor)
+* [ArcGIS Pro Metadata Toolkit project](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in#ArcGIS-Pro-Metadata-Toolkit-project)
+* [Configuring a metadata style](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in#Configuring-a-metadata-style)
+* [Customize the metadata editor](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in#Customize-the-metadata-editor)
 
 # Overview
 
@@ -18,7 +18,7 @@ The following steps are required to build and test the toolkit’s custom metada
     - ![New Project](https://camo.githubusercontent.com/77a060c71c274e3a7114dce64858dc615c369c37/68747470733a2f2f657372692e6769746875622e696f2f6172636769732d70726f2d73646b2f696d616765732f436f6d6d6f6e2f4e657750726f6a6563742e706e67 "New Project")
 2. In the **New Project** dialog box, click **Installed > Visual C# > ArcGIS** on the left.
 3. Click ArcGIS Pro Metadata Toolkit in the list.
-    - ![New Metadata Toolkit Project](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/raw/gh-pages/images/verify_toolkit_installed.png "New Metadata Toolkit Project")
+    - ![New Metadata Toolkit Project](https://github.com/Esri/arcgis-pro-metadata-toolkit/raw/gh-pages/images/verify_toolkit_installed.png "New Metadata Toolkit Project")
 4. At the bottom of the New Project dialog box, provide a name for the project such as CustomMetadataEditor1, and a location such as C:\test\ProCustomMetadataEditor1.
 5. Click OK.
     - A new project is created that contains all of the metadata editor pages included with the toolkit as well as a new blank custom page.
@@ -29,14 +29,14 @@ The following steps are required to build and test the toolkit’s custom metada
 9. Click the **Project** tab on the ribbon and click **Options**.
 10. In the **Options** dialog box, click the **Metadata** tab.
 11. Click the **Metadata style** drop-down list and click the metadata style for your custom metadata editor, e.g. CustomMetadataEditor1 Metadata Toolkit Editor.
-![Select Custom Metadata Style](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/gh-pages/images/get_started_select_custom_style.png "Select Custom Metadata Style")
+![Select Custom Metadata Style](https://github.com/Esri/arcgis-pro-metadata-toolkit/blob/gh-pages/images/get_started_select_custom_style.png "Select Custom Metadata Style")
 12. Click OK.
 13. Click the **Back** button at the top of the menu to return to the project.
 14. Click the **View** menu on the ribbon, and click **Catalog View** in the **Windows** group.
 15. Click Databases in the **Contents** pane, then click the project's default geodatabase in the catalog view's contents list.
 16. On the catalog view's tab on the ribbon in the **Metadata** group, click **Edit**.
     - All pages included in the ArcGIS Pro Metadata Toolkit are present in the editor. This includes copies of the metadata editor pages provided with ArcGIS Pro but which are derived from your custom metadata editor project instead of the installed version of ArcGIS Pro. A sample Custom Page is also included in the Overview group of pages.
-    - ![Custom Pages Loaded](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/gh-pages/images/get_started_pages_loaded.png "Custom Pages Loaded")
+    - ![Custom Pages Loaded](https://github.com/Esri/arcgis-pro-metadata-toolkit/blob/gh-pages/images/get_started_pages_loaded.png "Custom Pages Loaded")
 17. Make some edits to the item's metadata on the **Item Description** page in the metadata editor.
 18. Click **Save** on the **Metadata** tab on the ribbon to save your changes.
 19. Close the metadata editor view to stop editing the item's metadata.
@@ -50,7 +50,7 @@ If you browse into the Visual Studio project's bin folder for that was created w
 
 The Visual C# project has the following content:
 
-![New Toolkit Project Content](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/gh-pages/images/get_started_solution_explorer.png "New Toolkit Project Content")
+![New Toolkit Project Content](https://github.com/Esri/arcgis-pro-metadata-toolkit/blob/gh-pages/images/get_started_solution_explorer.png "New Toolkit Project Content")
 
 * Properties—The string resources used on the metadata editor pages, and code lists used in the metadata editor's drop-down lists.
 * References—Links between the project and the ArcGIS Pro dlls and resources that are installed on the computer.
@@ -159,20 +159,20 @@ A metadata style defines the following properties.
 
 | Property | Optionality | Domain | XPath |
 | ---- | ---- | ---- | ---- |
-| [Display Name](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in#Display-Name) | Required | Text | content/@displayName |
-| [Validate Page Content](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in#Validate-Page-Content)	| Optional | True or False | content/metadataConfig/@ValidatePages |
-| [Transformation](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in#Transformation) | Optional | Profile Name or Import and Export File Paths | content/metadataConfig/transformStyle<br/>content/metadataConfig/transformStyle/importStyle<br/>content/metadataConfig/transformStyle/exportStyle |
-| [Validation Schema](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in#Validation-Schema) | Optional | Absolute File Path, or URL | content/metadataConfig/validationSchemaURL |
-| [Validation Namespace](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in#Validation-Namespace) | Optional | URI | content/metadataConfig/validationNamespaceURI |
-| [Display XSLT](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in#Display-XSLT) | Required | Relative File Path, Absolute File Path, or URL | content/metadataConfig/viewerXslt |
-| [Editor table of contents sections](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in#Editor-table-of-contents-sections) | Required | Assembly-Qualified Name (AQN) | content/metadataConfig/editor/forms/section/@class |
-| [Pages included in metadata editor](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in#Pages-included-in-metadata-editor) | Required | Assembly Qualified Name (AQN) | content/metadataConfig/editor/forms/section/page/@class |
-| [Page validation rules evaluated by the metadata editor](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in#Page-validation-rules-evaluated-by-the-metadata-editor) | Optional | ArcGIS metadata editor validation rules | content/metadataConfig/editor/forms/section/page/validation/* |
+| [Display Name](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in#Display-Name) | Required | Text | content/@displayName |
+| [Validate Page Content](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in#Validate-Page-Content)	| Optional | True or False | content/metadataConfig/@ValidatePages |
+| [Transformation](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in#Transformation) | Optional | Profile Name or Import and Export File Paths | content/metadataConfig/transformStyle<br/>content/metadataConfig/transformStyle/importStyle<br/>content/metadataConfig/transformStyle/exportStyle |
+| [Validation Schema](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in#Validation-Schema) | Optional | Absolute File Path, or URL | content/metadataConfig/validationSchemaURL |
+| [Validation Namespace](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in#Validation-Namespace) | Optional | URI | content/metadataConfig/validationNamespaceURI |
+| [Display XSLT](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in#Display-XSLT) | Required | Relative File Path, Absolute File Path, or URL | content/metadataConfig/viewerXslt |
+| [Editor table of contents sections](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in#Editor-table-of-contents-sections) | Required | Assembly-Qualified Name (AQN) | content/metadataConfig/editor/forms/section/@class |
+| [Pages included in metadata editor](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in#Pages-included-in-metadata-editor) | Required | Assembly Qualified Name (AQN) | content/metadataConfig/editor/forms/section/page/@class |
+| [Page validation rules evaluated by the metadata editor](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in#Page-validation-rules-evaluated-by-the-metadata-editor) | Optional | ArcGIS metadata editor validation rules | content/metadataConfig/editor/forms/section/page/validation/* |
 
 ### Display Name
 Identifies the metadata style in the ArcGIS Pro Options dialog box. By default, metadata styles created from the metadata toolkit will have the name "{Project Name} Metadata Toolkit Editor". 
 
-![Select Custom Metadata Style](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/gh-pages/images/get_started_select_custom_style.png "Select Custom Metadata Style")
+![Select Custom Metadata Style](https://github.com/Esri/arcgis-pro-metadata-toolkit/blob/gh-pages/images/get_started_select_custom_style.png "Select Custom Metadata Style")
 
 ### Validate Page Content
 
@@ -208,7 +208,7 @@ Determines the XSLT 1.0 stylesheet that will be used to display metadata in the 
 
 An item’s metadata is made available to the ArcGIS metadata editor as an XML document. To display this information, an XSLT stylesheet generates an HTML page. The XSLT must operate in a manner that is consistent with Microsoft .NET Framework; a stylesheet that works in XML Spy or Firefox may not work in ArcGIS due to .NET Framework requirements, even if it can interpret the ArcGIS metadata format.
 
-When a relative file path is provided, this value is appended to the <ArcGIS Installation Location>\Resources to locate a stylesheet that was installed by ArcGIS Pro. Two stylesheets are provided with ArcGIS Pro for display: ArcGISPro.xsl and ArcGISProFull.xsl. Alternatively provide a URL address or an absolute file path to locate the appropriate stylesheet.
+When a relative file path is provided, this value is appended to the ProInstallLocation\Resources to locate a stylesheet that was installed by ArcGIS Pro. Two stylesheets are provided with ArcGIS Pro for display: ArcGISPro.xsl and ArcGISProFull.xsl. Alternatively provide a URL address or an absolute file path to locate the appropriate stylesheet.
 
 If a value isn’t provided, the item’s metadata will be displayed using the ArcGISProFull.xsl stylesheet. If the provided XSLT stylesheet can’t be located, or it produces an error while generating the HTML page, an error message will indicate this problem.
 
@@ -241,9 +241,9 @@ If a page element does not contain a validation group element, no rules will be 
 Customize the metadata style in the Config.daml file, the metadata editor pages, and the string resources as needed to support a custom profile, or organizational or community requirements for metadata. 
 
 Learn how to:
-- [Change the pages used in the metadata editor](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Change-the-pages-used-in-the-metadata-editor)
-- [Change the values in a list](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Change-the-values-in-a-list)
-- [Create a custom page](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Create-a-custom-page)
-- [Customize the metadata display](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Customize-the-metadata-display)
-- [Customize the metadata translators](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Customize-the-metadata-translators)
+- [Change the pages used in the metadata editor](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Change-the-pages-used-in-the-metadata-editor)
+- [Change the values in a list](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Change-the-values-in-a-list)
+- [Create a custom page](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Create-a-custom-page)
+- [Customize the metadata display](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Customize-the-metadata-display)
+- [Customize the metadata translators](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Customize-the-metadata-translators)
 
