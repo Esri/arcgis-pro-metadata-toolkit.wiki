@@ -3,16 +3,16 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/7/2018
-ArcGIS Pro:    2.2
+Date:          1/29/2019
+ArcGIS Pro:    2.3
 Visual Studio: 2015, 2017
 ```
 
 This topic explains how to install and uninstall ArcGIS Pro Metadata Toolkit.
 
 **In this topic**
-* [Install ArcGIS Pro Metadata Toolkit](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/ArcGIS-Pro-Metadata-Toolkit-Installation#install-arcgis-pro-metadata-toolkit)
-* [Uninstall ArcGIS Pro Metadata Toolkit](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/ArcGIS-Pro-Metadata-Toolkit-Installation#uninstall-arcgis-pro-metadata-toolkit)
+* [Install ArcGIS Pro Metadata Toolkit](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/ArcGIS-Pro-Metadata-Toolkit-Installation#install-arcgis-pro-metadata-toolkit)
+* [Uninstall ArcGIS Pro Metadata Toolkit](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/ArcGIS-Pro-Metadata-Toolkit-Installation#uninstall-arcgis-pro-metadata-toolkit)
 
 ***
 
@@ -31,7 +31,7 @@ To install ArcGIS Pro Metadata Toolkit, complete the following steps:
 
 4. Type ArcGIS Pro in the search box in the upper right corner of the **Extensions and Updates** dialog box and press Enter. ArcGIS Pro Metadata Toolkit will appear in the search results list along with other ArcGIS Pro SDK packages.
 
-![ArcGIS Pro SDK Search](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/gh-pages/images/ArcGIS_Pro_SDK_Search.png "ArcGIS Pro SDK Search")
+![ArcGIS Pro SDK Search](https://github.com/Esri/arcgis-pro-metadata-toolkit/blob/gh-pages/images/ArcGIS_Pro_SDK_Search.png "ArcGIS Pro SDK Search")
 
 5. Click ArcGIS Pro Metadata Toolkit in the search results list and click the **Download** button.
 
@@ -39,7 +39,7 @@ To install ArcGIS Pro Metadata Toolkit, complete the following steps:
 
 _Visual Studio 2017:_ ArcGIS Pro Metadata Toolkit will be scheduled for install when Visual Studio 2017 windows are closed. Click Close to dismiss the **Extensions and Update** dialog, and exit Visual Studio. The VSIX Installer dialog will appear. Click **Modify** to install ArcGIS Pro Metadata Toolkit. Proceed with the VSIX Install wizard to complete the installation.
 
-![ArcGIS Pro SDK Install](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/gh-pages/images/ArcGIS_Pro_Metadata_Toolkit_Installer.png "ArcGIS Pro SDK Install")
+![ArcGIS Pro SDK Install](https://github.com/Esri/arcgis-pro-metadata-toolkit/blob/gh-pages/images/ArcGIS_Pro_Metadata_Toolkit_Installer.png "ArcGIS Pro SDK Install")
 
 _Visual Studio 2015:_ The **Download and Install** dialog box for ArcGIS Pro Metadata Toolkit appears. Click **Install** to complete the installation.
 
@@ -47,11 +47,11 @@ _Visual Studio 2015:_ The **Download and Install** dialog box for ArcGIS Pro Met
 
 7. Verify that the ArcGIS Pro Metadata Toolkit is installed in Visual Studio. Click the **File** menu and click **New > Project**. In the **New Project** dialog box, click **Installed > Visual C# > ArcGIS** on the left. ArcGIS Pro Metadata Toolkit should be included in the list of New Project templates that are available for Visual C#. 
 
-![ArcGIS Pro Metadata Toolkit Template](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/gh-pages/images/verify_toolkit_installed.png "ArcGIS Pro Metadata Toolkit Template")
+![ArcGIS Pro Metadata Toolkit Template](https://github.com/Esri/arcgis-pro-metadata-toolkit/blob/gh-pages/images/verify_toolkit_installed.png "ArcGIS Pro Metadata Toolkit Template")
 
 Note: After installation, the **Extensions and Updates** dialog box can be used to enable, disable, update, or uninstall ArcGIS Pro Metadata Toolkit and other ArcGIS Pro SDK for .NET packages.
 
-See [Build your first ArcGIS Pro metadata editor add-in](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in) to learn how to create add-ins to customize and extend ArcGIS Pro.
+See [Build your first ArcGIS Pro metadata editor add-in](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in) to learn how to create add-ins to customize and extend ArcGIS Pro.
 
 ## Uninstall ArcGIS Pro Metadata Toolkit[](#uninstall-arcgis-pro-metadata-toolkit)
 1. Start Visual Studio.
@@ -59,4 +59,4 @@ See [Build your first ArcGIS Pro metadata editor add-in](https://github.com/ArcG
 3. Click **Installed** on the left and click **All**.
 4. Click the ArcGIS Pro Metadata Toolkit package in the list and click the **Uninstall** button.
 
-![ArcGIS Pro Metadata Toolkit Uninstall](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/gh-pages/images/ArcGIS_Pro_Metadata_Toolkit_Uninstall.png "ArcGIS Pro Metadata Toolkit Uninstall")
+![ArcGIS Pro Metadata Toolkit Uninstall](https://github.com/Esri/arcgis-pro-metadata-toolkit/blob/gh-pages/images/ArcGIS_Pro_Metadata_Toolkit_Uninstall.png "ArcGIS Pro Metadata Toolkit Uninstall")
