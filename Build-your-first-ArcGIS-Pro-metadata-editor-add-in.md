@@ -186,7 +186,7 @@ All metadata styles provided with ArcGIS Pro validate metadata content in a mann
 
 Determines how metadata is transformed when metadata is imported from a metadata standard's XML format to the ArcGIS metadata format, and when metadata is exported from the ArcGIS metadata format to a metadata standard’s XML format.
 
-For metadata styles installed with ArcGIS Pro, the value references a Profile Name value. Each Profile Name is associated with an import XSLT and an export XSLT that is installed with the software. The importers are installed in the <ArcGIS Pro Installation Location>\Resources\Metadata\Import folder. The exporters are installed in the <ArcGIS Pro Installation Location>\Resources\Metadata\Export folder.
+For metadata styles installed with ArcGIS Pro, the value references a Profile Name value. Each Profile Name is associated with an import XSLT and an export XSLT that is installed with the software. The importers are installed in the ProInstallLocation\Resources\Metadata\Import folder. The exporters are installed in the ProInstallLocation\Resources\Metadata\Export folder.
 
 ### Validation Schema
 _**NOTE:** Validating an item's metadata content using an XML Schema is not yet available in ArcGIS Pro. However, the properties that allow for this capability in the future are present in the metadata style._
