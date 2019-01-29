@@ -11,7 +11,6 @@ Extend ArcGIS Pro with ArcGIS Pro Metadata Toolkit. The ArcGIS Pro Metadata Tool
 * [ArcGIS Pro Metadata Toolkit components](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki#arcgis-pro-metadata-toolkit-components)
 * [ArcGIS Pro Metadata Toolkit templates](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki#arcgis-pro-metadata-toolkit-templates)
 * [Get started](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki#get-started)
-* [Known issues](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki#known-issues)
 
 ## Introduction[](#introduction)
 
@@ -59,10 +58,3 @@ ArcGIS Pro Metadata Toolkit provides the following project templates:
 
 ## Get started[](#get-started)
 See [Build your first ArcGIS Pro metadata editor add-in](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in) for step-by-step instructions on creating a custom metadata editor that is available in the ArcGIS Pro Options dialog box on the Metadata tab.
-
-## Known issues[](#known-issues)
-- There is a spelling error for one of the pages in the Metadata Toolkit repo. One of the XAML pages is named for the MD_CoverageDescription class defined in the ISO 19115 metadata standard, however, the file name has this class name incorrectly spelled. The file name is spelled MD_ConverageDescriptionBase.xaml instead of MD_CoverageDescriptionBase.xaml. The page works correctly, and is correctly referenced by the rest of the application. Just be aware that if you search for resources by the ISO class name, this file would not necessarily be identified correctly.
-- The ArcGIS Pro metadata toolkit can be used to customize the metadata editor and the metadata display for ArcGIS Pro 2.2. However, while ArcGIS Pro supports importing and exporting metadata with Pro 2.2, any custom importers or exporters defined in a metadata toolkit add-in compiled for this release will not be recognized and included in the Pro 2.2 Import Metadata and Export Metadata dialog boxes. They will appear in a metadata toolkit add-in compiled for ArcGIS Pro 2.3. 
-- It is possible to add custom metadata elements in ArcGIS metadata, and to create a custom metadata importer for Pro 2.3 that handles those custom elements. However, if the custom metadata elements are in a separate custom section at the root of the metadata document, these elements will not be saved successfully in the item's ArcGIS metadata. Custom elements should be placed in a "custom" section at the root of the metadata document. A future update will correct the problem and ensure the "custom" section of the metadata is successfully saved to the item's metadata. 
-- The capability to validate an item's metadata using an XML schema is not yet available in ArcGIS Pro.
-- The ArcGIS Pro metadata editor doesn't yet have a central location in which to display guidance for the content that should be provided in a metadata element.
