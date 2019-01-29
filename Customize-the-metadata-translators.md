@@ -175,7 +175,7 @@ The xsl:if statement determines that if the metadata element isn't empty, the ou
 5. Next, locate the place in the exporter where any value the ArcGIS metadata element idStatus is handled during export. Following its xsl:for-each statement, add a new xsl:for-each statement that handles the custom tracking information content, if it is present. Within that, add a separate xsl:for-each statement that selects and handles each of the custom tracking elements, if they are present and have content.
 
 ```xml
-<xsl:for-each select="/metadata/myData">
+<xsl:for-each select="/metadata/custom/myData">
   <xsl:for-each select="trackingStatus[. != '']">
   </xsl:for-each>
   <xsl:for-each select="trackingPosition[. != '']">
@@ -186,7 +186,7 @@ The xsl:if statement determines that if the metadata element isn't empty, the ou
 6. For the trackingStatus element, place its value into a variable. Use an xsl:if statement to ensure a value is present. If so, add elements to the XML output that contain this value. 
 
 ```xml
-<xsl:for-each select="/metadata/myData">
+<xsl:for-each select="/metadata/custom/myData">
   <xsl:for-each select="trackingStatus[. != '']">
     <xsl:variable name="code"><xsl:value-of select="."/></xsl:variable>
     <xsl:if test="($code != '')">
@@ -229,7 +229,7 @@ The custom namespace declaration must also be specified on the root XML element 
 8. In ISO 19139 metadata, coded values are expected to have a codespace that indicates the origin of the coded value specification, as well as the codelist's identifier. These custom values represent a custom codelist that might be included in a community profile. Add codespace, codeList, and codeListValue attributes to the output elements. The codespace and codeList attributes should provide suitable references for the community profile that is being followed. 
 
 ```xml
-<xsl:for-each select="/metadata/myData">
+<xsl:for-each select="/metadata/custom/myData">
   <xsl:for-each select="trackingStatus[. != '']">
     <xsl:variable name="code"><xsl:value-of select="."/></xsl:variable>
     <xsl:if test="($code != '')">
@@ -248,7 +248,7 @@ The custom namespace declaration must also be specified on the root XML element 
 The final result for the trackingStatus element is represented below:
 
 ```xml
-<xsl:for-each select="/metadata/myData">
+<xsl:for-each select="/metadata/custom/myData">
   <xsl:for-each select="trackingStatus[. != '']">
     <xsl:variable name="code"><xsl:value-of select="."/></xsl:variable>
     <xsl:if test="($code != '')">
@@ -267,7 +267,7 @@ The final result for the trackingStatus element is represented below:
 9. Add similar handling for the trackingPosition element. Since this custom element is a text string, place its content into a gco:CharacterString element as specified by the ISO 19139 metadata implementation specification.  
 
 ```xml
-<xsl:for-each select="/metadata/myData">
+<xsl:for-each select="/metadata/custom/myData">
   <xsl:for-each select="trackingStatus[. != '']">
     ...
   </xsl:for-each>
@@ -284,7 +284,7 @@ The final result for the trackingStatus element is represented below:
 With the required output namespaces are added to the output elements, the final result for the trackingPosition element is represented below:
 
 ```xml
-<xsl:for-each select="/metadata/myData">
+<xsl:for-each select="/metadata/custom/myData">
   <xsl:for-each select="trackingStatus[. != '']">
     ...
   </xsl:for-each>
