@@ -14,35 +14,50 @@ While the code for the pages is the same as that provided in ArcGIS Pro, project
 # Compile and test the custom metadata editor
 The following steps are required to build and test the toolkit’s custom metadata editor.
 
-1. In Visual Studio, click the **File** menu and click **New > Project**.
-    - ![New Project](https://camo.githubusercontent.com/77a060c71c274e3a7114dce64858dc615c369c37/68747470733a2f2f657372692e6769746875622e696f2f6172636769732d70726f2d73646b2f696d616765732f436f6d6d6f6e2f4e657750726f6a6563742e706e67 "New Project")
-2. In the **New Project** dialog box, click **Installed > Visual C# > ArcGIS** on the left.
-3. Click ArcGIS Pro Metadata Toolkit in the list.
-    - ![New Metadata Toolkit Project](https://github.com/Esri/arcgis-pro-metadata-toolkit/raw/gh-pages/images/verify_toolkit_installed.png "New Metadata Toolkit Project")
-4. At the bottom of the New Project dialog box, provide a name for the project such as CustomMetadataEditor1, and a location such as C:\test\ProCustomMetadataEditor1.
-5. Click OK.
+1. Select the ArcGIS Pro Metadata Toolkit project template in Visual Studio.
+
+* _Visual Studio 2017:_ Click the **File** menu and click **New > Project**.
+    ![New Project](https://camo.githubusercontent.com/77a060c71c274e3a7114dce64858dc615c369c37/68747470733a2f2f657372692e6769746875622e696f2f6172636769732d70726f2d73646b2f696d616765732f436f6d6d6f6e2f4e657750726f6a6563742e706e67 "New Project")
+
+    In the **New Project** dialog box, click **Installed > Visual C# > ArcGIS** on the left.
+
+    ![ArcGIS Pro Metadata Toolkit Template](https://github.com/Esri/arcgis-pro-metadata-toolkit/blob/master/MetadataToolkit/Images/verify_toolkit_installed.png "ArcGIS Pro Metadata Toolkit Template")
+
+* _Visual Studio 2019:_ Click the Create New Project option on the Visual Studio start window.
+
+    ![Visual Studio 2019 Start Page](https://camo.githubusercontent.com/a746ee3c6c73746b82257e2ea52605291a665805/68747470733a2f2f4172634749532e6769746875622e696f2f6172636769732d70726f2d73646b2f696d616765732f496e7374616c6c6174696f6e2d496e737472756374696f6e732f4372656174654e657750726f6a6563745f5653323031392e706e67 "Visual Studio 2019 Start Page")
+
+    Filter the available Project templates to show only the ArcGIS Pro SDK project types. Click the Project Type menu in the upper-right corner. Scroll down in the list of project types and click ArcGIS Pro SDK. 
+
+    ![Visual Studio 2019 Project Templates](https://camo.githubusercontent.com/c84b64cc7ec813ed5ca2e6a4843a890ea6afdb68/68747470733a2f2f4172634749532e6769746875622e696f2f6172636769732d70726f2d73646b2f696d616765732f496e7374616c6c6174696f6e2d496e737472756374696f6e732f4172634749535f50726f5f416464696e735f5653323031392e706e67 "Visual Studio 2019 Project Templates")
+
+2. Click ArcGIS Pro Metadata Toolkit in the list.
+![New Metadata Toolkit Project](https://github.com/Esri/arcgis-pro-metadata-toolkit/raw/master/MetadataToolkit/Images/verify_toolkit_installed.png "New Metadata Toolkit Project")
+
+3. At the bottom of the New Project dialog box, provide a name for the project such as CustomMetadataEditor1, and a location such as C:\test\ProCustomMetadataEditor1.
+4. Click OK.
     - A new project is created that contains all of the metadata editor pages included with the toolkit as well as a new blank custom page.
-6. Build this project.
-7. Run the project by clicking the **Start** button.
+5. Build this project.
+6. Run the project by clicking the **Start** button.
     - ArcGIS Pro will start.
-8. Open any project.
-9. Click the **Project** tab on the ribbon and click **Options**.
-10. In the **Options** dialog box, click the **Metadata** tab.
-11. Click the **Metadata style** drop-down list and click the metadata style for your custom metadata editor, e.g. CustomMetadataEditor1 Metadata Toolkit Editor.
-![Select Custom Metadata Style](https://github.com/Esri/arcgis-pro-metadata-toolkit/blob/gh-pages/images/get_started_select_custom_style.png "Select Custom Metadata Style")
-12. Click OK.
-13. Click the **Back** button at the top of the menu to return to the project.
-14. Click the **View** menu on the ribbon, and click **Catalog View** in the **Windows** group.
-15. Click Databases in the **Contents** pane, then click the project's default geodatabase in the catalog view's contents list.
-16. On the catalog view's tab on the ribbon in the **Metadata** group, click **Edit**.
+7. Open any project.
+8. Click the **Project** tab on the ribbon and click **Options**.
+9. In the **Options** dialog box, click the **Metadata** tab.
+10. Click the **Metadata style** drop-down list and click the metadata style for your custom metadata editor, e.g. CustomMetadataEditor1 Metadata Toolkit Editor.
+    ![Select Custom Metadata Style](https://github.com/Esri/arcgis-pro-metadata-toolkit/blob/master/MetadataToolkit/Images/get_started_select_custom_style.png "Select Custom Metadata Style")
+11. Click OK.
+12. Click the **Back** button at the top of the menu to return to the project.
+13. Click the **View** menu on the ribbon, and click **Catalog View** in the **Windows** group.
+14. Click Databases in the **Contents** pane, then click the project's default geodatabase in the catalog view's contents list.
+15. On the catalog view's tab on the ribbon in the **Metadata** group, click **Edit**.
     - All pages included in the ArcGIS Pro Metadata Toolkit are present in the editor. This includes copies of the metadata editor pages provided with ArcGIS Pro but which are derived from your custom metadata editor project instead of the installed version of ArcGIS Pro. A sample Custom Page is also included in the Overview group of pages.
-    - ![Custom Pages Loaded](https://github.com/Esri/arcgis-pro-metadata-toolkit/blob/gh-pages/images/get_started_pages_loaded.png "Custom Pages Loaded")
-17. Make some edits to the item's metadata on the **Item Description** page in the metadata editor.
-18. Click **Save** on the **Metadata** tab on the ribbon to save your changes.
-19. Close the metadata editor view to stop editing the item's metadata.
-20. If the Details panel is not open in the catalog view, click the **Show/Hide Details Panel** button in the top right corner to open it.
+    ![Custom Pages Loaded](https://github.com/Esri/arcgis-pro-metadata-toolkit/blob/master/MetadataToolkit/Images/get_started_pages_loaded.png "Custom Pages Loaded")
+16. Make some edits to the item's metadata on the **Item Description** page in the metadata editor.
+17. Click **Save** on the **Metadata** tab on the ribbon to save your changes.
+18. Close the metadata editor view to stop editing the item's metadata.
+19. If the Details panel is not open in the catalog view, click the **Show/Hide Details Panel** button in the top right corner to open it.
     - You can see the changes you saved to the item's metadata.
-21. Stop debugging in Visual Studio.
+20. Stop debugging in Visual Studio.
 
 If you browse into the Visual Studio project's bin folder for that was created when the project was compiled, you can see an ArcGIS Pro Add-In was created.
 
@@ -50,7 +65,7 @@ If you browse into the Visual Studio project's bin folder for that was created w
 
 The Visual C# project has the following content:
 
-![New Toolkit Project Content](https://github.com/Esri/arcgis-pro-metadata-toolkit/blob/gh-pages/images/get_started_solution_explorer.png "New Toolkit Project Content")
+![New Toolkit Project Content](https://github.com/Esri/arcgis-pro-metadata-toolkit/blob/master/MetadataToolkit/Images/get_started_solution_explorer.png "New Toolkit Project Content")
 
 * Properties—The string resources used on the metadata editor pages, and code lists used in the metadata editor's drop-down lists.
 * References—Links between the project and the ArcGIS Pro dlls and resources that are installed on the computer.
@@ -172,7 +187,7 @@ A metadata style defines the following properties.
 ### Display Name
 Identifies the metadata style in the ArcGIS Pro Options dialog box. By default, metadata styles created from the metadata toolkit will have the name "{Project Name} Metadata Toolkit Editor". 
 
-![Select Custom Metadata Style](https://github.com/Esri/arcgis-pro-metadata-toolkit/blob/gh-pages/images/get_started_select_custom_style.png "Select Custom Metadata Style")
+![Select Custom Metadata Style](https://github.com/Esri/arcgis-pro-metadata-toolkit/raw/master/MetadataToolkit/Images/get_started_select_custom_style.png "Select Custom Metadata Style")
 
 ### Validate Page Content
 
@@ -187,6 +202,8 @@ All metadata styles provided with ArcGIS Pro validate metadata content in a mann
 Determines how metadata is transformed when metadata is imported from a metadata standard's XML format to the ArcGIS metadata format, and when metadata is exported from the ArcGIS metadata format to a metadata standard’s XML format.
 
 For metadata styles installed with ArcGIS Pro, the value references a Profile Name value. Each Profile Name is associated with an import XSLT and an export XSLT that is installed with the software. The importers are installed in the ProInstallLocation\Resources\Metadata\Import folder. The exporters are installed in the ProInstallLocation\Resources\Metadata\Export folder.
+
+If a relative file path is provided, this value is appended to the ProInstallLocation\Resources to locate a translator, for example, one that was added by a supplemental installation to the ArcGIS Pro installation location. 
 
 ### Validation Schema
 _**NOTE:** Validating an item's metadata content using an XML Schema is not yet available in ArcGIS Pro. However, the properties that allow for this capability in the future are present in the metadata style._

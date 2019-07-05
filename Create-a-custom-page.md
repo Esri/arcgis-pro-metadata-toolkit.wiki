@@ -40,7 +40,7 @@ namespace CustomMetadataEditor1.Pages
 
 7. A metadata editor page also needs a title that appears at the top of the Metadata editor view. This string can be longer and more descriptive. Repeat the process above to add another string resource named "CUSTOM_PAGE_TITLE" with the value "Internal Process Tracking Information". Save your changes.
 
-![Custom String Resources](https://github.com/Esri/arcgis-pro-metadata-toolkit/blob/gh-pages/images/custom_page_string_resources.png "Custom String Resources")
+    ![Custom String Resources](https://github.com/Esri/arcgis-pro-metadata-toolkit/blob/master/MetadataToolkit/Images/custom_page_string_resources.png "Custom String Resources")
 
 8. In the CustomPage.xaml.cs file, define the page’s SidebarLabel property; it will return the string for the page’s entry in the Metadata editor view’s Contents pane. This property will reference the CUSTOM_PAGE_NAME string resource that was just added to the project by specifying Properties.Resources.CUSTOM_PAGE_NAME, in place of the string that was previously provided, "Custom Page". 
 
@@ -342,19 +342,19 @@ As described in [Use a different stylesheet to display metadata](https://github.
 23. On the Catalog tab on the ribbon, in the Metadata group, click Edit. The Metadata view opens. All pages typically associated with the ISO 19139 metadata style are present in the editor; however, these pages are all derived from the ArcGIS Pro metadata toolkit.
 24. In the Overview section, click the Process Tracking page. 
 
-![Custom Controls Loaded](https://github.com/Esri/arcgis-pro-metadata-toolkit/blob/gh-pages/images/custom_page_initial_state.png "Custom Controls Loaded")
+    ![Custom Controls Loaded](https://github.com/Esri/arcgis-pro-metadata-toolkit/blob/master/MetadataToolkit/Images/custom_page_initial_state.png "Custom Controls Loaded")
 
 25. Type a value into the Tracking Position text box.
 26. Click the Tracking Status drop-down list. Select a value in this list. 
 
-![Custom Controls Edited](https://github.com/Esri/arcgis-pro-metadata-toolkit/blob/gh-pages/images/custom_page_edited.png "Custom Controls Edited")
+    ![Custom Controls Edited](https://github.com/Esri/arcgis-pro-metadata-toolkit/blob/master/MetadataToolkit/Images/custom_page_edited.png "Custom Controls Edited")
 
 27. On the Metadata tab on the ribbon, in the Manage Metadata group, click Save. Close the Metadata view.
 28. The Contents view will be active again. Click Project in the Contents pane to see the project's metadata. Scroll down to find the custom metadata elements that were entered.
 
 If you examine the XML structure of the item’s metadata, you can see that the following custom content is now included in the document alongside the rest of the ArcGIS metadata content.
 
-![Custom Values Saved](https://github.com/Esri/arcgis-pro-metadata-toolkit/blob/gh-pages/images/custom_page_saved_values.png "Custom Values Saved")
+    ![Custom Values Saved](https://github.com/Esri/arcgis-pro-metadata-toolkit/blob/master/MetadataToolkit/Images/custom_page_saved_values.png "Custom Values Saved")
 
 If you were to provide this custom page to someone else, it should be accompanied by a custom metadata stylesheet that is able to display the content that may be provided in the custom metadata elements. The metadata display that is used by this custom metadata style doesn't know how to display the custom values that have been added to the metadata. 
 

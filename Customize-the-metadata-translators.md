@@ -66,11 +66,11 @@ If you haven't selected the custom metadata editor's metadata style yet in ArcGI
 
 After this change, when you click Import in the Metadata group on the Catalog tab on the ribbon, your custom metadata importer becomes available as an option in the "Type of metadata to import" drop-down list. 
 
-![Custom importer](https://github.com/Esri/arcgis-pro-metadata-toolkit/blob/gh-pages/images/custom_translator_import.png "Custom importer")
+![Custom importer](https://github.com/Esri/arcgis-pro-metadata-toolkit/blob/master/MetadataToolkit/Images/custom_translator_import.png "Custom importer")
 
 Also, when you click Export in the Metadata group on the Catalog tab on the ribbon, your custom metadata exporter becomes available as an option in the "Type of metadata to export" drop-down list. These changes take effect immediately.
 
-![Custom exporter](https://github.com/Esri/arcgis-pro-metadata-toolkit/blob/gh-pages/images/custom_translator_export.png "Custom exporter")
+![Custom exporter](https://github.com/Esri/arcgis-pro-metadata-toolkit/blob/master/MetadataToolkit/Images/custom_translator_export.png "Custom exporter")
 
 ## Customize a metadata exporter
 
@@ -455,5 +455,3 @@ Additional changes should not be required to the XSLT template that handles the 
 9. Open a project, and in the Catalog view, browse to and select an item with metadata content that was added by the custom metadata editor pages. 
 10. On the Catalog tab on the ribbon, in the Metadata group, click Import. Click the Type of metadata to export drop-down list and click CustomMetadataEditor1 Metadata Toolkit Editor.
 11. In the Import metadata from text box, type the path and file name of the output XML file that was created by the custom metadata exporter, e.g. "C:\test\itemMetadata_export.xml", and click OK. The imported metadata content is displayed by the customized metadata XSLT stylesheets and edited by the custom metadata editor.
-
-_NOTE: custom metadata elements that are stored within their own section at the room of the item's ArcGIS metadata document are not successfully saved back to the item in ArcGIS Pro 2.3. This will be corrected in an upcoming release._
