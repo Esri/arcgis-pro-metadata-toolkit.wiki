@@ -37,27 +37,29 @@ The following steps are required to build and test the toolkit’s custom metada
 3. At the bottom of the New Project dialog box, provide a name for the project such as CustomMetadataEditor1, and a location such as C:\test\ProCustomMetadataEditor1.
 4. Click OK.
     - A new project is created that contains all of the metadata editor pages included with the toolkit as well as a new blank custom page.
-5. Build this project.
-6. Run the project by clicking the **Start** button.
+5. Add a reference to System.Net.Http. For example, right-click References in your project and click Add Reference. In the Reference Manager dialog box that appears, browse or search for "System.Net.Http". Check System.Net.Http in the list and click OK.
+6. Add a reference to Newtonsoft.json. Right-click References in your project and click Manage NuGet Packages. In the NuGet window that appears, browse or search for "Newtonsoft.json". Click Newtonsoft.json in the list, and click the Install button. If the Preview Changes dialog box appears, click OK to install this NuGet package.
+7. Build this project.
+8. Run the project by clicking the **Start** button.
     - ArcGIS Pro will start.
-7. Open any project.
-8. Click the **Project** tab on the ribbon and click **Options**.
-9. In the **Options** dialog box, click the **Metadata** tab.
-10. Click the **Metadata style** drop-down list and click the metadata style for your custom metadata editor, e.g. CustomMetadataEditor1 Metadata Toolkit Editor.
+9. Open any project.
+10. Click the **Project** tab on the ribbon and click **Options**.
+11. In the **Options** dialog box, click the **Metadata** tab.
+12. Click the **Metadata style** drop-down list and click the metadata style for your custom metadata editor, e.g. CustomMetadataEditor1 Metadata Toolkit Editor.
     ![Select Custom Metadata Style](https://github.com/Esri/arcgis-pro-metadata-toolkit/blob/master/MetadataToolkit/Images/get_started_select_custom_style.png "Select Custom Metadata Style")
-11. Click OK.
-12. Click the **Back** button at the top of the menu to return to the project.
-13. Click the **View** menu on the ribbon, and click **Catalog View** in the **Windows** group.
-14. Click Databases in the **Contents** pane, then click the project's default geodatabase in the catalog view's contents list.
-15. On the catalog view's tab on the ribbon in the **Metadata** group, click **Edit**.
+13. Click OK.
+14. Click the **Back** button at the top of the menu to return to the project.
+15. Click the **View** menu on the ribbon, and click **Catalog View** in the **Windows** group.
+16. Click Databases in the **Contents** pane, then click the project's default geodatabase in the catalog view's contents list.
+17. On the catalog view's tab on the ribbon in the **Metadata** group, click **Edit**.
     - All pages included in the ArcGIS Pro Metadata Toolkit are present in the editor. This includes copies of the metadata editor pages provided with ArcGIS Pro but which are derived from your custom metadata editor project instead of the installed version of ArcGIS Pro. A sample Custom Page is also included in the Overview group of pages.
     ![Custom Pages Loaded](https://github.com/Esri/arcgis-pro-metadata-toolkit/blob/master/MetadataToolkit/Images/get_started_pages_loaded.png "Custom Pages Loaded")
-16. Make some edits to the item's metadata on the **Item Description** page in the metadata editor.
-17. Click **Save** on the **Metadata** tab on the ribbon to save your changes.
-18. Close the metadata editor view to stop editing the item's metadata.
-19. If the Details panel is not open in the catalog view, click the **Show/Hide Details Panel** button in the top right corner to open it.
+18. Make some edits to the item's metadata on the **Item Description** page in the metadata editor.
+19. Click **Save** on the **Metadata** tab on the ribbon to save your changes.
+20. Close the metadata editor view to stop editing the item's metadata.
+21. If the Details panel is not open in the catalog view, click the **Show/Hide Details Panel** button in the top right corner to open it.
     - You can see the changes you saved to the item's metadata.
-20. Stop debugging in Visual Studio.
+22. Stop debugging in Visual Studio.
 
 If you browse into the Visual Studio project's bin folder for that was created when the project was compiled, you can see an ArcGIS Pro Add-In was created.
 
@@ -263,4 +265,4 @@ Learn how to:
 - [Create a custom page](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Create-a-custom-page)
 - [Customize the metadata display](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Customize-the-metadata-display)
 - [Customize the metadata translators](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Customize-the-metadata-translators)
-
+- [Customize the validation rules for a page](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Customize-the-validation-rules-for-a-page)

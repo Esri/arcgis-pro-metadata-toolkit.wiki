@@ -104,7 +104,7 @@ If you customize the ArcGIS Pro stylesheets that are used to display metadata, a
 After [updating the Content page in the metadata editor](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Change-the-values-in-a-list#Update-the-metadata-editor-page) to include a custom codelist value, the metadata display will only show the coded value itself in the metadata. However, you can update the XSLT stylesheets that are used to create the metadata HTML display to display the same phrase that you see in the metadata editor when the custom code is present.
 
 1. Copy the ArcGISProFull.xsl file and the ArcGIS_Imports folder from the ProInstallationLocation\Resources\Metadata\Stylesheets folder to another location to which you have write access such as C:\test.
-2. Open the ArcGIS_Imports\codelists.xml file from your C:\test folder in Visual Studio or another application that can be used to edit XML documents.
+2. Open the ArcGIS_Imports\codelists.xslt file from your C:\test folder in Visual Studio or another application that can be used to edit XML documents.
 3. In the codelist.xslt file, locate the XSLT template that determines how the codes associated with the MD_CoverageContentTypeCode codelist are displayed. 
 
 ```xml
