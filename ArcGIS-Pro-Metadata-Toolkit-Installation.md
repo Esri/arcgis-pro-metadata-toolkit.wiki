@@ -39,7 +39,8 @@ To install ArcGIS Pro Metadata Toolkit for .NET, complete the following steps:
 
 6. The VSIX Installer dialog will appear. Click **Modify** to install ArcGIS Pro Metadata Toolkit. Proceed with the VSIX Install wizard to complete the installation.
 
-    ![ArcGIS Pro SDK Install](https://github.com/Esri/arcgis-pro-metadata-toolkit/blob/master/MetadataToolkit/Images/ArcGIS_Pro_Metadata_Toolkit_Installer.png "ArcGIS Pro SDK Install")
+    ![ArcGIS Pro SDK Install](https://user-images.githubusercontent.com/71778178/200082710-09327ded-e306-4516-a7e6-5fa4a8c320fd.png)
+
 
 7. Verify that the ArcGIS Pro Metadata Toolkit is installed in Visual Studio. Click the Create New Project option on the Visual Studio start window.
 
