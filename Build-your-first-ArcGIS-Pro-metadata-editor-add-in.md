@@ -72,7 +72,7 @@ If you browse into the Visual Studio project's bin folder for that was created w
 
 The Visual C# project has the following content:
 
-    ![New Toolkit Project Content](https://github.com/Esri/arcgis-pro-metadata-toolkit/blob/master/MetadataToolkit/Images/get_started_solution_explorer.png "New Toolkit Project Content")
+![New Toolkit Project Content](https://github.com/Esri/arcgis-pro-metadata-toolkit/blob/master/MetadataToolkit/Images/get_started_solution_explorer.png)
 
 * Properties—The string resources used on the metadata editor pages, and code lists used in the metadata editor's drop-down lists.
 * References—Links between the project and the ArcGIS Pro dlls and resources that are installed on the computer.
@@ -194,7 +194,7 @@ A metadata style defines the following properties.
 ### Display Name
 Identifies the metadata style in the ArcGIS Pro Options dialog box. By default, metadata styles created from the metadata toolkit will have the name "{Project Name} Metadata Toolkit Editor". 
 
-    ![Select Custom Metadata Style](https://github.com/Esri/arcgis-pro-metadata-toolkit/raw/master/MetadataToolkit/Images/get_started_select_custom_style.png "Select Custom Metadata Style")
+![Select Custom Metadata Style](https://github.com/Esri/arcgis-pro-metadata-toolkit/raw/master/MetadataToolkit/Images/get_started_select_custom_style.png)
 
 ### Validate Page Content
 
