@@ -354,7 +354,7 @@ As described in [Use a different stylesheet to display metadata](https://github.
 
 If you examine the XML structure of the item’s metadata, you can see that the following custom content is now included in the document alongside the rest of the ArcGIS metadata content.
 
-    ![Custom Values Saved](https://github.com/Esri/arcgis-pro-metadata-toolkit/blob/master/MetadataToolkit/Images/custom_page_saved_values.png "Custom Values Saved")
+![Custom Value Saved](https://github.com/Esri/arcgis-pro-metadata-toolkit/blob/master/MetadataToolkit/Images/custom_page_saved_values.png)
 
 If you were to provide this custom page to someone else, it should be accompanied by a custom metadata stylesheet that is able to display the content that may be provided in the custom metadata elements. The metadata display that is used by this custom metadata style doesn't know how to display the custom values that have been added to the metadata. 
 
