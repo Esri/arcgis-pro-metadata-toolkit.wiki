@@ -1,13 +1,13 @@
 In some cases you might not want to customize the existing metadata editor pages. For example, if you would like to include information in item metadata that is specific to your organization's data management workflow, it might be best to keep all of that information on a separate page and leave the pages provided in the ArcGIS Pro metadata editor alone.
 
 **In this topic**
-* [Add a page that edits custom metadata elements](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Create-a-custom-page#Add-a-page-that-edits-custom-metadata-elements)
+* [Add a page that edits custom metadata elements](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Create-a-custom-page#Add-a-page-that-edits-custom-metadata-elements)
 
 ## Add a page that edits custom metadata elements
 
 The following instructions outline how you would create a custom metadata editor page that begins mostly blank.
 
-1. Open the Visual Studio project created when you [built your first metadata editor add-in](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in). 
+1. Open the Visual Studio project created when you [built your first metadata editor add-in](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in). 
 2. In the Solution Explorer window, open the Pages folder and double-click CustomPage.xaml page to open it.
 3. Expand the CustomPage.xaml entry in the Solution Explorer window, then double-click CustomPage.xaml.cs to open the file containing the C# code associated with the custom page as well. 
 
@@ -43,7 +43,7 @@ namespace CustomMetadataEditor1.Pages
 
 8. A metadata editor page also needs a title that appears at the top of the Metadata editor view. This string can be longer and more descriptive. Repeat the process above to add another string resource named "CUSTOM_PAGE_TITLE" with the value "Internal Process Tracking Information". Save your changes.
 
-    ![Custom String Resources](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/master/MetadataToolkit/Images/custom_page_string_resources.png "Custom String Resources")
+    ![Custom String Resources](https://github.com/Esri/arcgis-pro-metadata-toolkit/blob/master/MetadataToolkit/Images/custom_page_string_resources.png "Custom String Resources")
 
 9. In the CustomPage.xaml.cs file, define the page’s SidebarLabel property; it will return the string for the page’s entry in the Metadata editor view’s Contents pane. This property will reference the CUSTOM_PAGE_NAME string resource that was just added to the project by specifying Properties.Resources.CUSTOM_PAGE_NAME, in place of the string that was previously provided, "Custom Page". 
 
@@ -136,7 +136,7 @@ namespace CustomMetadataEditor1.Pages
 
 In this example, the custom metadata elements trackingPosition and trackingStatus are added to a custom myData section in the item’s metadata and the elements include default values. Custom metadata elements are allowed in ArcGIS metadata. They must be added within a separate section of the ArcGIS metadata XML document inside the "custom" metadata element. Within this section, your content should be provided within a root element that is unique for your organization; in this example it is "myData". The XSLT stylesheet used to display metadata must be updated later to show any information the custom elements contain. 
 
-Learn how to [customize the metadata display](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Customize-the-metadata-display)
+Learn how to [customize the metadata display](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Customize-the-metadata-display)
 
 13. Add any additional required resources within the ResourceDictionary. Each resource must have a unique Key. This example provides another XmlDataProvider with a set of values that will appear in a custom drop-down list. The values are specified as XML data with the unique Key OrgStatusCodes. 
 
@@ -313,7 +313,7 @@ Learn how to [customize the metadata display](https://github.com/ArcGIS/arcgis-p
 </ListBox>
 ```
 
-20. Open the Config.daml page. By default, as described in [Build your first ArcGIS Pro metadata editor](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in), the custom metadata editor will include all pages required to create metadata that complies with the ISO 19115/19139 metadata standards. All pages in the custom editor will be derived from the custom metadata editor add-in. 
+20. Open the Config.daml page. By default, as described in [Build your first ArcGIS Pro metadata editor](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in), the custom metadata editor will include all pages required to create metadata that complies with the ISO 19115/19139 metadata standards. All pages in the custom editor will be derived from the custom metadata editor add-in. 
 
     An entry is already present in the custom metadata editor's configuration for the custom page. It is included at the bottom of the Overview section following the TODO comment:
 
@@ -325,7 +325,7 @@ Learn how to [customize the metadata display](https://github.com/ArcGIS/arcgis-p
 </page>
 ```
 
-As described in [Use a different stylesheet to display metadata](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Customize-the-metadata-display#Use-a-different-stylesheet-to-display-metadata), update the viewerXSLT property to display the item's metadata as an XML document so you will be able to see the custom metadata elements added by your custom metadata editor page.
+As described in [Use a different stylesheet to display metadata](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Customize-the-metadata-display#Use-a-different-stylesheet-to-display-metadata), update the viewerXSLT property to display the item's metadata as an XML document so you will be able to see the custom metadata elements added by your custom metadata editor page.
 
 ```xml
 <metadataConfig ArcGISProfile="ISO19139" ValidatePages="True">
@@ -336,7 +336,7 @@ As described in [Use a different stylesheet to display metadata](https://github.
   <editor>
 ```
 
-21. As described in [Build your first ArcGIS Pro metadata editor](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in), build the CustomMetadataEditor1 project. Make sure there are no errors that prevent the project from building successfully. An .esriAddinX file is created and automatically added to ArcGIS Pro. 
+21. As described in [Build your first ArcGIS Pro metadata editor](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in), build the CustomMetadataEditor1 project. Make sure there are no errors that prevent the project from building successfully. An .esriAddinX file is created and automatically added to ArcGIS Pro. 
 
     If you haven't selected the custom metadata editor's metadata style yet in ArcGIS Pro, start the application and click Settings on the Start Page. Click Options, and click the Metadata tab in the Options dialog box. Click the custom metadata style in the drop-down list, for example, CustomMetadataEditor1 Metadata Toolkit Editor, then click OK.
 
@@ -345,20 +345,20 @@ As described in [Use a different stylesheet to display metadata](https://github.
 24. On the Catalog tab on the ribbon, in the Metadata group, click Edit. The Metadata view opens. All pages typically associated with the ISO 19139 metadata style are present in the editor; however, these pages are all derived from the ArcGIS Pro metadata toolkit.
 25. In the Overview section, click the Process Tracking page. 
 
-    ![Custom Controls Loaded](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/master/MetadataToolkit/Images/custom_page_initial_state.png "Custom Controls Loaded")
+    ![Custom Controls Loaded](https://github.com/Esri/arcgis-pro-metadata-toolkit/blob/master/MetadataToolkit/Images/custom_page_initial_state.png "Custom Controls Loaded")
 
 26. Type a value into the Tracking Position text box.
 27. Click the Tracking Status drop-down list. Select a value in this list. 
 
-    ![Custom Controls Edited](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/master/MetadataToolkit/Images/custom_page_edited.png "Custom Controls Edited")
+    ![Custom Controls Edited](https://github.com/Esri/arcgis-pro-metadata-toolkit/blob/master/MetadataToolkit/Images/custom_page_edited.png "Custom Controls Edited")
 
 28. On the Metadata tab on the ribbon, in the Manage Metadata group, click Save. Close the Metadata view.
 29. The Contents view will be active again. Click Project in the Contents pane to see the project's metadata. Scroll down to find the custom metadata elements that were entered.
 
 If you examine the XML structure of the item’s metadata, you can see that the following custom content is now included in the document alongside the rest of the ArcGIS metadata content.
 
-![Custom Values Saved](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/master/MetadataToolkit/Images/custom_page_saved_values.png "Custom Values Saved")
+![Custom Values Saved](https://github.com/Esri/arcgis-pro-metadata-toolkit/blob/master/MetadataToolkit/Images/custom_page_saved_values.png "Custom Values Saved")
 
 If you were to provide this custom page to someone else, it should be accompanied by a custom metadata stylesheet that is able to display the content that may be provided in the custom metadata elements. The metadata display that is used by this custom metadata style doesn't know how to display the custom values that have been added to the metadata. 
 
-Learn how to [Customize the metadata display](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Customize-the-metadata-display)
+Learn how to [Customize the metadata display](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Customize-the-metadata-display)
