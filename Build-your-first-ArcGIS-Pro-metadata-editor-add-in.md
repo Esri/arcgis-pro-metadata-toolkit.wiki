@@ -194,7 +194,7 @@ A metadata style defines the following properties.
 ### Display Name
 Identifies the metadata style in the ArcGIS Pro Options dialog box. By default, metadata styles created from the metadata toolkit will have the name "{Project Name} Metadata Toolkit Editor". 
 
-    ![Select Custom Metadata Style](https://github.com/Esri/arcgis-pro-metadata-toolkit/raw/master/MetadataToolkit/Images/get_started_select_custom_style.png "Select Custom Metadata Style")
+![Select Custom Metadata Style](https://github.com/Esri/arcgis-pro-metadata-toolkit/raw/master/MetadataToolkit/Images/get_started_select_custom_style.png "Select Custom Metadata Style")
 
 ### Validate Page Content
 
