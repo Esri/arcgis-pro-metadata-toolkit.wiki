@@ -1,12 +1,12 @@
 Validation in the ArcGIS metadata editor is accomplished outside the traditional WPF validation framework. The metadata editor's validation framework was put in place to support the different methods with which metadata content is evaluated for different metadata standards. The following information will allow you to change the validation rules for existing pages in the ArcGIS metadata editor and define new rules for custom pages.
 
 **In this topic:**
-- [Overview of the validation framework](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Customize-the-validation-rules-for-a-page#Overview-of-the-validation-framework)
-- [Setting conditions for validation rules](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Customize-the-validation-rules-for-a-page#Setting-conditions-for-validation-rules)
-- [Adjusting the XPath to which a validation rule applies](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Customize-the-validation-rules-for-a-page#Adjusting-the-XPath-to-which-a-validation-rule-applies)
-- [Rules that depend on other elements and showing messages without turning a control red](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Customize-the-validation-rules-for-a-page#Rules-that-depend-on-other-elements-and-showing-messages-without-turning-a-control-red)
-- [Validation rules that cause many controls to turn red](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Customize-the-validation-rules-for-a-page#Validation-rules-that-cause-many-controls-to-turn-red)
-- [Checking the data type of a value](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Customize-the-validation-rules-for-a-page#Checking-the-data-type-of-a-value)
+- [Overview of the validation framework](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Customize-the-validation-rules-for-a-page#Overview-of-the-validation-framework)
+- [Setting conditions for validation rules](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Customize-the-validation-rules-for-a-page#Setting-conditions-for-validation-rules)
+- [Adjusting the XPath to which a validation rule applies](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Customize-the-validation-rules-for-a-page#Adjusting-the-XPath-to-which-a-validation-rule-applies)
+- [Rules that depend on other elements and showing messages without turning a control red](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Customize-the-validation-rules-for-a-page#Rules-that-depend-on-other-elements-and-showing-messages-without-turning-a-control-red)
+- [Validation rules that cause many controls to turn red](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Customize-the-validation-rules-for-a-page#Validation-rules-that-cause-many-controls-to-turn-red)
+- [Checking the data type of a value](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Customize-the-validation-rules-for-a-page#Checking-the-data-type-of-a-value)
 
 # Overview of the validation framework
 When you start editing an item’s metadata, the validation rules for all pages in the ArcGIS metadata editor are tested. Every metadata style defines its own set of validation rules that are evaluated for each page included in the ArcGIS Metadata Toolkit. 
