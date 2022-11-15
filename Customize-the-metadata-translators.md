@@ -3,14 +3,14 @@ Adding custom values to metadata for items used within your organization is suff
 When your metadata contains custom elements or values, you must update the metadata display because the XSLT stylesheets used by ArcGIS Pro to display metadata don't know about the custom elements or values. Similarly, the XSLT stylesheets used by ArcGIS Pro to import and export metadata don't know about the custom elements or values and must also be updated. Otherwise, the custom content will not be included in the metadata you share with your community.
 
 **In this topic:**
-- [Understanding the ArcGIS Pro XSLT translators](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Customize-the-metadata-translators#Understanding-the-ArcGIS-Pro-XSLT-translators)
-- [Use different stylesheets to translate metadata](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Customize-the-metadata-translators#Use-different-stylesheets-to-translate-metadata)
-- [Customize a metadata exporter](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Customize-the-metadata-translators#Customize-a-metadata-exporter)
-- [Customize a metadata importer](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Customize-the-metadata-translators#Customize-a-metadata-importer)
+- [Understanding the ArcGIS Pro XSLT translators](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Customize-the-metadata-translators#Understanding-the-ArcGIS-Pro-XSLT-translators)
+- [Use different stylesheets to translate metadata](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Customize-the-metadata-translators#Use-different-stylesheets-to-translate-metadata)
+- [Customize a metadata exporter](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Customize-the-metadata-translators#Customize-a-metadata-exporter)
+- [Customize a metadata importer](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Customize-the-metadata-translators#Customize-a-metadata-importer)
 
 ## Understanding the ArcGIS Pro XSLT translators 
 
-As discussed for [customizing the metadata display](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Customize-the-metadata-display), when metadata is transformed from another XML format to the ArcGIS metadata format (importing), or from the ArcGIS metadata format to another XML format (exporting) these processes can only be accomplished using XSLT 1.0 stylesheets. The Microsoft .NET Framework only supports the 1.0 version of the XSLT standard. The stylesheets that are used by ArcGIS Pro to transform metadata are installed at ProInstallLocation\Resources\Metadata\Import and ProInstallLocation\Resources\Metadata\Export.
+As discussed for [customizing the metadata display](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Customize-the-metadata-display), when metadata is transformed from another XML format to the ArcGIS metadata format (importing), or from the ArcGIS metadata format to another XML format (exporting) these processes can only be accomplished using XSLT 1.0 stylesheets. The Microsoft .NET Framework only supports the 1.0 version of the XSLT standard. The stylesheets that are used by ArcGIS Pro to transform metadata are installed at ProInstallLocation\Resources\Metadata\Import and ProInstallLocation\Resources\Metadata\Export.
 
 If you look at the ISO19139_2ArcGIS.xslt stylesheet in an XML editing application, you can see several of the variables defined at the top of the file require content defined in the codes.xml file that is stored adjacent to the XSLT files. When updating an importer or exporter to support your custom values, it is important that you start with a copy of the correct translator for your workflow, and that you copy all of the files you need to import and export metadata.  
 
@@ -25,7 +25,7 @@ If you look at the ISO19139_2ArcGIS.xslt stylesheet in an XML editing applicatio
 | Import/ISO19139_2ArcGIS.xslt | Places metadata content stored in the ArcGIS metadata format on the page in a specific order. Used by default with the ISO 19139 Metadata Implementation Specification, INSPIRE Metadata Directive, and North American Profile of ISO19115 2003 styles. |
 | Import/ISO19139gml32_2ArcGIS.xslt | Places metadata content stored in the ArcGIS metadata format on the page in a specific order. Used by default with the ISO 19139 Metadata Implementation Specification style. |
 
-As discussed in [Configuring a metadata style](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in#Configuring-a-metadata-style), the metadata styles provided with ArcGIS Pro are associated with the appropriate set of translators for import and export using a simple reference such as "ISO19139" or "FGDC". This allows a certain flexibility for the ArcGIS Pro metadata editor to consider an XML file that is being imported, and use the correct version of a transformation instead of having the operation fail because a namespace in the imported file doesn't match incorrect. If you don't need to customize the translators, you can reference the appropriate group of translators using the same keywords.
+As discussed in [Configuring a metadata style](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in#Configuring-a-metadata-style), the metadata styles provided with ArcGIS Pro are associated with the appropriate set of translators for import and export using a simple reference such as "ISO19139" or "FGDC". This allows a certain flexibility for the ArcGIS Pro metadata editor to consider an XML file that is being imported, and use the correct version of a transformation instead of having the operation fail because a namespace in the imported file doesn't match incorrect. If you don't need to customize the translators, you can reference the appropriate group of translators using the same keywords.
 
 ## Use different stylesheets to translate metadata
 
@@ -35,7 +35,7 @@ After updating the Content page in the metadata editor to include a custom codel
 2. Copy the ArcGIS_2ISO19139.xslt files from the ProInstallationLocation\Resources\Metadata\Export folder to the same location. Rename the file ArcGIS_2ISO19139custom.xslt.
 3. You can specify the XSLT stylesheets that are used to import and export metadata by updating the transformStyle property in the Config.daml file. 
 
-    For example, open the Visual Studio project created when you [built your first metadata editor add-in](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in). Update the Config.daml file to remove the ISO19139 reference in the transformStyle property add the importStyle and exportStyle properties in its place. Record the path to the custom import and export XSLT stylesheets in the new properties. This change is illustrated in the example below. 
+    For example, open the Visual Studio project created when you [built your first metadata editor add-in](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in). Update the Config.daml file to remove the ISO19139 reference in the transformStyle property add the importStyle and exportStyle properties in its place. Record the path to the custom import and export XSLT stylesheets in the new properties. This change is illustrated in the example below. 
 
 ```xml
 <categories>
@@ -60,23 +60,23 @@ After updating the Content page in the metadata editor to include a custom codel
 </categories>
 ```
 
-Build the CustomMetadataEditor1 project as described in [Build your first ArcGIS metadata editor add in](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in). An .esriAddinX file is created and automatically added to ArcGIS Pro.
+Build the CustomMetadataEditor1 project as described in [Build your first ArcGIS metadata editor add in](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in). An .esriAddinX file is created and automatically added to ArcGIS Pro.
 
 If you haven't selected the custom metadata editor's metadata style yet in ArcGIS Pro, start the application and click Settings on the Start Page. Click Options, and click the Metadata tab in the Options dialog box. Click the custom metadata style in the drop-down list, for example, CustomMetadataEditor1 Metadata Toolkit Editor, then click OK. 
 
 After this change, when you click Import in the Metadata group on the Catalog tab on the ribbon, your custom metadata importer becomes available as an option in the "Type of metadata to import" drop-down list. 
 
-![Custom importer](https://github.com/Esri/arcgis-pro-metadata-toolkit/blob/master/MetadataToolkit/Images/custom_translator_import.png "Custom importer")
+![Custom importer](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/master/MetadataToolkit/Images/custom_translator_import.png "Custom importer")
 
 Also, when you click Export in the Metadata group on the Catalog tab on the ribbon, your custom metadata exporter becomes available as an option in the "Type of metadata to export" drop-down list. These changes take effect immediately.
 
-![Custom exporter](https://github.com/Esri/arcgis-pro-metadata-toolkit/blob/master/MetadataToolkit/Images/custom_translator_export.png "Custom exporter")
+![Custom exporter](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/master/MetadataToolkit/Images/custom_translator_export.png "Custom exporter")
 
 ## Customize a metadata exporter
 
-After [updating the Content page in the metadata editor](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Change-the-values-in-a-list#Update-the-metadata-editor-page) to include a custom codelist value, the ISO 19139 metadata exporter will incorrectly represent the value as being derived from the ISO 19115 metadata standard. However, you can update the XSLT stylesheets that are used to export an item's metadata content to a different XML format to give the custom value the correct attribution.
+After [updating the Content page in the metadata editor](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Change-the-values-in-a-list#Update-the-metadata-editor-page) to include a custom codelist value, the ISO 19139 metadata exporter will incorrectly represent the value as being derived from the ISO 19115 metadata standard. However, you can update the XSLT stylesheets that are used to export an item's metadata content to a different XML format to give the custom value the correct attribution.
 
-Also, suppose the values added on the [custom metadata editor page](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Create-a-custom-page) were associated with a community profile, and the profile defined a place for that content in an XML document that is based on the ISO 19139 XML metadata format. 
+Also, suppose the values added on the [custom metadata editor page](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Create-a-custom-page) were associated with a community profile, and the profile defined a place for that content in an XML document that is based on the ISO 19139 XML metadata format. 
 
 The steps below will walk you through both types of changes.
 

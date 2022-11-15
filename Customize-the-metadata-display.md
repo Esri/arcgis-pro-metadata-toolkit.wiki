@@ -9,16 +9,16 @@ If ArcGIS Pro determines that an item's metadata document is not in the ArcGIS m
 If custom metadata content is added to the item's metadata using a custom metadata editor, the metadata display will also have to be customized to display this content.
 
 **In this topic:**
-- [Use a different stylesheet to display metadata](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Customize-the-metadata-display#Use-a-different-stylesheet-to-display-metadata)
-- [Requirements for custom XSLT stylesheets](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Customize-the-metadata-display#Requirements-for-custom-XSLT-stylesheets)
-- [Understanding the XSLT stylesheets in ArcGIS Pro](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Customize-the-metadata-display#Understanding-the-XSLT-stylesheets-in-ArcGIS-Pro)
-- [Update the Pro metadata display for a custom codelist](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Customize-the-metadata-display#Update-the-Pro-metadata-display-for-a-custom-codelist)
+- [Use a different stylesheet to display metadata](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Customize-the-metadata-display#Use-a-different-stylesheet-to-display-metadata)
+- [Requirements for custom XSLT stylesheets](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Customize-the-metadata-display#Requirements-for-custom-XSLT-stylesheets)
+- [Understanding the XSLT stylesheets in ArcGIS Pro](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Customize-the-metadata-display#Understanding-the-XSLT-stylesheets-in-ArcGIS-Pro)
+- [Update the Pro metadata display for a custom codelist](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Customize-the-metadata-display#Update-the-Pro-metadata-display-for-a-custom-codelist)
 
 ## Use a different stylesheet to display metadata
 
-As discussed in [Configuring a metadata style](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in#Configuring-a-metadata-style), you can change the XSLT stylesheet that is used to display metadata by updating the viewerXslt property in the Config.daml file. 
+As discussed in [Configuring a metadata style](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in#Configuring-a-metadata-style), you can change the XSLT stylesheet that is used to display metadata by updating the viewerXslt property in the Config.daml file. 
 
-For example, open the Visual Studio project created when you [built your first metadata editor add-in](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in). Update the Config.daml file to reference the XML.XSL stylesheet that is provided with ArcGIS Pro. This change is illustrated in the example below. 
+For example, open the Visual Studio project created when you [built your first metadata editor add-in](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in). Update the Config.daml file to reference the XML.XSL stylesheet that is provided with ArcGIS Pro. This change is illustrated in the example below. 
 
 ```xml
 <categories>
@@ -42,13 +42,13 @@ For example, open the Visual Studio project created when you [built your first m
 
 XSLT stylesheets can also be referenced using a fully-qualified path to a mapped network drive that provides metadata or other organizational resources. They can also be referenced as a UNC path. While they can reference an XSLT that is available from a URL, accessing this resource via the Internet may cause a problem with performance and would not be able to be used when the Internet or Intranet is not available. 
 
-Build the CustomMetadataEditor1 project as described in [Build your first ArcGIS metadata editor add in](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in). An .esriAddinX file is created and automatically added to ArcGIS Pro.
+Build the CustomMetadataEditor1 project as described in [Build your first ArcGIS metadata editor add in](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in). An .esriAddinX file is created and automatically added to ArcGIS Pro.
 
 If you haven't selected the custom metadata editor's metadata style yet in ArcGIS Pro, start the application and click Settings on the Start Page. Click Options, and click the Metadata tab in the Options dialog box. Click the custom metadata style in the drop-down list, for example, CustomMetadataEditor1 Metadata Toolkit Editor, then click OK. 
 
 After this change, when you display an item's metadata in the Catalog view's Details panel, you will see it represented as an XML document instead of as an HTML page. The change takes effect immediately.
 
-![Display metadata as an XML document](https://github.com/Esri/arcgis-pro-metadata-toolkit/blob/master/MetadataToolkit/Images/custom_metadata_display_xml.png "Display metadata as an XML document")
+![Display metadata as an XML document](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/master/MetadataToolkit/Images/custom_metadata_display_xml.png "Display metadata as an XML document")
 
 ## Requirements for custom XSLT stylesheets
 
@@ -89,11 +89,11 @@ The stylesheets used to display metadata in ArcGIS Pro identify the resource str
 
 In both cases the res namespace indicates the presence of a resource string identifier. The resource string is returned in the appropriate language for ArcGIS Pro, and the resource string is added to the HTML page. When the language of ArcGIS Pro is changed, these headings and default strings appear in the appropriate language. The screenshot below shows several headings and default strings indicating no metadata is available in that element.
 
-![English default text](https://github.com/Esri/arcgis-pro-metadata-toolkit/blob/master/MetadataToolkit/Images/metadata_display_english_strings.png "English default text")
+![English default text](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/master/MetadataToolkit/Images/metadata_display_english_strings.png "English default text")
 
 When the Japanese language pack is installed and the language of ArcGIS Pro is changed to Japanese, the ArcGIS Pro metadata editor retrieves the Japanese string resources and returns those to the XSLT stylesheets for displaying metadata. Because the returned strings are different the HTML page that is generated shows Japanese text instead of the English text even though the same XSLT stylesheet is used.
 
-![Japanese default text](https://github.com/Esri/arcgis-pro-metadata-toolkit/blob/master/MetadataToolkit/Images/metadata_display_japanese_strings.png "Japanese default text")
+![Japanese default text](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/master/MetadataToolkit/Images/metadata_display_japanese_strings.png "Japanese default text")
 
 This capability is only available in ArcGIS Pro. It is not available if the stylesheet is used in an external application.
 
@@ -101,7 +101,7 @@ If you customize the ArcGIS Pro stylesheets that are used to display metadata, a
 
 ## Update the Pro metadata display for a custom codelist
 
-After [updating the Content page in the metadata editor](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Change-the-values-in-a-list#Update-the-metadata-editor-page) to include a custom codelist value, the metadata display will only show the coded value itself in the metadata. However, you can update the XSLT stylesheets that are used to create the metadata HTML display to display the same phrase that you see in the metadata editor when the custom code is present.
+After [updating the Content page in the metadata editor](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Change-the-values-in-a-list#Update-the-metadata-editor-page) to include a custom codelist value, the metadata display will only show the coded value itself in the metadata. However, you can update the XSLT stylesheets that are used to create the metadata HTML display to display the same phrase that you see in the metadata editor when the custom code is present.
 
 1. Copy the ArcGISProFull.xsl file and the ArcGIS_Imports folder from the ProInstallationLocation\Resources\Metadata\Stylesheets folder to another location to which you have write access such as C:\test.
 2. Open the ArcGIS_Imports\codelists.xslt file from your C:\test folder in Visual Studio or another application that can be used to edit XML documents.
@@ -164,4 +164,4 @@ The code stored in the metadata is passed to the template using the code paramet
 9. Open the project you used to test the customizations that were made to the drop-down list in the metadata editor.  
 10. Click Project in the Catalog view's Contents pane, or browse to the item whose metadata was edited. The metadata display now shows the phrase "Predicted Surface" instead of the custom code that was added by the metadata editor.
 
-    ![Display custom codelist value](https://github.com/Esri/arcgis-pro-metadata-toolkit/blob/master/MetadataToolkit/Images/custom_metadata_display_codelist.png "Display custom codelist value")
+    ![Display custom codelist value](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/master/MetadataToolkit/Images/custom_metadata_display_codelist.png "Display custom codelist value")

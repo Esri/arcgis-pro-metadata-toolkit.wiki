@@ -1,15 +1,15 @@
 One of the most common customizations that requires you to change a metadata editor page involves changing the values included in a drop-down list. The following steps walk you through the process of changing a drop-down list’s values on an existing page in the ArcGIS metadata editor. 
 
 **In this topic:**
-- [Understanding what page to change](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Change-the-values-in-a-list#Understanding-what-page-to-change)
-- [Update the metadata editor page](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Change-the-values-in-a-list#Update-the-metadata-editor-page)
-- [Reference a file that defines codelist values](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Change-the-values-in-a-list#Reference-a-file-that-defines-codelist-values)
+- [Understanding what page to change](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Change-the-values-in-a-list#Understanding-what-page-to-change)
+- [Update the metadata editor page](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Change-the-values-in-a-list#Update-the-metadata-editor-page)
+- [Reference a file that defines codelist values](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Change-the-values-in-a-list#Reference-a-file-that-defines-codelist-values)
 
 ## Understanding what page to change
 
 In this example, the ArcGIS metadata editor’s Content page will be modified to add custom values to the Content Type drop-down list. The values that are currently included in the Content Type drop-down list are defined by ISO 19115 and are illustrated below. 
 
-!["Content Type dropdown list"](https://github.com/Esri/arcgis-pro-metadata-toolkit/blob/master/MetadataToolkit/Images/change_values_installed.png "Content Type dropdown list")
+!["Content Type dropdown list"](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/master/MetadataToolkit/Images/change_values_installed.png "Content Type dropdown list")
 
 In the ISO 19115 metadata standard, the MD_CoverageDescription class defines general content for describing a raster dataset. That general content includes the Content Type codelist, which is used to describe the type of data stored in a raster dataset. MD_ImageDescription is a subclass of MD_CoverageDescription; it inherits the content defined by MD_CoverageDescription and adds content for describing a raster dataset’s cell values. 
 
@@ -23,16 +23,16 @@ Because the MD_CoverageDescription content appears in more than one place, the c
 
 In turn, the ContentInformation.xaml page references the controls defined by the MD_CoverageDescription.xaml and MD_ImageDescription.xaml pages. When the project is compiled, the controls defined by the MD_CoverageDescriptionBase.xaml page are included in the editor in both the Coverage Description and Image Description sections.
 
-![CoverageDescriptionBase Referenced](https://github.com/Esri/arcgis-pro-metadata-toolkit/blob/master/MetadataToolkit/Images/change_values_installed_referenced.png "CoverageDescriptionBase Referenced")
+![CoverageDescriptionBase Referenced](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/master/MetadataToolkit/Images/change_values_installed_referenced.png "CoverageDescriptionBase Referenced")
 
 To change the values in the Content Type drop-down list, the MD_CoverageDescriptionBase.xaml page must be modified. 
 
 ## Update the metadata editor page
 
-1. Open the Visual Studio project created when you [built your first metadata editor add-in](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in). 
+1. Open the Visual Studio project created when you [built your first metadata editor add-in](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in). 
 2. In the Solution Explorer window, open the Pages folder and double-click the MD_CoverageDescriptionBase.xaml page to open it. 
 
-    ![Open Page](https://github.com/Esri/arcgis-pro-metadata-toolkit/blob/master/MetadataToolkit/Images/change_values_open_page.png "Open Page")
+    ![Open Page](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/master/MetadataToolkit/Images/change_values_open_page.png "Open Page")
 
 3. By default, when an XAML page opens, its display is split. You see both the Design pane and the XAML pane associated with the page. Click the Swap Panes button to put the XAML pane on top, and click the Collapse Pane button to hide the Design pane.
 
@@ -163,7 +163,7 @@ Remove the text “, Path=List” that follows the Source declaration in the Bin
 
 The ComboBox control has a SelectedValuePath attribute; it selects the value attribute from the current context in the XML data. The XmlDataProvider’s XPath attribute sets the current context to the code element. With the SelectedValuePath property set to @value, when an option is chosen in a drop-down list, the value that is actually selected is the value in the codelist/code/@value attribute. Therefore, if you select Physical Measurement in the drop-down list, the content 002 is stored in the metadata. 
 
-10. Modify the XmlDataProvider’s codelist data to include your custom values. Be careful not to use any codes that are already being used by the ArcGIS metadata editor, even if they are not included in your base metadata style. Pick a unique set of code numbers that others are unlikely to use. All of the codes used by the ArcGIS metadata editor are defined in the ArcGIS metadata DTD, [which is provided in this repository as a resource](https://github.com/Esri/arcgis-pro-metadata-toolkit/tree/master/resources). The Empty option is an important characteristic of the drop-down lists used by the ArcGIS metadata editor; do not remove it from the list.
+10. Modify the XmlDataProvider’s codelist data to include your custom values. Be careful not to use any codes that are already being used by the ArcGIS metadata editor, even if they are not included in your base metadata style. Pick a unique set of code numbers that others are unlikely to use. All of the codes used by the ArcGIS metadata editor are defined in the ArcGIS metadata DTD, [which is provided in this repository as a resource](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/tree/master/resources). The Empty option is an important characteristic of the drop-down lists used by the ArcGIS metadata editor; do not remove it from the list.
 
 In this example, a new value “101” with the text "Predicted Surface" is added to the drop-down list. This code could be used to describe raster datasets generated by Geostatistical Analyst tools, for example.
 
@@ -187,13 +187,13 @@ In this example, a new value “101” with the text "Predicted Surface" is adde
 The Empty option clearly indicates that a value has not been selected in the list when you are looking at a page in the metadata editor. However, it also provides flexibility when editing metadata. The content stored in the metadata is the text in the value attribute; the Empty option has no text string to store in the item’s metadata. When the ArcGIS metadata editor saves changes to an item’s metadata, if there is no value to store, that element or attribute won’t be included in the item’s metadata. When the Empty option is selected in a drop-down list, the element associated with the ComboBox control will not be included in the item’s metadata. If the metadata previously included a value from this list, you can remove it later by selecting the Empty option and saving that change.
 
 11. Save the changes that have been made to the MD_CoverageDescriptionBase.xaml page.
-12. Open the Config.daml page. By default, as described in [Build your first ArcGIS Pro metadata editor](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in), the custom metadata editor will include all pages required to create metadata that complies with the ISO 19115/19139 metadata standards. All pages in the custom editor will be derived from the custom metadata editor add-in. Make sure the Content page that was modified above is included in the editor so you can see your customizations:
+12. Open the Config.daml page. By default, as described in [Build your first ArcGIS Pro metadata editor](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in), the custom metadata editor will include all pages required to create metadata that complies with the ISO 19115/19139 metadata standards. All pages in the custom editor will be derived from the custom metadata editor add-in. Make sure the Content page that was modified above is included in the editor so you can see your customizations:
 
 ```xml
 <page class="CustomMetadataEditor1.Pages.MTK_ContentInformation">
 ```
 
-13. As described in [Build your first ArcGIS Pro metadata editor](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in), build the CustomMetadataEditor1 project. Make sure there are no errors that prevent the project from building successfully. An .esriAddinX file is created and automatically added to ArcGIS Pro.  
+13. As described in [Build your first ArcGIS Pro metadata editor](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in), build the CustomMetadataEditor1 project. Make sure there are no errors that prevent the project from building successfully. An .esriAddinX file is created and automatically added to ArcGIS Pro.  
 
 14. Start ArcGIS Pro and set the application to use the custom metadata style provided by the add-in you just built. Click Settings on the Start Page and click Options. In the Options dialog box, click the Metadata tab. Click the custom metadata style in the drop-down list, for example, "CustomMetadataEditor1 Metadata Toolkit Editor", then click OK.
 
@@ -202,18 +202,18 @@ The Empty option clearly indicates that a value has not been selected in the lis
 17. In the Metadata view's Contents pane, under the Resource section heading, click the Content page. 
 18. Click New Coverage Description. Click the Content Type drop-down list. You can see the custom entry added to the drop-down list. Select the custom value in this list.
 
-    ![Custom Value In List](https://github.com/Esri/arcgis-pro-metadata-toolkit/blob/master/MetadataToolkit/Images/change_values_custom.png "Custom Value In List")
+    ![Custom Value In List](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/master/MetadataToolkit/Images/change_values_custom.png "Custom Value In List")
 
 19. Close the Coverage Description section that was added to the page. Click New Image Description, then examine its Content Type drop-down list. The custom entry appears in this drop-down list as well.
 
 20. On the Metadata tab on the ribbon, in the Manage Metadata group, click Save. Close the Metadata view. The Contents view will be active again. 
 21. Click Project in the Contents pane to see the project's metadata, or browse to and select the item whose metadata was edited if it is no longer selected in the Catalog view. In the item's metadata display, scroll down to find the custom Content Type value that was entered. Or, press Ctrl-F and type the phrase "type of information" to locate the custom value in the metadata display. The custom value stored in the metadata, "101", is displayed in the item's metadata as-is. 
 
-    ![Custom Value In Display](https://github.com/Esri/arcgis-pro-metadata-toolkit/blob/master/MetadataToolkit/Images/change_values_custom_displayed.png "Custom Value In Display") 
+    ![Custom Value In Display](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/master/MetadataToolkit/Images/change_values_custom_displayed.png "Custom Value In Display") 
 
 The XSLT that is used to display metadata uses different resources than the metadata editor. It must be customized separately to display a phrase like the one shown in the metadata editor in place of the coded value.
 
-Learn how to [Customize the metadata display](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Customize-the-metadata-display)
+Learn how to [Customize the metadata display](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Customize-the-metadata-display)
 
 ## Reference a file that defines codelist values
 
@@ -278,7 +278,7 @@ If someone has determined what metadata codelists should have what values and th
 14. Expand an existing Coverage Description or Image Description section that has already been added to the page. Or, click New Coverage Description or New Image Description.
 15. Click the Content Type drop-down list. You can see both custom entries that have been added to the drop-down list in addition to the original four values. They appear in both the Coverage Description and Image Description sections.
 
-    ![Custom Values From File](https://github.com/Esri/arcgis-pro-metadata-toolkit/blob/master/MetadataToolkit/Images/change_values_custom2.png "Custom Values From File")
+    ![Custom Values From File](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/blob/master/MetadataToolkit/Images/change_values_custom2.png "Custom Values From File")
 
 The custom codelist XML file can be stored in a shared folder on the network and referenced using a UNC path, using a mounted drive that is consistently available across the organization. If the file can be made available from an internal Web server, the file can also be accessed from a URL. 
 
@@ -286,27 +286,6 @@ Accessing an external file is a very flexible option. Changes that are made to t
 
 Alternatively, you can compile the custom codelist XML file into the custom metadata editor add-in. When it is included the custom metadata toolkit add-in, you must rebuild the add-in to change the values in a drop-down list, and redistribute the add-in to your organization. It depends how frequently the codelist values and the add-in are expected to change, and how easy it is to distribute updates which solution might be better for your organization. 
 
-To include the codelist XML file in the add-in, follow the steps below.
-
-16. Right-click the CustomMetadataEditor1 project, point to Add, then click New Folder. Give the new folder an appropriate name, such as Codelists.
-17. In Windows Explorer, browse to the location where you stored the file created in step 1 such as C:\test, and copy the custom_codelist.xml file.
-18. Browse to the new Codelists folder in the Visual Studio project's directory, and paste the file.
-19. In Visual Studio, right-click the Codelists folder, point to Add, then click Existing Item. The Add Existing Item dialog box appears.
-20. Browse to the project’s Codelists folder. Change the filter to show all files in the folder and double-click the custom_codelists.xml file.
-21. Right-click the custom_codelist.xml file and click Properties.
-22. In the Properties window, change the Build Action property for this file from Content to Resource.
-23. Update the XmlDataProvider's Source attribute to use a relative path from the MD_CoverageDescriptionBase.xaml page to the custom_codelists.xml file within the Visual Studio project, as illustrated below.
-
-```xml
-<XmlDataProvider x:Key="MD_CoverageContentTypeCode" 
-                 Source="..\Codelists\custom_codelist.xml"
-                 XPath=".//codelist[@id='MD_CoverageContentTypeCode']/code"
-                 IsAsynchronous= "False"
-                 IsInitialLoadEnabled= "True">
-</XmlDataProvider>
-```
-
-24. Delete or rename your local copy of the codelists file, then build and test the add-in again to see there are no changes in how the metadata editor presents it custom values.
 
 ### Considerations for referencing an external file
 

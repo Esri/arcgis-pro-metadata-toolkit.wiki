@@ -3,9 +3,9 @@ Many agencies have a requirement to follow a geospatial metadata content standar
 For example, an organization may choose to present a metadata editor that is more limited in scope to focus efforts and improve the likelihood of fully completing a document that includes the most important information. To that end, you may want to take one of the metadata styles provided with ArcGIS Pro and reduce the number of pages included in the metadata editor, and/or the number of controls presented on a page. This is illustrated in the following examples.
 
 **In this topic:**
-- [Author minimum mandatory FGDC CSDGM metadata content](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Change-the-pages-used-in-the-metadata-editor#Author-minimum-mandatory-FGDC-CSDGM-metadata-content)
-- [Author ISO 19115 content using core metadata concepts](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Change-the-pages-used-in-the-metadata-editor#Author-ISO-19115-content-using-core-metadata-concepts)
-- [Default metadata style configurations](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Change-the-pages-used-in-the-metadata-editor#Default-metadata-style-configurations)
+- [Author minimum mandatory FGDC CSDGM metadata content](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Change-the-pages-used-in-the-metadata-editor#Author-minimum-mandatory-FGDC-CSDGM-metadata-content)
+- [Author ISO 19115 content using core metadata concepts](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Change-the-pages-used-in-the-metadata-editor#Author-ISO-19115-content-using-core-metadata-concepts)
+- [Default metadata style configurations](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Change-the-pages-used-in-the-metadata-editor#Default-metadata-style-configurations)
 ## Author minimum mandatory FGDC CSDGM metadata content
 
 The FGDC CSDGM Metadata style that is installed with ArcGIS Pro has the following overall format. 
@@ -59,7 +59,7 @@ The FGDC CSDGM Metadata style that is installed with ArcGIS Pro has the followin
 </categories>
 ```
 
-This metadata style is intended to author complete ArcGIS metadata content that conforms to the FGDC CSDGM metadata standard. Here is a quick look at the properties described in [Configuring a metadata style](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in#Configuring-a-metadata-style):
+This metadata style is intended to author complete ArcGIS metadata content that conforms to the FGDC CSDGM metadata standard. Here is a quick look at the properties described in [Configuring a metadata style](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in#Configuring-a-metadata-style):
 - When content is shared outside of the ArcGIS platform in the FGDC CSGDM XML format, or when metadata is imported from the FGDC CSDGM XML format to an ArcGIS item, the installed translators for this style are referenced using the transformStyle keyword “FGDC”.
 - Complete ArcGIS metadata content is displayed using the full metadata stylesheet, ArcGISProFull.xsl.
 - Because the Validate Pages property has the value “True”, validation rules defined for each page are used to validate metadata content as you type. No validation rules are shown for pages in the example above. They were intentionally left out because they are extensive. These are discussed in another topic.
@@ -235,7 +235,7 @@ The ISO 19139 Metadata Implementation Specification metadata style that is insta
 </categories>
 ```
 
-This metadata style is intended to author complete ArcGIS metadata content that conforms to the ISO 19115 and ISO 19139 metadata standards. Here is a quick look at the properties described in [Configuring a metadata style](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in#Configuring-a-metadata-style):
+This metadata style is intended to author complete ArcGIS metadata content that conforms to the ISO 19115 and ISO 19139 metadata standards. Here is a quick look at the properties described in [Configuring a metadata style](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in#Configuring-a-metadata-style):
 - When content is shared outside of the ArcGIS platform in the ISO 19139 XML format, or when metadata is imported from the ISO 19139 XML format to an ArcGIS item, the installed translators for this style are referenced by the string “ISO19139”.
 - Complete ArcGIS metadata content is displayed using the full metadata stylesheet, ArcGISProFull.xsl.
 - Because the Validate Pages property has the value “True”, validation rules defined for each page are used to validate metadata content as you type. No validation rules are present for any page in the example above. They were intentionally left out because they are extensive. These are discussed in another topic.
@@ -357,4 +357,4 @@ To reference the sections and pages included in the metadata toolkit, update the
 
 ## Default metadata style configurations
 
-Copies of the metadata style configurations that are installed with ArcGIS Pro are provided as [resources in this repository](https://github.com/Esri/arcgis-pro-metadata-toolkit/tree/master/resources/default%20editor%20configurations). 
+Copies of the metadata style configurations that are installed with ArcGIS Pro are provided as [resources in this repository](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/tree/master/resources/default%20editor%20configurations). 
