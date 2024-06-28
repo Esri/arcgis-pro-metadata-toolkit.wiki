@@ -66,11 +66,11 @@ If you haven't selected the custom metadata editor's metadata style yet in ArcGI
 
 After this change, when you click Import in the Metadata group on the Catalog tab on the ribbon, your custom metadata importer becomes available as an option in the "Type of metadata to import" drop-down list. 
 
-![Custom importer](https://github.com/Esri/arcgis-pro-metadata-toolkit/blob/master/MetadataToolkit/Images/custom_translator_import.png "Custom importer")
+[[/Images/custom_translator_import.png\|Custom importer]]
 
 Also, when you click Export in the Metadata group on the Catalog tab on the ribbon, your custom metadata exporter becomes available as an option in the "Type of metadata to export" drop-down list. These changes take effect immediately.
 
-![Custom exporter](https://github.com/Esri/arcgis-pro-metadata-toolkit/blob/master/MetadataToolkit/Images/custom_translator_export.png "Custom exporter")
+[[/Images/custom_translator_export.png\|Custom exporter]]
 
 ## Customize a metadata exporter
 

@@ -48,7 +48,7 @@ If you haven't selected the custom metadata editor's metadata style yet in ArcGI
 
 After this change, when you display an item's metadata in the Catalog view's Details panel, you will see it represented as an XML document instead of as an HTML page. The change takes effect immediately.
 
-![Display metadata as an XML document](https://github.com/Esri/arcgis-pro-metadata-toolkit/blob/master/MetadataToolkit/Images/custom_metadata_display_xml.png "Display metadata as an XML document")
+[[/Images/custom_metadata_display_xml.png\|Display metadata as an XML document]]
 
 ## Requirements for custom XSLT stylesheets
 
@@ -89,11 +89,11 @@ The stylesheets used to display metadata in ArcGIS Pro identify the resource str
 
 In both cases the res namespace indicates the presence of a resource string identifier. The resource string is returned in the appropriate language for ArcGIS Pro, and the resource string is added to the HTML page. When the language of ArcGIS Pro is changed, these headings and default strings appear in the appropriate language. The screenshot below shows several headings and default strings indicating no metadata is available in that element.
 
-![English default text](https://github.com/Esri/arcgis-pro-metadata-toolkit/blob/master/MetadataToolkit/Images/metadata_display_english_strings.png "English default text")
+[[/Images/metadata_display_english_strings.png\|English default text]]
 
 When the Japanese language pack is installed and the language of ArcGIS Pro is changed to Japanese, the ArcGIS Pro metadata editor retrieves the Japanese string resources and returns those to the XSLT stylesheets for displaying metadata. Because the returned strings are different the HTML page that is generated shows Japanese text instead of the English text even though the same XSLT stylesheet is used.
 
-![Japanese default text](https://github.com/Esri/arcgis-pro-metadata-toolkit/blob/master/MetadataToolkit/Images/metadata_display_japanese_strings.png "Japanese default text")
+[[/Images/metadata_display_japanese_strings.png\|Japanese default text]]
 
 This capability is only available in ArcGIS Pro. It is not available if the stylesheet is used in an external application.
 
@@ -164,4 +164,4 @@ The code stored in the metadata is passed to the template using the code paramet
 9. Open the project you used to test the customizations that were made to the drop-down list in the metadata editor.  
 10. Click Project in the Catalog view's Contents pane, or browse to the item whose metadata was edited. The metadata display now shows the phrase "Predicted Surface" instead of the custom code that was added by the metadata editor.
 
-    ![Display custom codelist value](https://github.com/Esri/arcgis-pro-metadata-toolkit/blob/master/MetadataToolkit/Images/custom_metadata_display_codelist.png "Display custom codelist value")
+    [[/Images/custom_metadata_display_codelist.png\|Display custom codelist value]]
