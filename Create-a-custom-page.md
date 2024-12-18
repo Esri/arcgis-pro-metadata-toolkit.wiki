@@ -14,8 +14,8 @@ The following instructions outline how you would create a custom metadata editor
     At the bottom of the list of declarations, lines are already present referencing the ArcGIS Pro metadata editor's namespaces:
 
 ```csharp
-using ArcGIS.Desktop.Metadata;
-using ArcGIS.Desktop.Metadata.Editor.Pages;
+using ArcGIS.Desktop.Metadata.Editors.ClassicEditor;
+using ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages;
 ```
 
 4. The custom page is already set up to use the correct namespace CustomMetadataEditor1.Pages, and to inherit from the EditorPage class in the ArcGIS Pro Metadata.Editor assembly by using the public partial class declaration of EditorPage. 
