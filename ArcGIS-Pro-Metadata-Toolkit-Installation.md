@@ -3,25 +3,26 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/3/2022
-ArcGIS Pro:    3.3
+Date:          12/10/2024
+ArcGIS Pro:    3.4
 Visual Studio: 2022
 ```
 
 This topic explains how to install and uninstall ArcGIS Pro Metadata Toolkit.
 
 **In this topic**
-* [Install ArcGIS Pro Metadata Toolkit](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/ArcGIS-Pro-Metadata-Toolkit-Installation#install-arcgis-pro-metadata-toolkit)
+* [Install ArcGIS Pro Metadata Toolkit 3.4](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/ArcGIS-Pro-Metadata-Toolkit-Installation#install-arcgis-pro-metadata-toolkit-34)
+* [Install ArcGIS Pro Metadata Toolkit 3.3](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/ArcGIS-Pro-Metadata-Toolkit-Installation#install-arcgis-pro-metadata-toolkit-33)
 * [Uninstall ArcGIS Pro Metadata Toolkit](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/ArcGIS-Pro-Metadata-Toolkit-Installation#uninstall-arcgis-pro-metadata-toolkit)
 
 ***
 
-## Install ArcGIS Pro Metadata Toolkit[](#install-arcgis-pro-metadata-toolkit-for-.net)
+## Install ArcGIS Pro Metadata Toolkit 3.4[](#install-arcgis-pro-metadata-toolkit-for-.net)
 The ArcGIS Pro Metadata Toolkit template is available as a Visual Studio extension (.vsix file). You do not need administrative access or elevated user permissions to install ArcGIS Pro Metadata Toolkit.
 
 Some things to keep in mind: ArcGIS Pro Metadata Toolkit requires Visual Studio 2022. Make sure you search for the ArcGIS Pro Metadata Toolkit inside Visual Studio 2022 or you may find an older version of the Metadata Toolkit. Also ensure you have .NET 8 or better installed. There will not be an update notification from Visual Studio even if you have a previous version of the SDK installed and "Automatic updates" turned on.
 
-To install ArcGIS Pro Metadata Toolkit for .NET, complete the following steps:
+To install ArcGIS Pro Metadata Toolkit 3.4 for .NET, complete the following steps:
 
 1. Start Visual Studio.
 
@@ -52,6 +53,24 @@ To install ArcGIS Pro Metadata Toolkit for .NET, complete the following steps:
 Note: After installation, the **Manage Extensions** dialog box can be used to enable, disable, update, or uninstall ArcGIS Pro Metadata Toolkit and other ArcGIS Pro SDK for .NET packages.
 
 See [Build your first ArcGIS Pro metadata editor add-in](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/Build-your-first-ArcGIS-Pro-metadata-editor-add-in) to learn how to create add-ins to customize and extend ArcGIS Pro.
+
+## Install ArcGIS Pro Metadata Toolkit 3.3[](#install-arcgis-pro-metadata-toolkit-for-.net)
+
+To install ArcGIS Pro Metadata Toolkit 3.3 for .NET, complete the following steps:
+
+1. Download the [ArcGIS Pro Metadata Toolkit 3.3.0.36056](https://github.com/ArcGIS/arcgis-pro-metadata-toolkit/releases/tag/3.3.0.52636) .vsix file from the ArcGIS Metadata Toolkit release page.
+
+2. Double click the downloaded file. The .vsix installer dialog will appear. Click **Modify** to install ArcGIS Pro Metadata Toolkit. Proceed with the .vsix install wizard to complete the installation.
+
+    ![ArcGIS Pro SDK Install](https://user-images.githubusercontent.com/71778178/200086866-df902113-dc0d-43f7-964e-3578ceaecc3d.png) 
+
+3. Verify that the ArcGIS Pro Metadata Toolkit is installed in Visual Studio. Click the Create a new project option on the Visual Studio start window.
+
+    [[/Images/metadata-create-new-project.png\|Visual Studio 2022 Start Page]]
+
+    Filter the available Project templates to show only the ArcGIS Pro SDK project types. Click the Project Type menu in the upper-right corner. Scroll down in the list of project types and click ArcGIS Pro SDK. ArcGIS Pro Metadata Toolkit should be included in the list.
+
+    [[/Images/metadata-create-metadata-toolkit-from-template.png\|Visual Studio 2022 Project Templates]]
 
 ## Uninstall ArcGIS Pro Metadata Toolkit[](#uninstall-arcgis-pro-metadata-toolkit)
 1. Start Visual Studio.

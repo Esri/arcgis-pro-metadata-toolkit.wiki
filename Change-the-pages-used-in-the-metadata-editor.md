@@ -22,33 +22,33 @@ The FGDC CSDGM Metadata style that is installed with ArcGIS Pro has the followin
           <viewerXslt>Metadata\Stylesheets\ArcGISProFull.xsl</viewerXslt>
           <editor>
             <forms>
-              <section class="ArcGIS.Desktop.Metadata.Editor.Sections.Overview">
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.ItemInfo"></page>
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.Keywords"></page>
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.DatasetCitation"></page>
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.ResourceCitationContacts"></page>
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.ContactManager"></page>
+              <section class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Sections.Overview">
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.ItemInfo"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.Keywords"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.DatasetCitation"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.ResourceCitationContacts"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.ContactManager"></page>
               </section>
-              <section class="ArcGIS.Desktop.Metadata.Editor.Sections.Metadata">
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.MetadataDetails"></page>
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.MetadataContacts"></page>
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.MetadataMaintenance"></page>
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.MetadataConstraints"></page>
+              <section class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Sections.Metadata">
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.MetadataDetails"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.MetadataContacts"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.MetadataMaintenance"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.MetadataConstraints"></page>
               </section>
-              <section class="ArcGIS.Desktop.Metadata.Editor.Sections.Resource">
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.ResourceDetails"></page>
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.ResourceExtent"></page>
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.ResourcePoc"></page>
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.ResourceMaintenance"></page>
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.ResourceConstraints"></page>
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.SpatialRepresentation"></page>
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.ContentInformation"></page>
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.DataQuality"></page>
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.LI_Lineage"></page>
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.DistributionInfo"></page>
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.EntityAttributeInfo"></page>
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.References"></page>
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.GeoprocessingHistory"></page>
+              <section class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Sections.Resource">
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.ResourceDetails"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.ResourceExtent"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.ResourcePoc"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.ResourceMaintenance"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.ResourceConstraints"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.SpatialRepresentation"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.ContentInformation"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.DataQuality"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.LI_Lineage"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.DistributionInfo"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.EntityAttributeInfo"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.References"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.GeoprocessingHistory"></page>
               </section>
             </forms>
           </editor>
@@ -68,7 +68,7 @@ This metadata style is intended to author complete ArcGIS metadata content that 
 If you want to author metadata that includes only the minimum mandatory set of FGDC CSDGM metadata content, you can do so by removing pages from the configuration file that do not include minimum mandatory content. Here is a quick look at which pages in the metadata editor include CSDGM elements that are either mandatory or conditional. These are indicated in the list below by (M) and (C), respectively. The name of the page that appears in the ArcGIS metadata editor is provided along with the class name for that page.
 
 **Overview**
-- Item Description (ArcGIS.Desktop.Metadata.Editor.Pages.ItemInfo)
+- Item Description (ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.ItemInfo)
     - Title (M)
     - Abstract (M)
     - Purpose (M)
@@ -76,37 +76,37 @@ If you want to author metadata that includes only the minimum mandatory set of F
     - Bounding Coordinates (M)
     - Tags (C)
         - a tag, a topic category, or a keyword is required; any of these that are provided will be exported to the CSDGM format as a theme keyword
-- Topics & Keywords (ArcGIS.Desktop.Metadata.Editor.Pages.Keywords)
+- Topics & Keywords (ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.Keywords)
     - Topic category (C)
         - a tag, a topic category, or a keyword is required; any of these that are provided will be exported to the CSDGM format as a theme keyword
     - Theme Keywords (C)
-- Citation (ArcGIS.Desktop.Metadata.Editor.Pages.DatasetCitation)
+- Citation (ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.DatasetCitation)
     - Title (M)
     - Publication Date (M)
-- Citation Contacts (ArcGIS.Desktop.Metadata.Editor.Pages.ResourceCitationContacts)
+- Citation Contacts (ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.ResourceCitationContacts)
     - Originator (M)
-- Contact Manager (ArcGIS.Desktop.Metadata.Editor.Pages.ContactManager)
+- Contact Manager (ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.ContactManager)
         - used to save contact information that is used often so it can be easily loaded when needed
 
 **Metadata**
-- Details (ArcGIS.Desktop.Metadata.Editor.Pages.MetadataDetails)
+- Details (ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.MetadataDetails)
     - Metadata Date (M)
-- Contacts (ArcGIS.Desktop.Metadata.Editor.Pages.MetadataContacts)
+- Contacts (ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.MetadataContacts)
     - Metadata Contact (M)
 
 **Resource**
-- Details (ArcGIS.Desktop.Metadata.Editor.Pages.ResourceDetails)
+- Details (ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.ResourceDetails)
     - Progress (M)
-- Extent (ArcGIS.Desktop.Metadata.Editor.Pages.ResourceExtent)
+- Extent (ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.ResourceExtent)
     - Currentness Reference (M)
     - Time Period Information (M)
     - Bounding Coordinates (M)
-- Maintenance (ArcGIS.Desktop.Metadata.Editor.Pages.ResourceMaintenance)
+- Maintenance (ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.ResourceMaintenance)
     - Maintenance and Update Frequency (M)
-- Constraints (ArcGIS.Desktop.Metadata.Editor.Pages.ResourceConstraints)
+- Constraints (ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.ResourceConstraints)
     - Access Constraints (M)
     - Use Constraints (M)
-- Distribution (ArcGIS.Desktop.Metadata.Editor.Pages.DistributionInfo)
+- Distribution (ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.DistributionInfo)
     - Online Linkage (C)
         - although not strictly required according to the CSDGM rules, this information is usually required when completed metadata is published, for example, to the data.gov site
 
@@ -126,23 +126,23 @@ To include only metadata editor pages that let you provide mandatory or conditio
           <viewerXslt>Metadata\Stylesheets\ArcGISProFull.xsl</viewerXslt>
           <editor>
             <forms>
-              <section class="ArcGIS.Desktop.Metadata.Editor.Sections.Overview">
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.ItemInfo"></page>
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.Keywords"></page>
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.DatasetCitation"></page>
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.ResourceCitationContacts"></page>
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.ContactManager"></page>
+              <section class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Sections.Overview">
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.ItemInfo"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.Keywords"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.DatasetCitation"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.ResourceCitationContacts"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.ContactManager"></page>
               </section>
-              <section class="ArcGIS.Desktop.Metadata.Editor.Sections.Metadata">
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.MetadataDetails"></page>
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.MetadataContacts"></page>
+              <section class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Sections.Metadata">
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.MetadataDetails"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.MetadataContacts"></page>
               </section>
-              <section class="ArcGIS.Desktop.Metadata.Editor.Sections.Resource">
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.ResourceDetails"></page>
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.ResourceExtent"></page>
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.ResourceMaintenance"></page>
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.ResourceConstraints"></page>
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.DistributionInfo"></page>
+              <section class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Sections.Resource">
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.ResourceDetails"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.ResourceExtent"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.ResourceMaintenance"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.ResourceConstraints"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.DistributionInfo"></page>
               </section>
             </forms>
           </editor>
@@ -198,33 +198,33 @@ The ISO 19139 Metadata Implementation Specification metadata style that is insta
           <viewerXslt>Metadata\Stylesheets\ArcGISProFull.xsl</viewerXslt>
           <editor>
             <forms>
-              <section class="ArcGIS.Desktop.Metadata.Editor.Sections.Overview">
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.ItemInfo"></page>
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.Keywords"></page>
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.DatasetCitation"></page>
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.ResourceCitationContacts"></page>
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.ContactManager"></page>
+              <section class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Sections.Overview">
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.ItemInfo"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.Keywords"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.DatasetCitation"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.ResourceCitationContacts"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.ContactManager"></page>
               </section>
-              <section class="ArcGIS.Desktop.Metadata.Editor.Sections.Metadata">
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.MetadataDetails"></page>
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.MetadataContacts"></page>
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.MetadataMaintenance"></page>
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.MetadataConstraints"></page>
+              <section class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Sections.Metadata">
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.MetadataDetails"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.MetadataContacts"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.MetadataMaintenance"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.MetadataConstraints"></page>
               </section>
-              <section class="ArcGIS.Desktop.Metadata.Editor.Sections.Resource">
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.ResourceDetails"></page>
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.ResourceExtent"></page>
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.ResourcePoc"></page>
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.ResourceMaintenance"></page>
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.ResourceConstraints"></page>
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.SpatialRepresentation"></page>
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.ContentInformation"></page>
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.DataQuality"></page>
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.LI_Lineage"></page>
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.DistributionInfo"></page>
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.EntityAttributeInfo"></page>
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.References"></page>
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.GeoprocessingHistory"></page>
+              <section class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Sections.Resource">
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.ResourceDetails"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.ResourceExtent"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.ResourcePoc"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.ResourceMaintenance"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.ResourceConstraints"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.SpatialRepresentation"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.ContentInformation"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.DataQuality"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.LI_Lineage"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.DistributionInfo"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.EntityAttributeInfo"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.References"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.GeoprocessingHistory"></page>
               </section>
             </forms>
           </editor>
@@ -244,42 +244,42 @@ This metadata style is intended to author complete ArcGIS metadata content that 
 If you want to use the ISO 19139 Metadata Implementation Specification metadata style provided with ArcGIS Pro, but you prefer to maintain only the core set of metadata content that was originally recommended by ISO 19115, you can create a version of the provided metadata style configuration that includes fewer pages. Here is a look at which pages in the metadata editor include ISO 19115 core metadata elements. The name of the page that appears in the ArcGIS metadata editor is provided along with the class name for that page. Mandatory, conditional, and optional core elements are indicated by (M), (C), and (O), respectively.
 
 **Overview**
-- Item Description (ArcGIS.Desktop.Metadata.Editor.Pages.ItemInfo)
+- Item Description (ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.ItemInfo)
     - Abstract describing the dataset (M)
     - Dataset title (M)
-- Topics & Keywords (ArcGIS.Desktop.Metadata.Editor.Pages.Keywords)
+- Topics & Keywords (ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.Keywords)
     - Dataset topic category (M)
-- Citation (ArcGIS.Desktop.Metadata.Editor.Pages.DatasetCitation)
+- Citation (ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.DatasetCitation)
     - Dataset title (M)
     - Dataset reference date (M)
 
 **Metadata**
-- Details (ArcGIS.Desktop.Metadata.Editor.Pages.MetadataDetails)
+- Details (ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.MetadataDetails)
     - Metadata date stamp (M)
     - Metadata language (C)
     - Metadata file identifier (O)
     - Metadata character set (C)
         - The metadata character set is always UTF-8 when metadata is created, upgraded, or processed in ArcGIS; therefore, the appropriate character set code is always added by ArcGIS software.
-- Contacts (ArcGIS.Desktop.Metadata.Editor.Pages.MetadataContacts)
+- Contacts (ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.MetadataContacts)
     - Metadata point of contact (M)
 
 **Resource**
-- Details (ArcGIS.Desktop.Metadata.Editor.Pages.ResourceDetails)
+- Details (ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.ResourceDetails)
     - Dataset language (M)
     - Dataset character set (C) 
         - The dataset character set is set by default to UTF-8, which is generally appropriate for current data created with ArcGIS. However, this may not be appropriate for the data format that is being used, the RDBMS code page, or the version of ArcGIS that was used to initially create the data. You may need to modify this value.
     - Spatial resolution of the dataset (O)
     - Spatial representation type (O)
-- Extent (ArcGIS.Desktop.Metadata.Editor.Pages.ResourceExtent)
+- Extent (ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.ResourceExtent)
     - Geographic location of the dataset (by four coordinates or by geographic identifier) (C)
     - Additional extent information for the dataset (vertical and temporal) (O)
-- Points of Contact (ArcGIS.Desktop.Metadata.Editor.Pages.ResourcePoc)
+- Points of Contact (ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.ResourcePoc)
     - Dataset responsible party (O)
-- Spatial Reference (ArcGIS.Desktop.Metadata.Editor.Pages.ReferenceSystem)
+- Spatial Reference (ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.ReferenceSystem)
     - Reference system (O)
-- Lineage (ArcGIS.Desktop.Metadata.Editor.Pages.LI_Lineage)
+- Lineage (ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.LI_Lineage)
     - Lineage (O)
-- Distribution (ArcGIS.Desktop.Metadata.Editor.Pages.DistributionInfo)
+- Distribution (ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.DistributionInfo)
     - Distribution format (O)
 
 The optional ISO core elements Metadata Standard Name and Metadata Standard Version do not appear in the metadata editor. While metadata is maintained in the ArcGIS platform it is always stored in the ArcGIS Metadata format. When metadata is exported to the ISO 19139 format, these elements are added automatically to the exported metadata as part of that process. If these elements were included in the metadata editor and contained text typed by different people, the output value would not be consistent. Also, if you later change the metadata style used by ArcGIS Pro, those typed values would no longer be appropriate.
@@ -298,24 +298,24 @@ To include only metadata editor pages that let you provide core metadata content
           <viewerXslt>Metadata\Stylesheets\ArcGISProFull.xsl</viewerXslt>
           <editor>
             <forms>
-              <section class="ArcGIS.Desktop.Metadata.Editor.Sections.Overview">		
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.ItemInfo"></page>		
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.Keywords"></page>
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.DatasetCitation"></page>
+              <section class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Sections.Overview">		
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.ItemInfo"></page>		
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.Keywords"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.DatasetCitation"></page>
               </section>
-              <section class="ArcGIS.Desktop.Metadata.Editor.Sections.Metadata">
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.MetadataDetails"></page>
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.MetadataContacts"></page>
+              <section class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Sections.Metadata">
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.MetadataDetails"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.MetadataContacts"></page>
               </section>
-              <section class="ArcGIS.Desktop.Metadata.Editor.Sections.Resource">		
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.ResourceDetails"></page>
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.Services"></page>
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.ResourceExtent"></page>
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.ResourcePoc"></page>
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.ReferenceSystem"></page>
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.LI_Lineage"></page>
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.DistributionInfo"></page>		
-                <page class="ArcGIS.Desktop.Metadata.Editor.Pages.GeoprocessingHistory"></page>
+              <section class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Sections.Resource">		
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.ResourceDetails"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.Services"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.ResourceExtent"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.ResourcePoc"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.ReferenceSystem"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.LI_Lineage"></page>
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.DistributionInfo"></page>		
+                <page class="ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages.GeoprocessingHistory"></page>
               </section>			
             </forms>
           </editor>

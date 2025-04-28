@@ -107,7 +107,7 @@ namespace CustomMetadataEditor1.Pages
      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
      xmlns:local="clr-namespace:CustomMetadataEditor1.Pages"
      xmlns:r="clr-namespace:CustomMetadataEditor1.Properties"
-     xmlns:p="clr-namespace:ArcGIS.Desktop.Metadata.EditorS.ClassicEditor.Pages;assembly=ArcGIS.Desktop.Metadata"
+     xmlns:p="clr-namespace:ArcGIS.Desktop.Metadata.Editors.ClassicEditor.Pages;assembly=ArcGIS.Desktop.Metadata"
      xmlns:extensions="clr-namespace:ArcGIS.Desktop.Extensions;assembly=ArcGIS.Desktop.Extensions"
      mc:Ignorable="d"
      d:DesignHeight="450" d:DesignWidth="800"
