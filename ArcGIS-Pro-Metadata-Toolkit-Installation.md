@@ -60,7 +60,7 @@ To install ArcGIS Pro Metadata Toolkit 3.3 for .NET, complete the following step
 
 1. Download the [ArcGIS Pro Metadata Toolkit 3.3.0.36056](https://github.com/Esri/arcgis-pro-metadata-toolkit/releases/tag/3.3.0.52636) .vsix file from the ArcGIS Metadata Toolkit release page.
 
-2. Double click the downloaded file. The .vsix installer dialog will appear. Click **Modify** to install ArcGIS Pro Metadata Toolkit. Proceed with the .vsix install wizard to complete the installation.
+2. Double click the downloaded file. The VSIX installer dialog will appear. Click **Modify** to install ArcGIS Pro Metadata Toolkit. Proceed with the VSIX install wizard to complete the installation.
 
     ![ArcGIS Pro SDK Install](https://user-images.githubusercontent.com/71778178/200086866-df902113-dc0d-43f7-964e-3578ceaecc3d.png) 
 
