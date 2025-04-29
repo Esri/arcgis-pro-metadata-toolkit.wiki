@@ -56,15 +56,26 @@ See [Build your first ArcGIS Pro metadata editor add-in](https://github.com/Esri
 
 ## Install ArcGIS Pro Metadata Toolkit 3.3[](#install-arcgis-pro-metadata-toolkit-for-.net)
 
+The ArcGIS Pro Metadata Toolkit Visual Studio extension has been updated in Visual Studio Marketplace to version 3.4. Any previous installations of the extension in Visual Studio will automatically update to version 3.4 unless automatic updates have been turned off. The steps below will guide you through the process of turning off automatic updates and install the appropriate version to create an add-in for ArcGIS Pro 3.3.
+
 To install ArcGIS Pro Metadata Toolkit 3.3 for .NET, complete the following steps:
 
 1. Download the [ArcGIS Pro Metadata Toolkit 3.3.0.36056](https://github.com/Esri/arcgis-pro-metadata-toolkit/releases/tag/3.3.0.52636) .vsix file from the ArcGIS Metadata Toolkit release page.
 
-2. Double click the downloaded file. The VSIX installer dialog will appear. Click **Modify** to install ArcGIS Pro Metadata Toolkit. Proceed with the VSIX install wizard to complete the installation.
+2. Because Visual Studio automatically updates extensions, you must first ensure the ArcGIS Pro Metadata Toolkit is installed and later configure the extension to prevent automatic updates. Choose the appropriate step based on your current configuration.
+    - **First Time Installation:** For first time installers targeting ArcGIS Pro 3.3, ensure a version of the extension is installed by following the [same installation instructions as for ArcGIS Pro 3.4](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/ArcGIS-Pro-Metadata-Toolkit-Installation#install-arcgis-pro-metadata-toolkit-34) once. Afterwards, continue with the remaining steps below starting with step 3.
+    - **Previously Installed ArcGIS Pro Metadata Toolkit:** If the ArcGIS Pro Metadata Toolkit extension is already installed on the desired machine, continue with the steps below to disable automatic updates.
+
+3. Open Visual Studio.
+4. Open the dialog box that lets you manage extensions in Visual Studio. Click the **Extensions** menu and click **Manage Extensions**. The Manage Extensions dialog box opens.
+5. Click **Installed** on the left and click **All**.
+6. Click the ArcGIS Pro Metadata Toolkit package in the list. Uncheck the **Automatically update this extension** checkbox and click the **Uninstall** button.
+7. Close Microsoft Visual Studio to allow the ArcGIS Pro Metadata Toolkit 3.4 extension to be uninstalled.
+8. Double-click the downloaded ArcGIS Pro Metadata Toolkit 3.3 .vsix file. The VSIX installer dialog will appear. Click **Modify** to install ArcGIS Pro Metadata Toolkit. Proceed with the VSIX install wizard to complete the installation.
 
     ![ArcGIS Pro SDK Install](https://user-images.githubusercontent.com/71778178/200086866-df902113-dc0d-43f7-964e-3578ceaecc3d.png) 
 
-3. Verify that the ArcGIS Pro Metadata Toolkit is installed in Visual Studio. Click the Create a new project option on the Visual Studio start window.
+9. Verify that the ArcGIS Pro Metadata Toolkit is installed in Visual Studio. Click the Create a new project option on the Visual Studio start window.
 
     [[/Images/metadata-create-new-project.png\|Visual Studio 2022 Start Page]]
 
