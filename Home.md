@@ -16,15 +16,14 @@ Extend ArcGIS Pro with ArcGIS Pro Metadata Toolkit. The ArcGIS Pro Metadata Tool
 
 The ArcGIS Metadata Toolkit provides information and supports the following activities relating to the creation and management of metadata in ArcGIS Pro. Customization of the metadata experience in ArcMap, ArcCatalog, ArcGlobe, and ArcScene is not supported by this toolkit.
 
-- Document the XML format in which an item’s metadata is made available to the metadata editor.
 - Change the pages included in the metadata editor, except for the Item Description page, which must be included.
 - Change the values provided in drop-down lists in the metadata editor.
-- Change the validation rules associated with the content that can be provided in the metadata editor.
 - Change the elements included in an existing metadata page, except for metadata elements that are required by ArcGIS software.
 - Add a custom metadata element to a page and to the ArcGIS metadata format.
 - Add a custom page to the metadata editor.
 - Change the manner in which metadata is displayed.
-- Change the Translator that is specified by default in the Export Metadata and Import Metadata dialog boxes. The Translator converts an item's ArcGIS metadata to a standard XML format, or converts metadata in a standard XML format to ArcGIS metadata.
+- Change the manner in which metadata is imported and exported to ArcGIS items, for example, to support custom metadata content. For example, export an item's ArcGIS metadata to a standard XML format, or convert a standards-compliant metadata XML document to the ArcGIS metadata XML format and store the resulting content as an item's metadata.
+- Change the validation rules associated with the content that can be provided in the metadata editor.
 
 The ArcGIS Metadata Toolkit is not intended to be used for the following purposes.
 
@@ -41,7 +40,7 @@ After the ArcGIS Pro SDK for .NET, and ArcGIS Pro SDK for .NET (Utilities), have
 * [Installing ArcGIS Pro Metadata Toolkit](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/ArcGIS-Pro-Metadata-Toolkit-Installation)
 
 ## ArcGIS Pro Metadata Toolkit components[](#arcgis-pro-metadata-toolkit-components)
-The following table summarizes the functionality of each .vsix file included in the SDK download:
+The following table summarizes the functionality of the .vsix file included in the ArcGIS Pro Metadata Toolkit download:
 
 | Name	| File	| Functionality	|
 | ----- | -----	| -------------	|

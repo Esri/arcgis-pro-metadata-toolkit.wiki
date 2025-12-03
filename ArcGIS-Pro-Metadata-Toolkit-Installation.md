@@ -3,26 +3,26 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/10/2024
-ArcGIS Pro:    3.4
+Date:          10/24/2025
+ArcGIS Pro:    3.6
 Visual Studio: 2022
 ```
 
 This topic explains how to install and uninstall ArcGIS Pro Metadata Toolkit.
 
 **In this topic**
-* [Install ArcGIS Pro Metadata Toolkit 3.4](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/ArcGIS-Pro-Metadata-Toolkit-Installation#install-arcgis-pro-metadata-toolkit-34)
+* [Install ArcGIS Pro Metadata Toolkit 3.6](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/ArcGIS-Pro-Metadata-Toolkit-Installation#install-arcgis-pro-metadata-toolkit-36)
 * [Install ArcGIS Pro Metadata Toolkit 3.3](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/ArcGIS-Pro-Metadata-Toolkit-Installation#install-arcgis-pro-metadata-toolkit-33)
 * [Uninstall ArcGIS Pro Metadata Toolkit](https://github.com/Esri/arcgis-pro-metadata-toolkit/wiki/ArcGIS-Pro-Metadata-Toolkit-Installation#uninstall-arcgis-pro-metadata-toolkit)
 
 ***
 
-## Install ArcGIS Pro Metadata Toolkit 3.4[](#install-arcgis-pro-metadata-toolkit-for-.net)
+## Install ArcGIS Pro Metadata Toolkit 3.6[](#install-arcgis-pro-metadata-toolkit-for-.net)
 The ArcGIS Pro Metadata Toolkit template is available as a Visual Studio extension (.vsix file). You do not need administrative access or elevated user permissions to install ArcGIS Pro Metadata Toolkit.
 
-Some things to keep in mind: ArcGIS Pro Metadata Toolkit requires Visual Studio 2022. Make sure you search for the ArcGIS Pro Metadata Toolkit inside Visual Studio 2022 or you may find an older version of the Metadata Toolkit. Also ensure you have .NET 8 or better installed. There will not be an update notification from Visual Studio even if you have a previous version of the SDK installed and "Automatic updates" turned on.
+Some things to keep in mind: ArcGIS Pro Metadata Toolkit requires Visual Studio 2022. Make sure you search for the ArcGIS Pro Metadata Toolkit inside Visual Studio 2022 or you may find an older version of the Metadata Toolkit. Also ensure you have .NET 8 or higher installed. There will not be an update notification from Visual Studio even if you have a previous version of the SDK installed and "Automatic updates" turned on.
 
-To install ArcGIS Pro Metadata Toolkit 3.4 for .NET, complete the following steps:
+To install ArcGIS Pro Metadata Toolkit 3.6 for .NET, complete the following steps:
 
 1. Start Visual Studio.
 
